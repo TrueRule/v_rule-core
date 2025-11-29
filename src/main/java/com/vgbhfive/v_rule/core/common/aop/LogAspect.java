@@ -24,7 +24,7 @@ public class LogAspect {
 
     private static final Logger logger = LoggerFactory.getLogger(LogAspect.class);
 
-    @Pointcut("@annotation(com.vgbhfive.v_rule.common.aop.Log)")
+    @Pointcut("@annotation(com.vgbhfive.v_rule.core.common.aop.Log)")
     public void pointCut() {}
 
     @Around("pointCut()")
