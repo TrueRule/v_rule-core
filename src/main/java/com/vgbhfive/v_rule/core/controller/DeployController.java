@@ -2,9 +2,14 @@ package com.vgbhfive.v_rule.core.controller;
 
 import com.vgbhfive.v_rule.core.common.aop.Log;
 import com.vgbhfive.v_rule.core.dto.ResponseContent;
+import com.vgbhfive.v_rule.core.dto.deploy.DeploySceneStruct;
+import com.vgbhfive.v_rule.core.service.DeployService;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import javax.annotation.Resource;
 
 /**
  * @projectName: v_rule-core
@@ -15,10 +20,18 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/deploy")
 public class DeployController {
 
-    @PostMapping("/scene/setRedis")
+    @Resource
+    private DeployService deployService;
+
+    /**
+     * 场景上线
+     * @param deploySceneStruct
+     * @return
+     */
+    @PostMapping("/scene")
     @Log
-    public ResponseContent scene() {
-        return ResponseContent.success();
+    public ResponseContent scene(@RequestBody DeploySceneStruct deploySceneStruct) {
+        return deployService.deploy(deploySceneStruct);
     }
 
 }

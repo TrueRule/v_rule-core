@@ -1,0 +1,10 @@
+CREATE TABLE `request` (
+  `id` int(11) NOT NULL AUTO_INCREMENT COMMENT '自增主键',
+  `req_id` varchar(64) NOT NULL COMMENT '唯一请求ID',
+  `line_no` varchar(32) NOT NULL COMMENT '业务线编码',
+  `create_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `update_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `req_id` (`req_id`),
+  KEY `created_at` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='core请求记录表';
