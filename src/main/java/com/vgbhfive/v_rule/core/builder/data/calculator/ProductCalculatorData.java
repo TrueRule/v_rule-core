@@ -1,5 +1,7 @@
 package com.vgbhfive.v_rule.core.builder.data.calculator;
 
+import com.vgbhfive.v_rule.core.common.enums.DataTypeEnum;
+import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
 import org.springframework.stereotype.Service;
 
 /**
@@ -8,4 +10,10 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class ProductCalculatorData extends BaseCalculatorData {
+
+    @Override
+    public ServiceTypeEnum getServiceType() {
+        return null;
+    }
+
 }
