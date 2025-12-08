@@ -1,7 +1,12 @@
 package com.vgbhfive.v_rule.core.controller;
 
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.vgbhfive.v_rule.core.common.aop.Log;
+import com.vgbhfive.v_rule.core.dto.ResponseContent;
+import com.vgbhfive.v_rule.core.dto.scene.SceneRequest;
+import com.vgbhfive.v_rule.core.service.SceneService;
+import org.springframework.web.bind.annotation.*;
+
+import javax.annotation.Resource;
 
 /**
  * @projectName: v_rule-core
@@ -11,4 +16,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/scene")
 public class SceneController {
+
+    @Resource
+    private SceneService sceneService;
+
+    @PostMapping("/line/{lineNo}/scene/{field}")
+    @Log
+    public ResponseContent scene(@PathVariable String lineNo, @PathVariable String field, @RequestBody SceneRequest request) {
+        return ResponseContent.success();
+    }
+
 }

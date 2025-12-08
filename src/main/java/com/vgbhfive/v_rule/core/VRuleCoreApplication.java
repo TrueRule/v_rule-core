@@ -8,14 +8,13 @@ import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
 /**
- * @projectName: v_rule-core
  * @author: vgbhfive
  * @date: 2025/11/29 23:47
  */
 @SpringBootApplication(exclude = {DataSourceAutoConfiguration.class})
 @EnableAsync
 @EnableScheduling
-//@MapperScan("com.vgbhfive.v_rule.mapper")
+@MapperScan("com.vgbhfive.v_rule.core.mapper")
 public class VRuleCoreApplication {
 
     public static void main(String[] args) {

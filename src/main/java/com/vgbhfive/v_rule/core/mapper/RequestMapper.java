@@ -1,0 +1,13 @@
+package com.vgbhfive.v_rule.core.mapper;
+
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.vgbhfive.v_rule.core.entity.Request;
+import org.apache.ibatis.annotations.Mapper;
+
+/**
+ * @Author vgbhfive
+ * @Date 2025/12/8 12:02
+ */
+@Mapper
+public interface RequestMapper extends BaseMapper<Request> {
+}

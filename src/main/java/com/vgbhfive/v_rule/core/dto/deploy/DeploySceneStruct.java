@@ -2,7 +2,9 @@ package com.vgbhfive.v_rule.core.dto.deploy;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
+import java.io.Serializable;
 import java.util.Map;
 
 /**
@@ -12,7 +14,8 @@ import java.util.Map;
  */
 @Data
 @AllArgsConstructor
-public class DeploySceneStruct {
+@NoArgsConstructor
+public class DeploySceneStruct implements Serializable {
 
     private String coreVersion;
 

@@ -1,6 +1,7 @@
 package com.vgbhfive.v_rule.core.service;
 
 import com.vgbhfive.v_rule.core.dto.ResponseContent;
+import com.vgbhfive.v_rule.core.dto.scene.SceneRequest;
 
 /**
  * @projectName: v_rule-core
@@ -9,6 +10,6 @@ import com.vgbhfive.v_rule.core.dto.ResponseContent;
  */
 public interface SceneService {
 
-    ResponseContent scene();
+    ResponseContent scene(String lineNo, String field, SceneRequest request);
 
 }

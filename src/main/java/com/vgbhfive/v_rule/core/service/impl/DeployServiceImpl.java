@@ -11,7 +11,6 @@ import java.text.SimpleDateFormat;
 import java.util.UUID;
 
 /**
- * @projectName: v_rule-core
  * @author: vgbhfive
  * @date: 2025/12/6 21:32
  */
