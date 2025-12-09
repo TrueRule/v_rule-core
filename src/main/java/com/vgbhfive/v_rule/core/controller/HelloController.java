@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.servlet.http.HttpServletResponse;
 
 /**
- * @projectName: v_rule
+ * 探活接口
  * @author: vgbhfive
  * @date: 2025/11/26 21:10
  */

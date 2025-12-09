@@ -14,7 +14,7 @@ import lombok.*;
 @NoArgsConstructor
 @ToString
 @TableName("request")
-public class Request {
+public class RequestEntity {
 
     @TableId(type = IdType.AUTO)
     private Integer id;

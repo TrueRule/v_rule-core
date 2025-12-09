@@ -1,6 +1,7 @@
 package com.vgbhfive.v_rule.core.controller;
 
 import com.vgbhfive.v_rule.core.common.aop.Log;
+import com.vgbhfive.v_rule.core.common.enums.RunModeEnum;
 import com.vgbhfive.v_rule.core.dto.ResponseContent;
 import com.vgbhfive.v_rule.core.dto.scene.SceneRequest;
 import com.vgbhfive.v_rule.core.service.SceneService;
@@ -23,7 +24,7 @@ public class SceneController {
     @PostMapping("/line/{lineNo}/scene/{field}")
     @Log
     public ResponseContent scene(@PathVariable String lineNo, @PathVariable String field, @RequestBody SceneRequest request) {
-        return ResponseContent.success();
+        return sceneService.scene(lineNo, field, request, RunModeEnum.NORMAL);
     }
 
 }
