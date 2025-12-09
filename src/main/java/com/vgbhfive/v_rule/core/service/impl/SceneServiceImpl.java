@@ -36,7 +36,7 @@ public class SceneServiceImpl implements SceneService {
         doScene(mode);
 
         // 3. coreLogger.end()
-        return null;
+        return ResponseContent.success();
     }
 
     private ResponseContent doScene(RunModeEnum mode) {
@@ -53,7 +53,7 @@ public class SceneServiceImpl implements SceneService {
                 break;
         }
 
-        requestMapper.insert(requestEntity);
+        // requestMapper.insert(requestEntity);
         return null;
     }
 

@@ -21,7 +21,7 @@ public class SceneController {
     @Resource
     private SceneService sceneService;
 
-    @PostMapping("/line/{lineNo}/scene/{field}")
+    @PostMapping("/line/{lineNo}/field/{field}")
     @Log
     public ResponseContent scene(@PathVariable String lineNo, @PathVariable String field, @RequestBody SceneRequest request) {
         return sceneService.scene(lineNo, field, request, RunModeEnum.NORMAL);
