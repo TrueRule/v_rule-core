@@ -12,9 +12,20 @@ import lombok.Getter;
 @AllArgsConstructor
 public enum NodeType {
 
-    VALUE(2),
-    PRODUCT(2);
+    DIVIDE("DIVIDE", 1),
+    VALUE("VALUE", 2),
+    PRODUCT("PRODUCT", 2);
+
+    private String name;
 
     private Integer attribute;
+
+    public boolean isDiversion() {
+        return this.attribute == 1;
+    }
+
+    public boolean isValue() {
+        return this.attribute == 2;
+    }
 
 }

@@ -1,0 +1,36 @@
+package com.vgbhfive.v_rule.core.build.handler.collector;
+
+import com.vgbhfive.v_rule.core.build.DataCategoryStruct;
+import com.vgbhfive.v_rule.core.build.GlobalData;
+import com.vgbhfive.v_rule.core.build.RunResult;
+import com.vgbhfive.v_rule.core.build.data.collector.BaseCollectorData;
+import com.vgbhfive.v_rule.core.build.exception.CoreException;
+
+/**
+ * @Author vgbhfive
+ * @Date 2025/12/8 11:37
+ */
+public abstract class BaseCollector<T extends BaseCollectorData> implements Collector<T> {
+
+    @Override
+    public RunResult getValue(GlobalData globalData, T data) throws CoreException {
+        return null;
+    }
+
+    public abstract RunResult doValue(GlobalData globalData, T data);
+
+    @Override
+    public final DataCategoryStruct getDataCategoryStruct(T data) {
+        return data.getDataCategoryStruct();
+    }
+
+    @Override
+    public String getDesc(T data) {
+        return data.getDesc();
+    }
+
+    @Override
+    public String getKey(T data) {
+        return data.getKey();
+    }
+}

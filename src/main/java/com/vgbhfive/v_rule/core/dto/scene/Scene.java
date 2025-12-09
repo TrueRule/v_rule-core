@@ -1,6 +1,6 @@
 package com.vgbhfive.v_rule.core.dto.scene;
 
-import com.vgbhfive.v_rule.core.builder.handler.node.GraphNode;
+import com.vgbhfive.v_rule.core.build.handler.node.GraphNode;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
