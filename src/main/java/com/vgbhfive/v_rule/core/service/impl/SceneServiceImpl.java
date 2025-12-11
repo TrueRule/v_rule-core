@@ -29,14 +29,14 @@ public class SceneServiceImpl implements SceneService {
     private CoreService normalServiceImpl;
 
     @Override
-    public ResponseContent scene(String lineNo, String field, SceneRequest request, RunModeEnum mode) {
+    public ResponseContent<CoreResult> scene(String lineNo, String field, SceneRequest request, RunModeEnum mode) {
         // 1. globalData、requestEntity
         GlobalData globalData = this.buildGlobalData(lineNo, field, mode, request);
         // 2. getScene and runScene
         return this.doScene(globalData, mode);
     }
 
-    private ResponseContent doScene(GlobalData globalData, RunModeEnum mode) {
+    private ResponseContent<CoreResult> doScene(GlobalData globalData, RunModeEnum mode) {
         RequestEntity requestEntity = this.buildRequestEntity(globalData);
         CoreResult result = null;
         try {

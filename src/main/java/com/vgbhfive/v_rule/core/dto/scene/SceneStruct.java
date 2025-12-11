@@ -3,7 +3,6 @@ package com.vgbhfive.v_rule.core.dto.scene;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
-import java.util.Date;
 import java.util.List;
 
 /**
@@ -30,6 +29,7 @@ public class SceneStruct {
         private String sceneNo;
         private String sceneName;
         private String field;
+        private List<String> divideNoList;
     }
 
     /**

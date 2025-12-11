@@ -62,9 +62,7 @@ public abstract class BaseCoreServiceImpl implements CoreService {
         Scene scene = this.getScene(globalData.getLineNo(), globalData.getField());
         globalData.setScene(scene);
 
-
-
-        return new CoreResult();
+        return null;
     }
 
     protected abstract Manager getManager();

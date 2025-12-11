@@ -20,6 +20,8 @@ public interface Manager {
 
     String getJsonStr(String type, String no, String lineNo, String field) throws CoreException;
 
+    void setJsonStr(String typeNo, String json, String lineNo, String field);
+
     boolean checkoutVersion(String lineNo, String scene) throws CoreException;
 
     void destroy(String lineNo, String scene);

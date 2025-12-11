@@ -25,7 +25,7 @@ public abstract class RedisBaseManager implements Manager {
     public void loadJsonStr(List<String> typeNoList, String lineNo, String field) throws CoreException {
         List<String> loadTypeNoList = new ArrayList<>();
         typeNoList.forEach(no -> {
-            if (!this.getCacheMap().containsKey(no)) {
+            if (Objects.isNull(this.getCacheMap().get(no))) {
                 loadTypeNoList.add(no);
             }
         });
@@ -36,7 +36,7 @@ public abstract class RedisBaseManager implements Manager {
                 String typeNo = loadTypeNoList.get(0);
                 String json = redisUtil.get(String.format(getCorePrefix(), lineNo, field, typeNo));
                 if (Objects.nonNull(json) && !json.isEmpty()) {
-                    this.getCacheMap().get(cacheKey(lineNo, field)).put(typeNo, json);
+                    setJsonStr(typeNo, json, lineNo, field);
                 } else {
                     throw new CoreException(401, "构建场景配置信息未找到");
                 }
@@ -51,7 +51,7 @@ public abstract class RedisBaseManager implements Manager {
                 for (String typeNo : loadTypeNoList) {
                     String json = resultList.get(idx);
                     if (Objects.nonNull(json) && !json.isEmpty()) {
-                        this.getCacheMap().get(cacheKey(lineNo, field)).put(typeNo, json);
+                        setJsonStr(typeNo, json, lineNo, field);
                     } else {
                         throw new CoreException(401, "构建场景配置信息未找到");
                     }
@@ -92,6 +92,15 @@ public abstract class RedisBaseManager implements Manager {
             this.loadJsonStr(typeNo, lineNo, field);
         }
         return this.getCacheMap().get(cacheKey).get(typeNo);
+    }
+
+    @Override
+    public void setJsonStr(String typeNo, String json, String lineNo, String field) {
+        String cacheKey = cacheKey(lineNo, field);
+        if (!this.getCacheMap().containsKey(cacheKey)) {
+            this.getCacheMap().put(cacheKey, new HashMap<>(64));
+        }
+        this.getCacheMap().get(cacheKey).put(typeNo, json);
     }
 
     @Override

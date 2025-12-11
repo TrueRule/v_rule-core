@@ -2,6 +2,7 @@ package com.vgbhfive.v_rule.core.service;
 
 import com.vgbhfive.v_rule.core.common.enums.RunModeEnum;
 import com.vgbhfive.v_rule.core.dto.ResponseContent;
+import com.vgbhfive.v_rule.core.dto.scene.CoreResult;
 import com.vgbhfive.v_rule.core.dto.scene.SceneRequest;
 
 /**
@@ -11,6 +12,6 @@ import com.vgbhfive.v_rule.core.dto.scene.SceneRequest;
  */
 public interface SceneService {
 
-    ResponseContent scene(String lineNo, String field, SceneRequest request, RunModeEnum mode);
+    ResponseContent<CoreResult> scene(String lineNo, String field, SceneRequest request, RunModeEnum mode);
 
 }
