@@ -1,17 +1,20 @@
 package com.vgbhfive.v_rule.core.service.impl;
 
 import com.vgbhfive.v_rule.core.build.GlobalData;
+import com.vgbhfive.v_rule.core.build.exception.CoreException;
 import com.vgbhfive.v_rule.core.common.enums.RunModeEnum;
 import com.vgbhfive.v_rule.core.dto.ResponseContent;
+import com.vgbhfive.v_rule.core.dto.scene.CoreResult;
 import com.vgbhfive.v_rule.core.dto.scene.SceneRequest;
 import com.vgbhfive.v_rule.core.entity.RequestEntity;
-import com.vgbhfive.v_rule.core.mapper.RequestMapper;
 import com.vgbhfive.v_rule.core.service.CoreService;
 import com.vgbhfive.v_rule.core.service.SceneService;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.util.UUID;
 
 /**
  * @author: vgbhfive
@@ -20,53 +23,61 @@ import javax.annotation.Resource;
 @Service
 public class SceneServiceImpl implements SceneService {
 
-    @Autowired
-    private RequestMapper requestMapper;
+    private static final Logger logger = LoggerFactory.getLogger(SceneServiceImpl.class);
+
     @Resource
     private CoreService normalServiceImpl;
 
     @Override
     public ResponseContent scene(String lineNo, String field, SceneRequest request, RunModeEnum mode) {
-        // 0. coreLogger.init()
-
         // 1. globalData、requestEntity
-        GlobalData globalData = buildGlobalData(lineNo, field, mode);
-
+        GlobalData globalData = this.buildGlobalData(lineNo, field, mode, request);
         // 2. getScene and runScene
-        doScene(mode);
-
-        // 3. coreLogger.end()
-        return ResponseContent.success();
+        return this.doScene(globalData, mode);
     }
 
-    private ResponseContent doScene(RunModeEnum mode) {
-        RequestEntity requestEntity = buildRequestEntity();
-        switch (mode) {
-            case NORMAL:
-
-                // getScene
-
-                // runScene
-
-                break;
-            default:
-                break;
+    private ResponseContent doScene(GlobalData globalData, RunModeEnum mode) {
+        RequestEntity requestEntity = this.buildRequestEntity(globalData);
+        CoreResult result = null;
+        try {
+            switch (mode) {
+                case NORMAL:
+                    result = normalServiceImpl.runScene(globalData, requestEntity);
+                    break;
+                default:
+                    break;
+            }
+        } catch (CoreException e) {
+            requestEntity.setStatus(e.getExceptionType());
+            requestEntity.setMessage(e.getMessage());
+        } catch (Exception e) {
+            logger.error(e.getMessage());
+            requestEntity.setStatus(-1);
+            requestEntity.setMessage("未知异常");
         }
 
+        ResponseContent<CoreResult> response = ResponseContent.success(requestEntity.getStatus(), requestEntity.getMessage(), result, CoreResult.class);
+        response.setReqId(globalData.getReqId());
+
         // requestMapper.insert(requestEntity);
-        return null;
+        return response;
     }
 
-    private GlobalData buildGlobalData(String lineNo, String field, RunModeEnum mode) {
+    private GlobalData buildGlobalData(String lineNo, String field, RunModeEnum mode, SceneRequest request) {
         GlobalData globalData = new GlobalData();
         globalData.setLineNo(lineNo);
         globalData.setField(field);
+        globalData.setMode(mode);
+        globalData.setReqId(UUID.randomUUID().toString().replace("-", ""));
+        globalData.setRequest(request);
         return globalData;
     }
 
-    private RequestEntity buildRequestEntity() {
-
-        return null;
+    private RequestEntity buildRequestEntity(GlobalData globalData) {
+        RequestEntity requestEntity = new RequestEntity();
+        requestEntity.setLineNo(globalData.getLineNo());
+        requestEntity.setScene(globalData.getField());
+        return requestEntity;
     }
 
 }

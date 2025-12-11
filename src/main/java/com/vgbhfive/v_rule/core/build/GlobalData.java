@@ -1,5 +1,8 @@
 package com.vgbhfive.v_rule.core.build;
 
+import com.vgbhfive.v_rule.core.common.enums.RunModeEnum;
+import com.vgbhfive.v_rule.core.dto.scene.Scene;
+import com.vgbhfive.v_rule.core.dto.scene.SceneRequest;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -14,5 +17,13 @@ public class GlobalData {
     private String lineNo;
 
     private String field;
+
+    private RunModeEnum mode;
+
+    private String reqId;
+
+    private SceneRequest request;
+
+    private Scene scene;
 
 }

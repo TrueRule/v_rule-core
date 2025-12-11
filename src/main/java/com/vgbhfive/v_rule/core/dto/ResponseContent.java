@@ -40,6 +40,14 @@ public class ResponseContent<T> {
         return result;
     }
 
+    public static <T> ResponseContent<T> success(Integer status, String msg, T data, Class<T> dataClazz) {
+        ResponseContent<T> result = new ResponseContent<>();
+        result.setStatus(status);
+        result.setMsg(msg);
+        result.setData(data);
+        return result;
+    }
+
     public static ResponseContent error() {
         ResponseContent res = new ResponseContent();
         res.setStatus(199);

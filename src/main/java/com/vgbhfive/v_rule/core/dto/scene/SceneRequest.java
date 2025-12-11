@@ -13,8 +13,19 @@ import java.util.Map;
 @Data
 public class SceneRequest {
 
+    @Data
     public static class BasicInfo {
         private String reqId;
+
+        private String channelFrom;
+
+        private String mobile;
+
+        private String idNumber;
+
+        private String username;
+
+        // TODO 随机数、伪随机数、系统时间
     }
 
     @JsonProperty("basic_info")

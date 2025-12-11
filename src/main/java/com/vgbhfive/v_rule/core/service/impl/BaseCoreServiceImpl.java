@@ -1,11 +1,17 @@
 package com.vgbhfive.v_rule.core.service.impl;
 
+import com.vgbhfive.v_rule.core.build.GlobalData;
+import com.vgbhfive.v_rule.core.build.exception.CoreException;
 import com.vgbhfive.v_rule.core.dto.scene.CoreResult;
 import com.vgbhfive.v_rule.core.dto.scene.Scene;
+import com.vgbhfive.v_rule.core.entity.RequestEntity;
 import com.vgbhfive.v_rule.core.service.CoreService;
 import com.vgbhfive.v_rule.core.service.builder.BuildService;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
 import org.springframework.stereotype.Service;
+
+import java.util.Map;
+import java.util.Objects;
 
 /**
  * @Author vgbhfive
@@ -15,17 +21,58 @@ import org.springframework.stereotype.Service;
 public abstract class BaseCoreServiceImpl implements CoreService {
 
     @Override
-    public Scene getScene() {
-        return null;
+    public Scene getScene(String lineNo, String field) throws CoreException {
+        boolean newVersion = getManager().checkoutVersion(lineNo, field);
+        Scene scene;
+        // 尝试从缓存中加载场景
+        if (!newVersion) {
+            scene = this.getSceneCacheMap().get(String.format(getSceneCacheKey(), lineNo, field));
+            if (Objects.nonNull(scene)) {
+                return scene;
+            }
+        }
+        // 加锁避免多个请求同时构建场景
+        synchronized (this) {
+            // 加锁后再次尝试从缓存中加载场景
+            if (!newVersion) {
+                scene = this.getSceneCacheMap().get(String.format(getSceneCacheKey(), lineNo, field));
+                if (Objects.nonNull(scene)) {
+                    return scene;
+                }
+            }
+            try {
+                this.getSceneCacheMap().remove(String.format(getSceneCacheKey(), lineNo, field));
+                scene = this.getBuilderService().buildScene(lineNo, field); // TODO
+                this.getSceneCacheMap().put(String.format(getSceneCacheKey(), lineNo, field), scene);
+            } finally {
+                // 清空构建场景期间的缓存数据
+                this.getBuilderService().destroy(lineNo, field);
+            }
+        }
+        return scene;
     }
 
     @Override
-    public CoreResult runScene() {
-        return null;
+    public CoreResult runScene(GlobalData globalData, RequestEntity requestEntity) throws CoreException {
+//        requestEntity.setUserName(globalData.getRequest().getBasic_info().getUsername());
+//        requestEntity.setMobile(globalData.getRequest().getBasic_info().getMobile());
+//        requestEntity.setIdNumber(globalData.getRequest().getBasic_info().getIdNumber());
+
+        // build scene
+        Scene scene = this.getScene(globalData.getLineNo(), globalData.getField());
+        globalData.setScene(scene);
+
+
+
+        return new CoreResult();
     }
 
     protected abstract Manager getManager();
 
     protected abstract BuildService getBuilderService();
+
+    protected abstract Map<String, Scene> getSceneCacheMap();
+
+    protected abstract String getSceneCacheKey();
 
 }

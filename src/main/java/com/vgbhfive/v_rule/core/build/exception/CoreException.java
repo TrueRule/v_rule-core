@@ -14,15 +14,12 @@ public class CoreException extends Exception {
 
     private Record record;
 
-    private Integer exceptionType; // TODO
-
-    private Object target;
+    private Integer exceptionType;
 
     private String message;
 
-    public CoreException(Object target, Integer exceptionType, String message) {
+    public CoreException(Integer exceptionType, String message) {
         this.exceptionType = exceptionType;
-        this.target = target;
         this.message = message;
     }
 

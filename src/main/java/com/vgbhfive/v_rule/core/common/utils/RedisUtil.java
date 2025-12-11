@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
@@ -20,7 +21,7 @@ public class RedisUtil {
     private static final Logger logger = LoggerFactory.getLogger(RedisUtil.class);
 
     @Autowired
-    private RedisTemplate redisTemplate;
+    private RedisTemplate<String, String> redisTemplate;
 
     public Integer incrementAndExpire(String type) {
         Long id = redisTemplate.opsForValue().increment(type, 1);
@@ -28,16 +29,7 @@ public class RedisUtil {
         return id.intValue();
     }
 
-    public void setAndExpire(String type, Object value) {
-        redisTemplate.opsForValue().set(type, value);
-        redisTemplate.expire(type, 1, TimeUnit.DAYS);
-    }
-
-    public void set(String key, Object value, Integer time, TimeUnit unit) {
-        redisTemplate.opsForValue().set(key, value, time, unit);
-    }
-
-    public void set(String key, Object value) {
+    public void set(String key, String value) {
         redisTemplate.opsForValue().set(key, value);
     }
 
@@ -45,12 +37,12 @@ public class RedisUtil {
         redisTemplate.opsForValue().multiSet(kv);
     }
 
-    public void expire(String key, long timeout, TimeUnit unit) {
-        redisTemplate.expire(key, timeout, unit);
+    public List<String> multiGet(List<String> keys) {
+        return redisTemplate.opsForValue().multiGet(keys);
     }
 
-    public <T> T getObject(String key, Class<T> T) {
-        return (T) redisTemplate.opsForValue().get(key);
+    public String get(String key) {
+        return redisTemplate.opsForValue().get(key);
     }
 
 }

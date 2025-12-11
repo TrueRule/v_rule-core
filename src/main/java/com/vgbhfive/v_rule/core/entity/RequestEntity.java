@@ -5,6 +5,8 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.*;
 
+import java.util.Date;
+
 /**
  * @Author vgbhfive
  * @Date 2025/12/8 12:01
@@ -18,5 +20,45 @@ public class RequestEntity {
 
     @TableId(type = IdType.AUTO)
     private Integer id;
+
+    private String lineNo;
+
+    private String scene;
+
+    private String mobile;
+
+    private String idNumber;
+
+    private String userName;
+
+    private Integer status;
+
+    private String message;
+
+    private String finalDecision;
+
+    private String inputParams;
+
+    private String dataUsed;
+
+    private String record;
+
+    private String interestDetail;
+
+    private String periodDetail;
+
+    private String limitDetail;
+
+    private String customDetail;
+
+    private String graphEndId;
+
+    private String valueEndId;
+
+    private Integer cost;
+
+    private Date createAt;
+
+    private Date updateAt;
 
 }
