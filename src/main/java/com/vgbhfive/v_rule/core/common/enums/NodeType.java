@@ -12,9 +12,9 @@ import lombok.Getter;
 @AllArgsConstructor
 public enum NodeType {
 
-    DIVIDE("DIVIDE", 1),
-    VALUE("VALUE", 2),
-    PRODUCT("PRODUCT", 2);
+    DIVIDE("divide", 1),
+    VALUE("value", 2),
+    PRODUCT("product", 2);
 
     private String name;
 

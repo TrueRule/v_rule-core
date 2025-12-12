@@ -1,9 +1,11 @@
 package com.vgbhfive.v_rule.core.dto.scene;
 
-import com.vgbhfive.v_rule.core.build.handler.node.GraphNode;
-import lombok.AllArgsConstructor;
+import com.vgbhfive.v_rule.core.build.DataCategoryStruct;
+import com.vgbhfive.v_rule.core.build.data.node.BaseNodeData;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.util.List;
 
 /**
  * @Author vgbhfive
@@ -11,9 +13,16 @@ import lombok.NoArgsConstructor;
  */
 @Data
 @NoArgsConstructor
-@AllArgsConstructor
 public class Scene {
 
-    private GraphNode graphNode;
+    private String name;
+
+    private BaseNodeData entry;
+
+    private List<DataCategoryStruct> dataCategoryStructList;
+
+    public Scene(String name) {
+        this.name = name;
+    }
 
 }

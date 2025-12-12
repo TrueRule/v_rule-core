@@ -24,6 +24,9 @@ public abstract class CalculatorBuilder {
 
     public abstract BaseCalculatorData doBuildCalculator(String jsonStr, String partnerId, String scene, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException;
 
+    /**
+     * 策略集节点
+     */
     public static BaseCalculatorData buildCalculator(String id, String partnerId, String scene, Manager manager,  Map<String, Map<String, Object>> cacheMap) throws CoreException {
 
         return null;

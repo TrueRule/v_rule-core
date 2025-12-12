@@ -14,6 +14,7 @@ import java.util.Map;
  */
 @Service
 public class StrategyCalculatorBuilder extends CalculatorBuilder {
+
     @Override
     public CalculatorType type() {
         return null;

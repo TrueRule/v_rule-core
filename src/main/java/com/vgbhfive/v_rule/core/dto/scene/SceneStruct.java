@@ -36,7 +36,7 @@ public class SceneStruct {
      * 分流器
      */
     @Data
-    public static class Divide {
+    public static class Divide implements Comparable<Divide> {
         private String divideNo;
         private String divideName;
         private String sceneNo;
@@ -49,6 +49,11 @@ public class SceneStruct {
         private List<String> productPeriodNoList;
         private List<String> productLimitNoList;
         private List<String> productCustomNoList;
+
+        @Override
+        public int compareTo(Divide divide) {
+            return divide.priority - this.priority;
+        }
     }
 
     /**

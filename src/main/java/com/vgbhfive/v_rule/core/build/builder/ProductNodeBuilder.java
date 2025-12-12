@@ -20,8 +20,11 @@ public class ProductNodeBuilder extends NodeBuilder {
         return NodeType.PRODUCT;
     }
 
+    /**
+     * 产品节点
+     */
     @Override
-    protected BaseNodeData doBuildNode(String jsonStr, String partnerId, String scene, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException {
+    protected BaseNodeData doBuildNode(String jsonStr, String lineNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException {
         return null;
     }
 }

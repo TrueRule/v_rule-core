@@ -20,8 +20,11 @@ public class ValueNodeBuilder extends NodeBuilder {
         return NodeType.VALUE;
     }
 
+    /**
+     * 值节点
+     */
     @Override
-    protected BaseNodeData doBuildNode(String jsonStr, String partnerId, String scene, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException {
+    protected BaseNodeData doBuildNode(String jsonStr, String lineNO, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException {
         return null;
     }
 
