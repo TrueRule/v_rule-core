@@ -4,7 +4,6 @@ import com.google.gson.Gson;
 import com.vgbhfive.v_rule.core.build.data.node.BaseNodeData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
 import com.vgbhfive.v_rule.core.common.enums.NodeType;
-import com.vgbhfive.v_rule.core.dto.scene.SceneStruct;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
 import org.springframework.stereotype.Service;
 
@@ -30,9 +29,8 @@ public class DivideNodeBuilder extends NodeBuilder {
      * 分流器节点
      */
     @Override
-    protected BaseNodeData doBuildNode(String jsonStr, String lineNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException {
+    protected BaseNodeData doBuildNode(String no, String lineNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException {
         // Divide
-        SceneStruct.Divide divide = gson.fromJson(jsonStr, SceneStruct.Divide.class);
 
         // accessStrategy -> calculatorBuilder
         // riskStrategy -> calculatorBuilder

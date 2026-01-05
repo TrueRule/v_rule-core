@@ -26,17 +26,17 @@ public abstract class NodeBuilder {
 
     public abstract NodeType type();
 
-    protected abstract BaseNodeData doBuildNode(String jsonStr, String lineNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException;
+    protected abstract BaseNodeData doBuildNode(String no, String lineNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException;
 
     /**
      * 构建节点
      *
-     * @param jsonStr
+     * @param no
      * @return
      */
-    public static BaseNodeData buildNode(String jsonStr, String type, String lineNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException {
+    public static BaseNodeData buildNode(String no, String type, String lineNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException {
         NodeType nodeType = NodeType.valueOf(type);
-        return nodeBuilderMap.get(nodeType).doBuildNode(jsonStr, lineNo, field, manager, cacheMap);
+        return nodeBuilderMap.get(nodeType).doBuildNode(no, lineNo, field, manager, cacheMap);
     }
 
 }

@@ -1,11 +1,16 @@
 package com.vgbhfive.v_rule.core.build.builder;
 
+import com.vgbhfive.v_rule.core.build.builder.calculator.CalculatorBuilder;
+import com.vgbhfive.v_rule.core.build.data.calculator.BaseCalculatorData;
 import com.vgbhfive.v_rule.core.build.data.node.BaseNodeData;
+import com.vgbhfive.v_rule.core.build.data.node.ProductNodeData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
 import com.vgbhfive.v_rule.core.common.enums.NodeType;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -24,7 +29,37 @@ public class ProductNodeBuilder extends NodeBuilder {
      * 产品节点
      */
     @Override
-    protected BaseNodeData doBuildNode(String jsonStr, String lineNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException {
-        return null;
+    protected BaseNodeData doBuildNode(String no, String lineNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException {
+        List<BaseCalculatorData> interestCalcData = new ArrayList<>();
+        List<BaseCalculatorData> periodCalcData = new ArrayList<>();
+        List<BaseCalculatorData> limitCalcData = new ArrayList<>();
+        List<BaseCalculatorData> customCalcData = new ArrayList<>();
+
+        String[] nos = no.split(","); // ZQ26010500001、ZD26010500002
+        for (String productNo : nos) {
+            String tmpNo = productNo.substring(0, 2);
+            switch (tmpNo) {
+                case "LL":
+                    BaseCalculatorData tmpInterestData = CalculatorBuilder.buildCalculator(productNo, lineNo, field, manager, cacheMap);
+                    interestCalcData.add(tmpInterestData);
+                    break;
+                case "ZQ":
+                    BaseCalculatorData tmpPeriodData = CalculatorBuilder.buildCalculator(productNo, lineNo, field, manager, cacheMap);
+                    periodCalcData.add(tmpPeriodData);
+                    break;
+                case "ED":
+                    BaseCalculatorData tmpLimitData = CalculatorBuilder.buildCalculator(productNo, lineNo, field, manager, cacheMap);
+                    limitCalcData.add(tmpLimitData);
+                    break;
+                case "ZD":
+                    BaseCalculatorData tmpCustomData = CalculatorBuilder.buildCalculator(productNo, lineNo, field, manager, cacheMap);
+                    customCalcData.add(tmpCustomData);
+                    break;
+                default:
+                    throw new CoreException(199, "异常的产品配置信息！");
+            }
+        }
+
+        return new ProductNodeData(interestCalcData, periodCalcData, limitCalcData, customCalcData);
     }
 }

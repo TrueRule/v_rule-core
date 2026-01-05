@@ -15,7 +15,7 @@ public class GraphNodeData extends BaseNodeData {
 
     private BaseNodeData entryNodeData;
 
-    protected GraphNodeData(NodeType nodeType, BaseNodeData entryNodeData) {
+    public GraphNodeData(NodeType nodeType, BaseNodeData entryNodeData) {
         super(nodeType);
         this.entryNodeData = entryNodeData;
     }

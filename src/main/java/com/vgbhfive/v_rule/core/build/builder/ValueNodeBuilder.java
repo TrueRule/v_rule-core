@@ -1,7 +1,10 @@
 package com.vgbhfive.v_rule.core.build.builder;
 
 import com.vgbhfive.v_rule.core.build.data.node.BaseNodeData;
+import com.vgbhfive.v_rule.core.build.data.node.ValueNodeData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
+import com.vgbhfive.v_rule.core.build.value.Value;
+import com.vgbhfive.v_rule.core.build.value.ValueBuilder;
 import com.vgbhfive.v_rule.core.common.enums.NodeType;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
 import org.springframework.stereotype.Service;
@@ -24,8 +27,9 @@ public class ValueNodeBuilder extends NodeBuilder {
      * 值节点
      */
     @Override
-    protected BaseNodeData doBuildNode(String jsonStr, String lineNO, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException {
-        return null;
+    protected BaseNodeData doBuildNode(String no, String lineNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException {
+        Value value = ValueBuilder.buildValue(no);
+        return new ValueNodeData(value);
     }
 
 }
