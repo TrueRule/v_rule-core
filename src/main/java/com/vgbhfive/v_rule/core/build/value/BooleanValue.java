@@ -1,6 +1,7 @@
 package com.vgbhfive.v_rule.core.build.value;
 
 import com.vgbhfive.v_rule.core.common.enums.ValueType;
+import lombok.Getter;
 
 import java.util.Date;
 
@@ -8,6 +9,7 @@ import java.util.Date;
  * @Author vgbhfive
  * @Date 2026/1/5 17:56
  */
+@Getter
 public class BooleanValue extends Value {
 
     private Boolean value;

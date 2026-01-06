@@ -12,7 +12,10 @@ import lombok.Getter;
 public enum CalculatorType {
 
     RULE(1, "rule"),
-    PRODUCT(2, "product");
+    RULE_SET(2, "ruleSet"),
+    PRODUCT(3, "product"),
+    COLLECT(4, "collect"),
+    STRATEGY(5, "strategy");
 
     private Integer id;
 

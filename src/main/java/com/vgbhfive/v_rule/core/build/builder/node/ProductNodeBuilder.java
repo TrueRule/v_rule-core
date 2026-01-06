@@ -1,4 +1,4 @@
-package com.vgbhfive.v_rule.core.build.builder;
+package com.vgbhfive.v_rule.core.build.builder.node;
 
 import com.vgbhfive.v_rule.core.build.builder.calculator.CalculatorBuilder;
 import com.vgbhfive.v_rule.core.build.data.calculator.BaseCalculatorData;
@@ -35,7 +35,8 @@ public class ProductNodeBuilder extends NodeBuilder {
         List<BaseCalculatorData> limitCalcData = new ArrayList<>();
         List<BaseCalculatorData> customCalcData = new ArrayList<>();
 
-        String[] nos = no.split(","); // ZQ26010500001、ZD26010500002
+        // no -> ZQ26010500001、ZD26010500002
+        String[] nos = no.split(",");
         for (String productNo : nos) {
             String tmpNo = productNo.substring(0, 2);
             switch (tmpNo) {

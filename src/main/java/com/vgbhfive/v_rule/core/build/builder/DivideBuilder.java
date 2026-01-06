@@ -1,6 +1,7 @@
 package com.vgbhfive.v_rule.core.build.builder;
 
 import com.google.gson.Gson;
+import com.vgbhfive.v_rule.core.build.builder.node.NodeBuilder;
 import com.vgbhfive.v_rule.core.build.data.node.BaseNodeData;
 import com.vgbhfive.v_rule.core.build.data.node.GraphNodeData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
@@ -28,12 +29,9 @@ public class DivideBuilder {
             return cache;
         }
 
-        // 1. 从manager 中获取scene 的所有数据
-        // scene, field, lineNo, field
-        // [divide、strategy、product、rule、ruleSet、dataSource、dataCategory]
+        // 1. 从manager 中获取scene 的所有数据 product
         String jsonStr = manager.getJsonStr("divide", no, lineNo, field);
         SceneStruct.Divide divide = gson.fromJson(jsonStr, SceneStruct.Divide.class);
-
         List<String> typeNoList = new ArrayList<>();
         divide.getProductInterestNoList().forEach(interestNo -> typeNoList.add("interest_" + interestNo));
         divide.getProductPeriodNoList().forEach(periodNo -> typeNoList.add("period_" + periodNo));

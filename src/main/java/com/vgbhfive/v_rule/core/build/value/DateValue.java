@@ -1,11 +1,11 @@
 package com.vgbhfive.v_rule.core.build.value;
 
 import com.vgbhfive.v_rule.core.common.enums.ValueType;
+import com.vgbhfive.v_rule.core.common.utils.StringUtil;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.Objects;
 
 /**
  * @Author vgbhfive
@@ -25,10 +25,7 @@ public class DateValue extends Value {
 
     @Override
     public String doGetStringValue() {
-        if (Objects.isNull(value)) {
-            return "null";
-        }
-        return value.toString();
+        return StringUtil.toString(this.value);
     }
 
     @Override

@@ -1,4 +1,4 @@
-package com.vgbhfive.v_rule.core.build.builder;
+package com.vgbhfive.v_rule.core.build.builder.node;
 
 import com.vgbhfive.v_rule.core.build.data.node.BaseNodeData;
 import com.vgbhfive.v_rule.core.build.data.node.ValueNodeData;

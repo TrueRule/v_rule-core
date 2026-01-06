@@ -4,6 +4,7 @@ import com.vgbhfive.v_rule.core.build.exception.TypeErrorException;
 import com.vgbhfive.v_rule.core.common.enums.ValueType;
 import lombok.Getter;
 import lombok.Setter;
+import org.apache.commons.lang3.StringUtils;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -169,22 +170,40 @@ public class StringValue extends Value {
 
     @Override
     public boolean contain(Value value) {
-        return false;
+        switch (value.getValueType()) {
+            case INT:
+            case DOUBLE:
+            case LONG:
+            case STRING:
+                return this.value.contains(value.doGetStringValue());
+            default:
+//                RiskLogger.warn("string Value can not do contain to type:" + value.getValueType());
+                return false;
+        }
     }
 
     @Override
     public boolean notContain(Value value) {
-        return false;
+        switch (value.getValueType()) {
+            case INT:
+            case DOUBLE:
+            case LONG:
+            case STRING:
+                return !this.value.contains(value.doGetStringValue());
+            default:
+//                RiskLogger.warn("string Value can not do not contain to type:" + value.getValueType());
+                return false;
+        }
     }
 
     @Override
     public boolean isEmpty(Value value) {
-        return false;
+        return StringUtils.isBlank(this.value);
     }
 
     @Override
     public boolean isNotEmpty(Value value) {
-        return false;
+        return StringUtils.isNotBlank(this.value);
     }
 
     public StringValue(String value) {

@@ -1,5 +1,8 @@
 package com.vgbhfive.v_rule.core.build.value;
 
+import com.google.gson.Gson;
+import com.vgbhfive.v_rule.core.common.enums.ValueType;
+
 import java.util.Date;
 
 /**
@@ -12,71 +15,80 @@ public class JsonValue extends Value {
 
     @Override
     public boolean doGetBooleanValue() {
+        super.error(ValueType.JSON);
         return false;
     }
 
     @Override
     public String doGetStringValue() {
-        return "";
+        return new Gson().toJson(value);
     }
 
     @Override
     public Object doGetObjectValue() {
-        return null;
+        return value;
     }
 
     @Override
     public double doGetNumberValue() {
-        return 0;
+        super.error(ValueType.JSON);
+        return Double.NaN;
     }
 
     @Override
     public Date doGetDateValue(String pattern) {
+        super.error(ValueType.JSON);
         return null;
     }
 
     @Override
     public boolean isIn(Value value) {
+//        RiskLogger.warn("json Value can not do is in");
         return false;
     }
 
     @Override
     public boolean isNotIn(Value value) {
+//        RiskLogger.warn("json Value can not do is not in");
         return false;
     }
 
     @Override
     public boolean isInRange(Value value) {
+//        RiskLogger.warn("json Value can not do is in range");
         return false;
     }
 
     @Override
     public boolean equals(Value value) {
-        return false;
+        return this.value.equals(value.doGetObjectValue());
     }
 
     @Override
     public int compare(Value value) {
-        return 0;
+        throw new ClassCastException(String.format("json value:[%s] can not be compare", value));
     }
 
     @Override
     public boolean contain(Value value) {
+//        RiskLogger.warn("json Value can not do contain");
         return false;
     }
 
     @Override
     public boolean notContain(Value value) {
+//        RiskLogger.warn("json Value can not do not contain");
         return false;
     }
 
     @Override
     public boolean isEmpty(Value value) {
-        return false;
+        return this.judgeIsNull();
     }
 
     @Override
     public boolean isNotEmpty(Value value) {
-        return false;
+        return !this.judgeIsNull();
     }
+
 }

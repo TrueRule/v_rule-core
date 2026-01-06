@@ -14,13 +14,14 @@ import java.util.Map;
  */
 @Service
 public class RuleSetCalculatorBuilder extends CalculatorBuilder {
+
     @Override
     public CalculatorType type() {
-        return null;
+        return CalculatorType.RULE_SET;
     }
 
     @Override
-    public BaseCalculatorData doBuildCalculator(String jsonStr, String partnerId, String scene, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException {
+    public BaseCalculatorData doBuildCalculator(String no, String lineNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException {
         return null;
     }
 }

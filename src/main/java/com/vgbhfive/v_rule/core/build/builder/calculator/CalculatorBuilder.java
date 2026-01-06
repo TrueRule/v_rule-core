@@ -1,8 +1,10 @@
 package com.vgbhfive.v_rule.core.build.builder.calculator;
 
+import com.google.gson.Gson;
 import com.vgbhfive.v_rule.core.build.data.calculator.BaseCalculatorData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
 import com.vgbhfive.v_rule.core.common.enums.CalculatorType;
+import com.vgbhfive.v_rule.core.dto.scene.SceneStruct;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
 
 import java.util.HashMap;
@@ -22,12 +24,15 @@ public abstract class CalculatorBuilder {
 
     public abstract CalculatorType type();
 
-    public abstract BaseCalculatorData doBuildCalculator(String jsonStr, String partnerId, String scene, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException;
+    public abstract BaseCalculatorData doBuildCalculator(String no, String lingNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException;
 
-    /**
-     * 策略集节点
-     */
-    public static BaseCalculatorData buildCalculator(String id, String partnerId, String scene, Manager manager,  Map<String, Map<String, Object>> cacheMap) throws CoreException {
+    public static BaseCalculatorData buildCalculator(String id, String lingNo, String field, Manager manager,  Map<String, Map<String, Object>> cacheMap) throws CoreException {
+        String jsonStr = manager.getJsonStr("strategy", id, lingNo, field);
+        SceneStruct.Strategy strategy = new Gson().fromJson(jsonStr, SceneStruct.Strategy.class);
+
+        for (String ruleNo : strategy.getRuleNoList()) {
+
+        }
 
         return null;
     }

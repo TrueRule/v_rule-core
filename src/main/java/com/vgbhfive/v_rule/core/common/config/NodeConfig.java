@@ -1,6 +1,6 @@
 package com.vgbhfive.v_rule.core.common.config;
 
-import com.vgbhfive.v_rule.core.build.builder.NodeBuilder;
+import com.vgbhfive.v_rule.core.build.builder.node.NodeBuilder;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
