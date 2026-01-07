@@ -2,7 +2,7 @@ package com.vgbhfive.v_rule.core.build.handler.calculator;
 
 import com.vgbhfive.v_rule.core.build.GlobalData;
 import com.vgbhfive.v_rule.core.build.Record;
-import com.vgbhfive.v_rule.core.build.data.calculator.RuleSetCalculatorData;
+import com.vgbhfive.v_rule.core.build.data.calculator.StrategySetData;
 import com.vgbhfive.v_rule.core.build.value.Value;
 import org.springframework.stereotype.Service;
 
@@ -12,9 +12,9 @@ import org.springframework.stereotype.Service;
  * @Date 2025/12/8 11:40
  */
 @Service
-public class RuleSetCalculator extends BaseCalculator<RuleSetCalculatorData> {
+public class RuleSetCalculator extends BaseCalculator<StrategySetData> {
     @Override
-    public Value doValue(GlobalData globalData, Record record, RuleSetCalculatorData data) {
+    public Value doValue(GlobalData globalData, Record record, StrategySetData data) {
         return null;
     }
 }

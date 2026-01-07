@@ -28,4 +28,13 @@ public enum NodeType {
         return this.attribute == 2;
     }
 
+    public static NodeType getInstance(String type) {
+        for (NodeType value : NodeType.values()) {
+            if (type.equals(value.getName())) {
+                return value;
+            }
+        }
+        return null;
+    }
+
 }

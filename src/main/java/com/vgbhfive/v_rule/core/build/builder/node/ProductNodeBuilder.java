@@ -41,19 +41,19 @@ public class ProductNodeBuilder extends NodeBuilder {
             String tmpNo = productNo.substring(0, 2);
             switch (tmpNo) {
                 case "LL":
-                    BaseCalculatorData tmpInterestData = CalculatorBuilder.buildCalculator(productNo, lineNo, field, manager, cacheMap);
+                    BaseCalculatorData tmpInterestData = CalculatorBuilder.buildCalculator(productNo, "product", lineNo, field, manager, cacheMap);
                     interestCalcData.add(tmpInterestData);
                     break;
                 case "ZQ":
-                    BaseCalculatorData tmpPeriodData = CalculatorBuilder.buildCalculator(productNo, lineNo, field, manager, cacheMap);
+                    BaseCalculatorData tmpPeriodData = CalculatorBuilder.buildCalculator(productNo, "product", lineNo, field, manager, cacheMap);
                     periodCalcData.add(tmpPeriodData);
                     break;
                 case "ED":
-                    BaseCalculatorData tmpLimitData = CalculatorBuilder.buildCalculator(productNo, lineNo, field, manager, cacheMap);
+                    BaseCalculatorData tmpLimitData = CalculatorBuilder.buildCalculator(productNo, "product", lineNo, field, manager, cacheMap);
                     limitCalcData.add(tmpLimitData);
                     break;
                 case "ZD":
-                    BaseCalculatorData tmpCustomData = CalculatorBuilder.buildCalculator(productNo, lineNo, field, manager, cacheMap);
+                    BaseCalculatorData tmpCustomData = CalculatorBuilder.buildCalculator(productNo, "product", lineNo, field, manager, cacheMap);
                     customCalcData.add(tmpCustomData);
                     break;
                 default:

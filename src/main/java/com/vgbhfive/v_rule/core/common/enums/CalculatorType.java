@@ -19,6 +19,15 @@ public enum CalculatorType {
 
     private Integer id;
 
-    private String desc;
+    private String type;
+
+    public static CalculatorType getInstance(String type) {
+        for (CalculatorType value : CalculatorType.values()) {
+            if (type.equals(value.getType())) {
+                return value;
+            }
+        }
+        return null;
+    }
 
 }

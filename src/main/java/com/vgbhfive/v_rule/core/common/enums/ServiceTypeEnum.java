@@ -1,6 +1,5 @@
 package com.vgbhfive.v_rule.core.common.enums;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 /**
@@ -9,6 +8,17 @@ import lombok.Getter;
  * @date: 2025/12/8 23:08
  */
 @Getter
-@AllArgsConstructor
 public enum ServiceTypeEnum {
+
+    COLLECT(1, "collect");
+
+    private Integer id;
+
+    private String desc;
+
+    ServiceTypeEnum(Integer id, String desc) {
+        this.id = id;
+        this.desc = desc;
+    }
+
 }

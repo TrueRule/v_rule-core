@@ -23,7 +23,7 @@ public class CollectorCalculatorData extends BaseCalculatorData {
 
     @Override
     public ServiceTypeEnum getServiceType() {
-        return null;
+        return ServiceTypeEnum.COLLECT;
     }
 
 }

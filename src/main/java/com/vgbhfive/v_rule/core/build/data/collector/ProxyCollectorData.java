@@ -1,14 +1,16 @@
-package com.vgbhfive.v_rule.core.build.data.calculator;
+package com.vgbhfive.v_rule.core.build.data.collector;
 
 import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
 
 /**
  * @Author vgbhfive
- * @Date 2025/12/8 11:55
+ * @Date 2026/1/7 12:07
  */
-public class RuleSetCalculatorData extends BaseCalculatorData {
+public class ProxyCollectorData extends BaseCollectorData {
+
     @Override
     public ServiceTypeEnum getServiceType() {
         return null;
     }
+
 }

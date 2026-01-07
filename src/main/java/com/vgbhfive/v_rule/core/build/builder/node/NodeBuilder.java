@@ -35,7 +35,7 @@ public abstract class NodeBuilder {
      * @return
      */
     public static BaseNodeData buildNode(String no, String type, String lineNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException {
-        NodeType nodeType = NodeType.valueOf(type);
+        NodeType nodeType = NodeType.getInstance(type);
         return nodeBuilderMap.get(nodeType).doBuildNode(no, lineNo, field, manager, cacheMap);
     }
 

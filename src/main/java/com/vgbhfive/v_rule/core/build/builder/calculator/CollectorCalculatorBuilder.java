@@ -21,7 +21,7 @@ public class CollectorCalculatorBuilder extends CalculatorBuilder {
     }
 
     @Override
-    public BaseCalculatorData doBuildCalculator(String no, String lineNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException {
+    public BaseCalculatorData doBuildCalculator(String jsonStr, String lineNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException {
         return null;
     }
 

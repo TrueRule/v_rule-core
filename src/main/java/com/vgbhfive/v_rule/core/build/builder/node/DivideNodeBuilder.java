@@ -39,7 +39,7 @@ public class DivideNodeBuilder extends NodeBuilder {
         boolean isDivide = no.startsWith("FLQ");
         Data nodeData = null;
         if (isStrategy) {
-            nodeData = CalculatorBuilder.buildCalculator(no, lineNo, field, manager, cacheMap);
+            nodeData = CalculatorBuilder.buildCalculator(no, "strategy", lineNo, field, manager, cacheMap);
         } else if (isDivide) {
             nodeData = DivideBuilder.buildDivide(no, lineNo, field, manager, cacheMap);
         } else {
