@@ -1,6 +1,6 @@
 package com.vgbhfive.v_rule.core.build.handler.node;
 
-import com.vgbhfive.v_rule.core.build.Decision;
+import com.vgbhfive.v_rule.core.common.enums.Decision;
 import com.vgbhfive.v_rule.core.build.GlobalData;
 import com.vgbhfive.v_rule.core.build.Record;
 import com.vgbhfive.v_rule.core.build.RunResult;

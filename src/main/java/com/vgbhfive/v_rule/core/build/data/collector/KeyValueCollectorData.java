@@ -13,7 +13,10 @@ public class KeyValueCollectorData extends BaseCollectorData {
 
     private String sourceType;
 
-    private String data;
+    public KeyValueCollectorData(String sourceFrom, String sourceType) {
+        this.sourceFrom = sourceFrom;
+        this.sourceType = sourceType;
+    }
 
     @Override
     public ServiceTypeEnum getServiceType() {

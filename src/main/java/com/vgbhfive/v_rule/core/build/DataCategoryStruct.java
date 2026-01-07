@@ -9,8 +9,19 @@ import lombok.Data;
 @Data
 public class DataCategoryStruct {
 
+    private String name;
+
     private String sourceFrom;
 
     private String sourceType;
+
+    private int priority;
+
+    public DataCategoryStruct(String name, String sourceFrom, String sourceType, Integer priority) {
+        this.name = name;
+        this.sourceFrom = sourceFrom;
+        this.sourceType = sourceType;
+        this.priority = priority;
+    }
 
 }

@@ -1,8 +1,12 @@
 package com.vgbhfive.v_rule.core.build.builder.calculator;
 
 import com.google.gson.Gson;
+import com.vgbhfive.v_rule.core.build.builder.BuilderCache;
 import com.vgbhfive.v_rule.core.build.data.calculator.BaseCalculatorData;
+import com.vgbhfive.v_rule.core.build.data.calculator.StrategyData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
+import com.vgbhfive.v_rule.core.build.expression.Expression;
+import com.vgbhfive.v_rule.core.build.expression.ExpressionBuilder;
 import com.vgbhfive.v_rule.core.common.enums.CalculatorType;
 import com.vgbhfive.v_rule.core.dto.scene.SceneStruct;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
@@ -31,9 +35,26 @@ public class RuleCalculatorBuilder extends CalculatorBuilder {
         SceneStruct.Rule rule = gson.fromJson(jsonStr, SceneStruct.Rule.class);
 
         // dataSource
+        BaseCalculatorData collectorData = CalculatorBuilder.buildCalculator(rule.getDataSourceNo(), "dataSource", lineNo, field, manager, cacheMap);
 
         // threshold
+        BaseCalculatorData thresholdCollectorData = null;
+        if ("dataSource".equals(rule.getThresholdType())) {
+            thresholdCollectorData = CalculatorBuilder.buildCalculator(rule.getThreshold(), "dataSource", lineNo, field, manager, cacheMap);
+        }
 
-        return null;
+        // expression
+        Expression expression = ExpressionBuilder.buildExpression();
+
+        StrategyData strategyData = new StrategyData(collectorData, thresholdCollectorData, expression);
+        strategyData.setKey(rule.getNo());
+        strategyData.setDesc(rule.getName());
+
+        //缓存
+        StrategyData cache = BuilderCache.checkCache(StrategyData.class, lineNo, field, cacheMap, rule.getNo());
+        if (cache == null){
+            BuilderCache.addCache(strategyData, StrategyData.class, lineNo, field, cacheMap, rule.getNo());
+        }
+        return strategyData;
     }
 }

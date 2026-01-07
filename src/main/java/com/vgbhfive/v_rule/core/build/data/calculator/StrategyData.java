@@ -1,18 +1,34 @@
 package com.vgbhfive.v_rule.core.build.data.calculator;
 
+import com.vgbhfive.v_rule.core.build.data.Data;
+import com.vgbhfive.v_rule.core.build.expression.Expression;
 import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * @Author vgbhfive
  * @Date 2026/1/7 11:31
  */
-@Data
+@Getter
+@Setter
 public class StrategyData extends BaseCalculatorData {
+
+    private Data data;
+
+    private Data compareData;
+
+    private Expression expression;
+
+    public StrategyData(Data data, Data compareData, Expression expression) {
+        this.data = data;
+        this.compareData = compareData;
+        this.expression = expression;
+    }
 
     @Override
     public ServiceTypeEnum getServiceType() {
-        return null;
+        return ServiceTypeEnum.RULE;
     }
 
 }

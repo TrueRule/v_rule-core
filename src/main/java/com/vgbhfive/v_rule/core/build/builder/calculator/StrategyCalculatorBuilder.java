@@ -1,10 +1,8 @@
 package com.vgbhfive.v_rule.core.build.builder.calculator;
 
 import com.google.gson.Gson;
-import com.vgbhfive.v_rule.core.build.builder.BuilderCache;
 import com.vgbhfive.v_rule.core.build.data.calculator.BaseCalculatorData;
 import com.vgbhfive.v_rule.core.build.data.calculator.StrategyCalculatorData;
-import com.vgbhfive.v_rule.core.build.data.calculator.StrategyData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
 import com.vgbhfive.v_rule.core.common.enums.CalculatorType;
 import com.vgbhfive.v_rule.core.common.enums.StrategyModelEnum;
@@ -15,7 +13,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
-import java.util.Objects;
 
 /**
  * @Author vgbhfive
@@ -50,24 +47,19 @@ public class StrategyCalculatorBuilder extends CalculatorBuilder {
 
         for (SceneStruct.StrategyDetail detail : strategy.getStrategyDetailList()) {
             String no = detail.getDetailNo();
-            BaseCalculatorData tmpData;
+
+            BaseCalculatorData calculatorData;
             switch (detail.getRuleType()) {
                 case "rule":
-                    tmpData = CalculatorBuilder.buildCalculator(no, "rule", lingNo, field, manager, cacheMap);
+                    calculatorData = CalculatorBuilder.buildCalculator(no, "rule", lingNo, field, manager, cacheMap);
                     break;
                 case "rule_set":
-                    tmpData = CalculatorBuilder.buildCalculator(no, "rule_set", lingNo, field, manager, cacheMap);
+                    calculatorData = CalculatorBuilder.buildCalculator(no, "rule_set", lingNo, field, manager, cacheMap);
                     break;
                 default:
                     throw new CoreException(199, "异常规则类型");
             }
-            StrategyData strategyData = new StrategyData();
-            //缓存
-            StrategyData cache = BuilderCache.checkCache(StrategyData.class, lingNo, field, cacheMap, no);
-            if (Objects.isNull(cache)){
-                BuilderCache.addCache(strategyData, StrategyData.class, lingNo, field, cacheMap, no);
-            }
-            strategyCalculatorData.addStrategyDataList(strategyData);
+            strategyCalculatorData.addStrategyDataList(calculatorData);
         }
 
         strategyCalculatorData.setKey(strategy.getNo());

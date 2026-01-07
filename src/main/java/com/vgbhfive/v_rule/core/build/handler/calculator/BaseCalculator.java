@@ -29,4 +29,5 @@ public abstract class BaseCalculator<T extends BaseCalculatorData> implements Ca
     public String getKey(T data) {
         return data.getKey();
     }
+
 }

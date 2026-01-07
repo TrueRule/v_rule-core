@@ -10,7 +10,11 @@ import lombok.Getter;
 @Getter
 public enum ServiceTypeEnum {
 
-    COLLECT(1, "collect");
+    COLLECT(1, "collect"),
+    PRODUCT(2, "product"),
+    STRATEGY(3, "strategy"),
+    RULE(4, "rule"),
+    RULE_SET(5, "rule_set");
 
     private Integer id;
 

@@ -19,19 +19,19 @@ public class StrategyCalculatorData extends BaseCalculatorData {
 
     private String model;
 
-    private List<StrategyData> strategyDataList;
+    private List<BaseCalculatorData> strategyDataList;
 
     public StrategyCalculatorData() {
         this.strategyDataList = new ArrayList<>();
     }
 
-    public void addStrategyDataList(StrategyData data) {
+    public void addStrategyDataList(BaseCalculatorData data) {
         this.strategyDataList.add(data);
     }
 
     @Override
     public ServiceTypeEnum getServiceType() {
-        return null;
+        return ServiceTypeEnum.STRATEGY;
     }
 
 }

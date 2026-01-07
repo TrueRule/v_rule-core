@@ -2,9 +2,14 @@ package com.vgbhfive.v_rule.core.build.handler.collector;
 
 import com.vgbhfive.v_rule.core.build.DataCategoryStruct;
 import com.vgbhfive.v_rule.core.build.GlobalData;
+import com.vgbhfive.v_rule.core.build.Record;
 import com.vgbhfive.v_rule.core.build.RunResult;
+import com.vgbhfive.v_rule.core.build.caller.DataCaller;
 import com.vgbhfive.v_rule.core.build.data.collector.BaseCollectorData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
+import com.vgbhfive.v_rule.core.build.factory.CallerFactory;
+
+import java.util.Objects;
 
 /**
  * @Author vgbhfive
@@ -18,6 +23,18 @@ public abstract class BaseCollector<T extends BaseCollectorData> implements Coll
     }
 
     public abstract RunResult doValue(GlobalData globalData, T data);
+
+    protected Object getHandler(GlobalData globalData, DataCategoryStruct dataCategoryStruct, Record record) throws CoreException {
+        DataCaller caller = null;
+        // TODO
+        caller = CallerFactory.getCaller(dataCategoryStruct.getSourceFrom(), dataCategoryStruct.getSourceType());
+
+        if (Objects.isNull(record)) {
+            return caller.getData(globalData, dataCategoryStruct);
+        } else {
+            return caller.getData(globalData, dataCategoryStruct, record);
+        }
+    }
 
     @Override
     public final DataCategoryStruct getDataCategoryStruct(T data) {
@@ -33,4 +50,5 @@ public abstract class BaseCollector<T extends BaseCollectorData> implements Coll
     public String getKey(T data) {
         return data.getKey();
     }
+
 }

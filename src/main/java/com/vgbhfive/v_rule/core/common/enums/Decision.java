@@ -1,4 +1,4 @@
-package com.vgbhfive.v_rule.core.build;
+package com.vgbhfive.v_rule.core.common.enums;
 
 import com.vgbhfive.v_rule.core.build.value.StringValue;
 import com.vgbhfive.v_rule.core.build.value.Value;

@@ -1,6 +1,7 @@
 package com.vgbhfive.v_rule.core.build;
 
 import com.vgbhfive.v_rule.core.build.value.Value;
+import com.vgbhfive.v_rule.core.common.enums.Decision;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -17,7 +18,7 @@ public class Record {
 
     private String id;
 
-    // 记录拒绝原因时的规则id
+    // 记录拒绝的规则ID
     private String hitRule;
 
     private String nodeName;
