@@ -7,7 +7,7 @@ import com.vgbhfive.v_rule.core.build.data.Data;
 import com.vgbhfive.v_rule.core.build.data.node.BaseNodeData;
 import com.vgbhfive.v_rule.core.build.data.node.DivideNodeData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
-import com.vgbhfive.v_rule.core.common.enums.NodeType;
+import com.vgbhfive.v_rule.core.common.enums.NodeTypeEnum;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
 import org.springframework.stereotype.Service;
 
@@ -25,8 +25,8 @@ public class DivideNodeBuilder extends NodeBuilder {
     private Gson gson;
 
     @Override
-    public NodeType type() {
-        return NodeType.DIVIDE;
+    public NodeTypeEnum type() {
+        return NodeTypeEnum.DIVIDE;
     }
 
     /**

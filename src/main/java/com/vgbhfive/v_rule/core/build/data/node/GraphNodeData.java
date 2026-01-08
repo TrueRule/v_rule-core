@@ -1,6 +1,6 @@
 package com.vgbhfive.v_rule.core.build.data.node;
 
-import com.vgbhfive.v_rule.core.common.enums.NodeType;
+import com.vgbhfive.v_rule.core.common.enums.NodeTypeEnum;
 import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
 import lombok.Getter;
 import lombok.Setter;
@@ -15,7 +15,7 @@ public class GraphNodeData extends BaseNodeData {
 
     private BaseNodeData entryNodeData;
 
-    public GraphNodeData(NodeType nodeType, BaseNodeData entryNodeData) {
+    public GraphNodeData(NodeTypeEnum nodeType, BaseNodeData entryNodeData) {
         super(nodeType);
         this.entryNodeData = entryNodeData;
     }

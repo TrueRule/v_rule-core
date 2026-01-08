@@ -5,7 +5,8 @@ import com.vgbhfive.v_rule.core.build.data.calculator.BaseCalculatorData;
 import com.vgbhfive.v_rule.core.build.data.node.BaseNodeData;
 import com.vgbhfive.v_rule.core.build.data.node.ProductNodeData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
-import com.vgbhfive.v_rule.core.common.enums.NodeType;
+import com.vgbhfive.v_rule.core.common.enums.NodeTypeEnum;
+import com.vgbhfive.v_rule.core.common.enums.ProductTypeEnum;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
 import org.springframework.stereotype.Service;
 
@@ -21,8 +22,8 @@ import java.util.Map;
 public class ProductNodeBuilder extends NodeBuilder {
 
     @Override
-    public NodeType type() {
-        return NodeType.PRODUCT;
+    public NodeTypeEnum type() {
+        return NodeTypeEnum.PRODUCT;
     }
 
     /**
@@ -38,21 +39,21 @@ public class ProductNodeBuilder extends NodeBuilder {
         // no -> ZQ26010500001、ZD26010500002
         String[] nos = no.split(",");
         for (String productNo : nos) {
-            String tmpNo = productNo.substring(0, 2);
-            switch (tmpNo) {
-                case "LL":
+            ProductTypeEnum typeEnum = ProductTypeEnum.getInstanceByPrevNo(productNo.substring(0, 2));
+            switch (typeEnum) {
+                case INTEREST:
                     BaseCalculatorData tmpInterestData = CalculatorBuilder.buildCalculator(productNo, "product", lineNo, field, manager, cacheMap);
                     interestCalcData.add(tmpInterestData);
                     break;
-                case "ZQ":
+                case PERIOD:
                     BaseCalculatorData tmpPeriodData = CalculatorBuilder.buildCalculator(productNo, "product", lineNo, field, manager, cacheMap);
                     periodCalcData.add(tmpPeriodData);
                     break;
-                case "ED":
+                case LIMIT:
                     BaseCalculatorData tmpLimitData = CalculatorBuilder.buildCalculator(productNo, "product", lineNo, field, manager, cacheMap);
                     limitCalcData.add(tmpLimitData);
                     break;
-                case "ZD":
+                case CUSTOM:
                     BaseCalculatorData tmpCustomData = CalculatorBuilder.buildCalculator(productNo, "product", lineNo, field, manager, cacheMap);
                     customCalcData.add(tmpCustomData);
                     break;

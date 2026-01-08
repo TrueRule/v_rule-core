@@ -2,7 +2,7 @@ package com.vgbhfive.v_rule.core.build.builder.node;
 
 import com.vgbhfive.v_rule.core.build.data.node.BaseNodeData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
-import com.vgbhfive.v_rule.core.common.enums.NodeType;
+import com.vgbhfive.v_rule.core.common.enums.NodeTypeEnum;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,13 +18,13 @@ public abstract class NodeBuilder {
 
     private static final Logger logger = LoggerFactory.getLogger(NodeBuilder.class);
 
-    private static Map<NodeType, NodeBuilder> nodeBuilderMap = new HashMap<>();
+    private static Map<NodeTypeEnum, NodeBuilder> nodeBuilderMap = new HashMap<>();
 
-    public void register(NodeType nodeType, NodeBuilder nodeBuilder) {
+    public void register(NodeTypeEnum nodeType, NodeBuilder nodeBuilder) {
         nodeBuilderMap.put(nodeType, nodeBuilder);
     }
 
-    public abstract NodeType type();
+    public abstract NodeTypeEnum type();
 
     protected abstract BaseNodeData doBuildNode(String no, String lineNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException;
 
@@ -35,7 +35,7 @@ public abstract class NodeBuilder {
      * @return
      */
     public static BaseNodeData buildNode(String no, String type, String lineNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException {
-        NodeType nodeType = NodeType.getInstance(type);
+        NodeTypeEnum nodeType = NodeTypeEnum.getInstance(type);
         return nodeBuilderMap.get(nodeType).doBuildNode(no, lineNo, field, manager, cacheMap);
     }
 

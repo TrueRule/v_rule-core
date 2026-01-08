@@ -7,7 +7,7 @@ import com.vgbhfive.v_rule.core.build.data.node.GraphNodeData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
 import com.vgbhfive.v_rule.core.build.handler.DiversionItem;
 import com.vgbhfive.v_rule.core.build.handler.node.Node;
-import com.vgbhfive.v_rule.core.common.enums.NodeType;
+import com.vgbhfive.v_rule.core.common.enums.NodeTypeEnum;
 import com.vgbhfive.v_rule.core.dto.scene.SceneStruct;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
 
@@ -69,7 +69,7 @@ public class DivideBuilder {
         }
 
         // 3.构建nodeData
-        NodeType divideType = NodeType.DIVIDE;
+        NodeTypeEnum divideType = NodeTypeEnum.DIVIDE;
         GraphNodeData node = new GraphNodeData(divideType, nodeDataMap.get(entry));
         node.setKey(divide.getNo());
         node.setDesc(divide.getName());

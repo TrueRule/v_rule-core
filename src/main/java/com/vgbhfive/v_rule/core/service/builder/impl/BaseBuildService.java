@@ -45,8 +45,6 @@ public abstract class BaseBuildService implements BuildService {
         BaseNodeData entryNode = DivideBuilder.buildDivide(entryNo, lineNo, field, manager, cacheMap);
         scene.setEntry(entryNode);
 
-        // 3. 加载数据源分类、数据源
-
         return scene;
     }
 

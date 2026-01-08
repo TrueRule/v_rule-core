@@ -10,7 +10,7 @@ import lombok.Getter;
  */
 @Getter
 @AllArgsConstructor
-public enum NodeType {
+public enum NodeTypeEnum {
 
     DIVIDE("diversion", 1),
     VALUE("value", 2),
@@ -28,8 +28,8 @@ public enum NodeType {
         return this.attribute == 2;
     }
 
-    public static NodeType getInstance(String type) {
-        for (NodeType value : NodeType.values()) {
+    public static NodeTypeEnum getInstance(String type) {
+        for (NodeTypeEnum value : NodeTypeEnum.values()) {
             if (type.equals(value.getName())) {
                 return value;
             }

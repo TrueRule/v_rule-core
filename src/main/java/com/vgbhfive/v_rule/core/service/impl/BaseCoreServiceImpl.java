@@ -1,7 +1,13 @@
 package com.vgbhfive.v_rule.core.service.impl;
 
 import com.vgbhfive.v_rule.core.build.GlobalData;
+import com.vgbhfive.v_rule.core.build.Record;
+import com.vgbhfive.v_rule.core.build.RunResult;
+import com.vgbhfive.v_rule.core.build.data.node.BaseNodeData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
+import com.vgbhfive.v_rule.core.build.factory.HandlerFactory;
+import com.vgbhfive.v_rule.core.build.value.NullValue;
+import com.vgbhfive.v_rule.core.build.value.Value;
 import com.vgbhfive.v_rule.core.dto.scene.CoreResult;
 import com.vgbhfive.v_rule.core.dto.scene.Scene;
 import com.vgbhfive.v_rule.core.entity.RequestEntity;
@@ -62,7 +68,36 @@ public abstract class BaseCoreServiceImpl implements CoreService {
         Scene scene = this.getScene(globalData.getLineNo(), globalData.getField());
         globalData.setScene(scene);
 
-        return null;
+        // run scene
+        return doRunResult(scene, globalData);
+    }
+
+    private CoreResult doRunResult(Scene scene, GlobalData globalData) {
+        Value resultValue = NullValue.NULL_Value;
+        Record record = null;
+        CoreResult coreResult = new CoreResult();
+
+        // run scene
+        try {
+            BaseNodeData entryNode = scene.getEntry();
+            RunResult runResult = HandlerFactory.getHandler(entryNode.getDataType(), entryNode.getNodeType()).
+                    getValue(globalData, entryNode);
+            resultValue = runResult.getValue();
+            record = runResult.getRecord();
+        } catch (CoreException e) {
+            coreResult.setCode(e.getExceptionType());
+            coreResult.setMessage(e.getMessage());
+        } catch (NullPointerException e) {
+            coreResult.setCode(-1);
+            coreResult.setMessage("null point exception");
+        } catch (Exception e) {
+            coreResult.setCode(-1);
+            coreResult.setMessage("error");
+        }
+
+        coreResult.setRecord(record);
+        coreResult.setValue(resultValue);
+        return coreResult;
     }
 
     protected abstract Manager getManager();

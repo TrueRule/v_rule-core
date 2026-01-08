@@ -27,7 +27,7 @@ public class Expression implements DecisionExpression {
     }
 
     @Override
-    public RunResult getDecisionValue(Value target, GlobalData globalData) {
+    public RunResult getValueDecision(Value target, GlobalData globalData) {
         return null;
     }
 

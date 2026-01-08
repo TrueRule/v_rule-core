@@ -25,6 +25,6 @@ public interface DecisionExpression {
      * @param globalData
      * @return
      */
-    RunResult getDecisionValue(Value target, GlobalData globalData);
+    RunResult getValueDecision(Value target, GlobalData globalData);
 
 }

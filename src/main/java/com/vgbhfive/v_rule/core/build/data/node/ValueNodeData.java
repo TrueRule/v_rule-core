@@ -1,7 +1,7 @@
 package com.vgbhfive.v_rule.core.build.data.node;
 
 import com.vgbhfive.v_rule.core.build.value.Value;
-import com.vgbhfive.v_rule.core.common.enums.NodeType;
+import com.vgbhfive.v_rule.core.common.enums.NodeTypeEnum;
 import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
 import lombok.Getter;
 import lombok.Setter;
@@ -17,7 +17,7 @@ public class ValueNodeData extends BaseNodeData {
     private Value value;
 
     public ValueNodeData(Value value) {
-        super(NodeType.VALUE);
+        super(NodeTypeEnum.VALUE);
         this.value = value;
     }
 

@@ -15,4 +15,19 @@ public class ExpressionBuilder {
         return null;
     }
 
+    /**
+     * TODO
+     * @return
+     */
+    public static Expression buildValueExpression() {
+        // productType
+        // key
+        // value
+        // valueType
+        // unit
+        // method
+        // compare
+        return null;
+    }
+
 }

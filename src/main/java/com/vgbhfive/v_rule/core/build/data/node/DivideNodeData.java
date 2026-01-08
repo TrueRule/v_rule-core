@@ -2,7 +2,7 @@ package com.vgbhfive.v_rule.core.build.data.node;
 
 import com.vgbhfive.v_rule.core.build.data.Data;
 import com.vgbhfive.v_rule.core.build.value.Value;
-import com.vgbhfive.v_rule.core.common.enums.NodeType;
+import com.vgbhfive.v_rule.core.common.enums.NodeTypeEnum;
 import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
 import lombok.Getter;
 import lombok.Setter;
@@ -22,7 +22,7 @@ public class DivideNodeData extends BaseNodeData {
     private Data baseData;
 
     public DivideNodeData(List<Value> rangeList, Data baseData) {
-        super(NodeType.DIVIDE);
+        super(NodeTypeEnum.DIVIDE);
         this.rangeList = rangeList;
         this.baseData = baseData;
     }

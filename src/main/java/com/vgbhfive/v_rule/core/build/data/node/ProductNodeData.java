@@ -1,7 +1,7 @@
 package com.vgbhfive.v_rule.core.build.data.node;
 
 import com.vgbhfive.v_rule.core.build.data.calculator.BaseCalculatorData;
-import com.vgbhfive.v_rule.core.common.enums.NodeType;
+import com.vgbhfive.v_rule.core.common.enums.NodeTypeEnum;
 import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
 import lombok.Getter;
 import lombok.Setter;
@@ -29,7 +29,7 @@ public class ProductNodeData extends BaseNodeData {
 
     public ProductNodeData(List<BaseCalculatorData> interestCalculatorData, List<BaseCalculatorData> periodCalculatorData,
                        List<BaseCalculatorData> limitCalculatorData, List<BaseCalculatorData> customCalculatorData) {
-        super(NodeType.PRODUCT);
+        super(NodeTypeEnum.PRODUCT);
         this.interestCalculatorData = interestCalculatorData;
         this.periodCalculatorData = periodCalculatorData;
         this.limitCalculatorData = limitCalculatorData;

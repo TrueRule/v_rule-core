@@ -3,7 +3,7 @@ package com.vgbhfive.v_rule.core.build.data.node;
 import com.vgbhfive.v_rule.core.build.handler.DiversionItem;
 import com.vgbhfive.v_rule.core.build.data.Data;
 import com.vgbhfive.v_rule.core.common.enums.DataTypeEnum;
-import com.vgbhfive.v_rule.core.common.enums.NodeType;
+import com.vgbhfive.v_rule.core.common.enums.NodeTypeEnum;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -18,11 +18,11 @@ import java.util.Map;
 @Setter
 public abstract class BaseNodeData extends Data {
 
-    protected NodeType nodeType;
+    protected NodeTypeEnum nodeType;
 
     private Map<String, DiversionItem> diversionMap;
 
-    protected BaseNodeData(NodeType nodeType) {
+    protected BaseNodeData(NodeTypeEnum nodeType) {
         this.nodeType = nodeType;
         this.diversionMap = new HashMap<>();
     }

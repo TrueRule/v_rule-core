@@ -5,7 +5,7 @@ import com.vgbhfive.v_rule.core.build.data.node.ValueNodeData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
 import com.vgbhfive.v_rule.core.build.value.Value;
 import com.vgbhfive.v_rule.core.build.value.ValueBuilder;
-import com.vgbhfive.v_rule.core.common.enums.NodeType;
+import com.vgbhfive.v_rule.core.common.enums.NodeTypeEnum;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
 import org.springframework.stereotype.Service;
 
@@ -19,8 +19,8 @@ import java.util.Map;
 public class ValueNodeBuilder extends NodeBuilder {
 
     @Override
-    public NodeType type() {
-        return NodeType.VALUE;
+    public NodeTypeEnum type() {
+        return NodeTypeEnum.VALUE;
     }
 
     /**
