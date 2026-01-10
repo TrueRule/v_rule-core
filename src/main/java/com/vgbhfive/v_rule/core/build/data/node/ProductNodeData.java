@@ -38,6 +38,6 @@ public class ProductNodeData extends BaseNodeData {
 
     @Override
     public ServiceTypeEnum getServiceType() {
-        return null;
+        return ServiceTypeEnum.PRODUCT;
     }
 }

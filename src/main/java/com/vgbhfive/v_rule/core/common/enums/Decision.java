@@ -2,6 +2,7 @@ package com.vgbhfive.v_rule.core.common.enums;
 
 import com.vgbhfive.v_rule.core.build.value.StringValue;
 import com.vgbhfive.v_rule.core.build.value.Value;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 /**
@@ -9,6 +10,7 @@ import lombok.Getter;
  * @Date 2025/12/9 11:18
  */
 @Getter
+@AllArgsConstructor
 public enum Decision {
 
     ACCEPT("accept", "通过"),

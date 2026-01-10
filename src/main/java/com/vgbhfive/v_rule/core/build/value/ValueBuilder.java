@@ -1,5 +1,7 @@
 package com.vgbhfive.v_rule.core.build.value;
 
+import com.vgbhfive.v_rule.core.build.exception.TypeErrorException;
+
 import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -11,6 +13,22 @@ import java.util.regex.Pattern;
 public class ValueBuilder {
 
     private static Pattern RANGE_PATTERN = Pattern.compile("\\[([\\d\\.\\-]+|\"\\-\"),([\\d\\.\\-]+|\"\\+\")\\]");
+
+    /**
+     * TODO
+     * @param obj
+     * @param valueType
+     * @param valueKey
+     * @param format
+     * @return
+     */
+    public static Value buildValue(Object obj, String valueType, String valueKey, String format) {
+        if (Objects.isNull(obj)) {
+            return NullValue.NULL_Value;
+        } else {
+            throw new TypeErrorException("数据类型不存在");
+        }
+    }
 
     public static Value buildValue(String str) {
         if (Objects.isNull(str)) {

@@ -22,13 +22,10 @@ public abstract class BaseCollector<T extends BaseCollectorData> implements Coll
         return null;
     }
 
-    public abstract RunResult doValue(GlobalData globalData, T data);
+    public abstract RunResult doValue(GlobalData globalData, T data) throws CoreException;
 
     protected Object getHandler(GlobalData globalData, DataCategoryStruct dataCategoryStruct, Record record) throws CoreException {
-        DataCaller caller = null;
-        // TODO
-        caller = CallerFactory.getCaller(dataCategoryStruct.getSourceFrom(), dataCategoryStruct.getSourceType());
-
+        DataCaller caller = CallerFactory.getCaller(dataCategoryStruct.getSourceFrom(), dataCategoryStruct.getSourceType());
         if (Objects.isNull(record)) {
             return caller.getData(globalData, dataCategoryStruct);
         } else {

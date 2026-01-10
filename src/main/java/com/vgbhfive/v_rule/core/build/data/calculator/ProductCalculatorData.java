@@ -1,6 +1,7 @@
 package com.vgbhfive.v_rule.core.build.data.calculator;
 
 import com.vgbhfive.v_rule.core.build.expression.Expression;
+import com.vgbhfive.v_rule.core.common.enums.ProductTypeEnum;
 import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
 import lombok.Getter;
 import lombok.Setter;
@@ -16,14 +17,27 @@ import java.util.List;
 @Setter
 public class ProductCalculatorData extends BaseCalculatorData {
 
-    private List<Expression> expressionList;
+    private List<ProductSet> productSetList;
 
     public ProductCalculatorData() {
-        this.expressionList = new ArrayList<>();
+        this.productSetList = new ArrayList<>();
     }
 
-    public void addExpression(Expression expression) {
-        this.expressionList.add(expression);
+    public void addProductSet(ProductSet productSet) {
+        this.productSetList.add(productSet);
+    }
+
+    public static class ProductSet {
+
+        private ProductTypeEnum type;
+
+        private List<Expression> expressionList;
+
+        public ProductSet(ProductTypeEnum type, List<Expression> expressionList) {
+            this.type = type;
+            this.expressionList = expressionList;
+        }
+
     }
 
     @Override

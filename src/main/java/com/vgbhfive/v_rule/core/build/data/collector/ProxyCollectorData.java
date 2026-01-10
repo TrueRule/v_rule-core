@@ -18,7 +18,7 @@ public class ProxyCollectorData extends BaseCollectorData {
 
     @Override
     public ServiceTypeEnum getServiceType() {
-        return null;
+        return ServiceTypeEnum.PROXY;
     }
 
 }

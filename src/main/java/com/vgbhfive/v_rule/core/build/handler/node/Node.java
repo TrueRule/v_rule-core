@@ -1,6 +1,6 @@
 package com.vgbhfive.v_rule.core.build.handler.node;
 
-import com.vgbhfive.v_rule.core.build.handler.DiversionItem;
+import com.vgbhfive.v_rule.core.build.data.DiversionItem;
 import com.vgbhfive.v_rule.core.build.handler.Handler;
 import com.vgbhfive.v_rule.core.build.value.Value;
 

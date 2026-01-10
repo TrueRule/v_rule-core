@@ -80,7 +80,7 @@ public abstract class BaseCoreServiceImpl implements CoreService {
         // run scene
         try {
             BaseNodeData entryNode = scene.getEntry();
-            RunResult runResult = HandlerFactory.getHandler(entryNode.getDataType(), entryNode.getNodeType()).
+            RunResult runResult = HandlerFactory.getHandler(entryNode.getDataType(), entryNode.getServiceType()).
                     getValue(globalData, entryNode);
             resultValue = runResult.getValue();
             record = runResult.getRecord();

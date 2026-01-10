@@ -7,7 +7,7 @@ import com.vgbhfive.v_rule.core.build.data.calculator.StrategyData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
 import com.vgbhfive.v_rule.core.build.expression.Expression;
 import com.vgbhfive.v_rule.core.build.expression.ExpressionBuilder;
-import com.vgbhfive.v_rule.core.common.enums.CalculatorType;
+import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
 import com.vgbhfive.v_rule.core.dto.scene.SceneStruct;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,8 +26,8 @@ public class RuleCalculatorBuilder extends CalculatorBuilder {
     private Gson gson;
 
     @Override
-    public CalculatorType type() {
-        return CalculatorType.RULE;
+    public ServiceTypeEnum type() {
+        return ServiceTypeEnum.RULE;
     }
 
     @Override

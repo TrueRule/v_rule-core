@@ -11,8 +11,10 @@ import org.springframework.stereotype.Service;
 @Service
 @CallerService(sourceFrom = "local", sourceType = "extraInfo")
 public class LocalExtraInfoCaller extends BaseLocalCaller {
+
     @Override
     public Object doGetData(GlobalData globalData) {
         return globalData.getRequest().extra_info;
     }
+
 }

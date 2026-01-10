@@ -15,11 +15,11 @@ public class TypeErrorException extends RuntimeException {
 
     private String msg = null;
 
-    public TypeErrorException(String msg){
+    public TypeErrorException(String msg) {
         this.msg = msg;
     }
 
-    public TypeErrorException(Value v,ValueType errorType){
+    public TypeErrorException(Value v, ValueType errorType) {
         this.value = v;
         this.errorType = errorType;
     }

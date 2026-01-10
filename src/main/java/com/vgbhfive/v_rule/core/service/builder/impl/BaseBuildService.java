@@ -48,34 +48,6 @@ public abstract class BaseBuildService implements BuildService {
         return scene;
     }
 
-    private void getRuleSetList(Manager manager, String lineNo, String field, List<String> nextRuleSetNoList, List<String> ruleNoList, List<String> ruleSetNoList) throws CoreException {
-        List<String> tmpRuleSetNoList = new ArrayList<>();
-        for (String ruleSetNo : nextRuleSetNoList) {
-            SceneStruct.RuleSet ruleSet = gson.fromJson(manager.getJsonStr("ruleSet", ruleSetNo, lineNo, field), SceneStruct.RuleSet.class);
-            String no1 = ruleSet.getFirstNo();
-            String type1 = ruleSet.getFirstType();
-            if (type1.equals("rule")) {
-                ruleNoList.add(no1);
-            }
-            if (type1.equals("ruleSet") && !ruleSetNoList.contains(no1)) {
-                ruleSetNoList.add(no1);
-                tmpRuleSetNoList.add(no1);
-            }
-            String no2 = ruleSet.getSecondNo();
-            String type2 = ruleSet.getSecondType();
-            if (type2.equals("rule")) {
-                ruleNoList.add(no2);
-            }
-            if (type2.equals("ruleSet") && !ruleSetNoList.contains(no1)) {
-                ruleSetNoList.add(no2);
-                tmpRuleSetNoList.add(no2);
-            }
-        }
-        if (!tmpRuleSetNoList.isEmpty()) {
-            getRuleSetList(manager, lineNo, field, tmpRuleSetNoList, ruleNoList, ruleSetNoList);
-        }
-    }
-
     protected abstract Map<String, Map<String, Object>> getNodeCacheMap();
 
     protected abstract Manager getManager();

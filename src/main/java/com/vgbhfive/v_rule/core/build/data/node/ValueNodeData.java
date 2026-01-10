@@ -23,6 +23,6 @@ public class ValueNodeData extends BaseNodeData {
 
     @Override
     public ServiceTypeEnum getServiceType() {
-        return null;
+        return ServiceTypeEnum.VALUE;
     }
 }

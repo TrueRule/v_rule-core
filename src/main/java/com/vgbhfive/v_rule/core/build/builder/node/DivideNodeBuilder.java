@@ -5,7 +5,7 @@ import com.vgbhfive.v_rule.core.build.builder.DivideBuilder;
 import com.vgbhfive.v_rule.core.build.builder.calculator.CalculatorBuilder;
 import com.vgbhfive.v_rule.core.build.data.Data;
 import com.vgbhfive.v_rule.core.build.data.node.BaseNodeData;
-import com.vgbhfive.v_rule.core.build.data.node.DivideNodeData;
+import com.vgbhfive.v_rule.core.build.data.node.DiversionNodeData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
 import com.vgbhfive.v_rule.core.common.enums.NodeTypeEnum;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
@@ -45,6 +45,6 @@ public class DivideNodeBuilder extends NodeBuilder {
         } else {
             throw new CoreException(199, String.format("分流节点[%s]存在不支持的type", no));
         }
-        return new DivideNodeData(null, nodeData);
+        return new DiversionNodeData(null, nodeData);
     }
 }

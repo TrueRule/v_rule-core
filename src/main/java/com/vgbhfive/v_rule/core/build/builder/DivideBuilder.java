@@ -3,9 +3,10 @@ package com.vgbhfive.v_rule.core.build.builder;
 import com.google.gson.Gson;
 import com.vgbhfive.v_rule.core.build.builder.node.NodeBuilder;
 import com.vgbhfive.v_rule.core.build.data.node.BaseNodeData;
-import com.vgbhfive.v_rule.core.build.data.node.GraphNodeData;
+import com.vgbhfive.v_rule.core.build.data.node.DivideNodeData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
-import com.vgbhfive.v_rule.core.build.handler.DiversionItem;
+import com.vgbhfive.v_rule.core.build.factory.HandlerFactory;
+import com.vgbhfive.v_rule.core.build.data.DiversionItem;
 import com.vgbhfive.v_rule.core.build.handler.node.Node;
 import com.vgbhfive.v_rule.core.common.enums.NodeTypeEnum;
 import com.vgbhfive.v_rule.core.dto.scene.SceneStruct;
@@ -65,12 +66,13 @@ public class DivideBuilder {
             BaseNodeData sourceNodeData = nodeDataMap.get(source);
             BaseNodeData targetNodeData = nodeDataMap.get(target);
             DiversionItem diversionItem = new DiversionItem(value, targetNodeData);
-            // TODO DataHandlerFactory
+
+            HandlerFactory.getNode(sourceNodeData).addDiversionItem(diversionItem, sourceNodeData);
         }
 
         // 3.构建nodeData
         NodeTypeEnum divideType = NodeTypeEnum.DIVIDE;
-        GraphNodeData node = new GraphNodeData(divideType, nodeDataMap.get(entry));
+        DivideNodeData node = new DivideNodeData(divideType, nodeDataMap.get(entry));
         node.setKey(divide.getNo());
         node.setDesc(divide.getName());
 

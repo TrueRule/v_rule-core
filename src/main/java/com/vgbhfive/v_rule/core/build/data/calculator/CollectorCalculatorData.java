@@ -5,8 +5,6 @@ import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.List;
-
 /**
  * @Author vgbhfive
  * @Date 2025/12/9 11:55
@@ -15,10 +13,10 @@ import java.util.List;
 @Setter
 public class CollectorCalculatorData extends BaseCalculatorData {
 
-    private List<BaseCollectorData> dataCollectorList;
+    private BaseCollectorData collectorData;
 
-    public CollectorCalculatorData(List<BaseCollectorData> dataCollectorList) {
-        this.dataCollectorList = dataCollectorList;
+    public CollectorCalculatorData(BaseCollectorData collectorData) {
+        this.collectorData = collectorData;
     }
 
     @Override

@@ -1,35 +1,28 @@
 package com.vgbhfive.v_rule.core.build.data.node;
 
-import com.vgbhfive.v_rule.core.build.data.Data;
-import com.vgbhfive.v_rule.core.build.value.Value;
 import com.vgbhfive.v_rule.core.common.enums.NodeTypeEnum;
 import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.List;
-
 /**
- * @Author vgbhfive
- * @Date 2025/12/9 11:07
+ * @author: vgbhfive
+ * @date: 2025/12/8 23:13
  */
 @Getter
 @Setter
 public class DivideNodeData extends BaseNodeData {
 
-    private List<Value> rangeList;
+    private BaseNodeData entryNodeData;
 
-    private Data baseData;
-
-    public DivideNodeData(List<Value> rangeList, Data baseData) {
-        super(NodeTypeEnum.DIVIDE);
-        this.rangeList = rangeList;
-        this.baseData = baseData;
+    public DivideNodeData(NodeTypeEnum nodeType, BaseNodeData entryNodeData) {
+        super(nodeType);
+        this.entryNodeData = entryNodeData;
     }
 
     @Override
     public ServiceTypeEnum getServiceType() {
-        return null;
+        return ServiceTypeEnum.DIVIDE;
     }
 
 }

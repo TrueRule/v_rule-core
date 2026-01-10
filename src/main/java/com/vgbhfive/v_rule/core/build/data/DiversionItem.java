@@ -1,4 +1,4 @@
-package com.vgbhfive.v_rule.core.build.handler;
+package com.vgbhfive.v_rule.core.build.data;
 
 import com.vgbhfive.v_rule.core.build.data.node.BaseNodeData;
 import lombok.AllArgsConstructor;

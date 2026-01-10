@@ -3,7 +3,7 @@ package com.vgbhfive.v_rule.core.build.builder.calculator;
 import com.vgbhfive.v_rule.core.build.builder.BuilderCache;
 import com.vgbhfive.v_rule.core.build.data.calculator.BaseCalculatorData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
-import com.vgbhfive.v_rule.core.common.enums.CalculatorType;
+import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
 
 import java.util.HashMap;
@@ -16,13 +16,13 @@ import java.util.Objects;
  */
 public abstract class CalculatorBuilder {
 
-    private static Map<CalculatorType, CalculatorBuilder> calculatorBuilderMap = new HashMap<>();
+    private static Map<ServiceTypeEnum, CalculatorBuilder> calculatorBuilderMap = new HashMap<>();
 
-    public void register(CalculatorType calculatorType, CalculatorBuilder calculatorBuilder) {
-        calculatorBuilderMap.put(calculatorType, calculatorBuilder);
+    public void register(ServiceTypeEnum serviceTypeEnum, CalculatorBuilder calculatorBuilder) {
+        calculatorBuilderMap.put(serviceTypeEnum, calculatorBuilder);
     }
 
-    public abstract CalculatorType type();
+    public abstract ServiceTypeEnum type();
 
     public abstract BaseCalculatorData doBuildCalculator(String jsonStr, String lingNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException;
 
@@ -34,7 +34,7 @@ public abstract class CalculatorBuilder {
 
         String jsonStr = manager.getJsonStr(type, id, lingNo, field);
 
-        CalculatorType calcType = CalculatorType.getInstance(type);
+        ServiceTypeEnum calcType = ServiceTypeEnum.getInstance(type);
         BaseCalculatorData baseCalculatorData = calculatorBuilderMap.get(calcType).doBuildCalculator(jsonStr, lingNo, field, manager, cacheMap);
 
         BuilderCache.addCache(baseCalculatorData, BaseCalculatorData.class, lingNo, field, cacheMap, id);

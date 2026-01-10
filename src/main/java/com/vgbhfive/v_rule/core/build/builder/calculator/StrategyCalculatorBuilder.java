@@ -4,7 +4,7 @@ import com.google.gson.Gson;
 import com.vgbhfive.v_rule.core.build.data.calculator.BaseCalculatorData;
 import com.vgbhfive.v_rule.core.build.data.calculator.StrategyCalculatorData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
-import com.vgbhfive.v_rule.core.common.enums.CalculatorType;
+import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
 import com.vgbhfive.v_rule.core.common.enums.StrategyModelEnum;
 import com.vgbhfive.v_rule.core.dto.scene.SceneStruct;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
@@ -25,8 +25,8 @@ public class StrategyCalculatorBuilder extends CalculatorBuilder {
     private Gson gson;
 
     @Override
-    public CalculatorType type() {
-        return CalculatorType.STRATEGY;
+    public ServiceTypeEnum type() {
+        return ServiceTypeEnum.STRATEGY;
     }
 
     /**

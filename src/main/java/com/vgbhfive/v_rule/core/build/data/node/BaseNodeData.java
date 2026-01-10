@@ -1,6 +1,6 @@
 package com.vgbhfive.v_rule.core.build.data.node;
 
-import com.vgbhfive.v_rule.core.build.handler.DiversionItem;
+import com.vgbhfive.v_rule.core.build.data.DiversionItem;
 import com.vgbhfive.v_rule.core.build.data.Data;
 import com.vgbhfive.v_rule.core.common.enums.DataTypeEnum;
 import com.vgbhfive.v_rule.core.common.enums.NodeTypeEnum;

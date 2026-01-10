@@ -156,7 +156,6 @@ public class SceneStruct {
         private String key;
         private String valueType;
         private String value;
-        private String version;
     }
 
     /**
