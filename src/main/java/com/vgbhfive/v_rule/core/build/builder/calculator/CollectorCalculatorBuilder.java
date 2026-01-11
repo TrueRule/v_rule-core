@@ -1,7 +1,7 @@
 package com.vgbhfive.v_rule.core.build.builder.calculator;
 
 import com.google.gson.Gson;
-import com.vgbhfive.v_rule.core.build.builder.collector.DataSourceBuilder;
+import com.vgbhfive.v_rule.core.build.builder.DataSourceBuilder;
 import com.vgbhfive.v_rule.core.build.data.calculator.BaseCalculatorData;
 import com.vgbhfive.v_rule.core.build.data.calculator.CollectorCalculatorData;
 import com.vgbhfive.v_rule.core.build.data.collector.BaseCollectorData;
