@@ -116,6 +116,14 @@
             <scope>compile</scope>
         </dependency>
 
+        <!-- Source: https://mvnrepository.com/artifact/org.ninia/jep -->
+        <dependency>
+            <groupId>org.ninia</groupId>
+            <artifactId>jep</artifactId>
+            <version>4.3.1</version>
+            <scope>compile</scope>
+        </dependency>
+
     </dependencies>
 
     <profiles>

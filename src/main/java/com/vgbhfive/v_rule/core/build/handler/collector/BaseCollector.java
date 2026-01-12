@@ -25,6 +25,7 @@ public abstract class BaseCollector<T extends BaseCollectorData> implements Coll
     public abstract RunResult doValue(GlobalData globalData, T data) throws CoreException;
 
     protected Object getHandler(GlobalData globalData, DataCategoryStruct dataCategoryStruct, Record record) throws CoreException {
+        // 并发 TODO
         DataCaller caller = CallerFactory.getCaller(dataCategoryStruct.getSourceFrom(), dataCategoryStruct.getSourceType());
         if (Objects.isNull(record)) {
             return caller.getData(globalData, dataCategoryStruct);
