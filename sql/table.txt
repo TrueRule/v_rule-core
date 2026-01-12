@@ -31,3 +31,18 @@ CREATE TABLE `request` (
   UNIQUE KEY `req_id` (`req_id`),
   KEY `create_at` (`create_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='core请求记录表';
+
+CREATE TABLE `data_cache` (
+  `id` int(11) NOT NULL AUTO_INCREMENT COMMENT '自增主键',
+  `req_id` varchar(64) NOT NULL COMMENT '唯一请求ID',
+  `line_no` varchar(32) NOT NULL COMMENT '业务线编码',
+  `scene` varchar(32) NOT NULL COMMENT '场景',
+  `source_from` varchar(64) NOT NULL COMMENT '一级来源',
+  `source_type` varchar(64) NOT NULL COMMENT '二级来源',
+  `result` text NOT NULL COMMENT '结果',
+  `cost` int(5) DEFAULT NULL COMMENT '请求耗时(ms)',
+  `create_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `update_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+  PRIMARY KEY (`id`),
+  KEY `create_at` (`create_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='缓存表';
