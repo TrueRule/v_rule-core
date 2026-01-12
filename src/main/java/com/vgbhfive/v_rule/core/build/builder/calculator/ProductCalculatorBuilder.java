@@ -39,7 +39,7 @@ public class ProductCalculatorBuilder extends CalculatorBuilder {
 
         ProductCalculatorData calculatorData = new ProductCalculatorData();
         ProductTypeEnum type = ProductTypeEnum.getInstanceByType(product.getType());
-        // 构建产品Expression
+        // 构建产品 Expression
         switch (type) {
             case INTEREST:
                 SceneStruct.ProductInterest interest = gson.fromJson(jsonStr, SceneStruct.ProductInterest.class);

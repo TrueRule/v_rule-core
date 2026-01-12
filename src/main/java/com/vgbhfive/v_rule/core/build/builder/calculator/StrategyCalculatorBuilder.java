@@ -47,7 +47,6 @@ public class StrategyCalculatorBuilder extends CalculatorBuilder {
 
         for (SceneStruct.StrategyDetail detail : strategy.getStrategyDetailList()) {
             String no = detail.getDetailNo();
-
             BaseCalculatorData calculatorData;
             switch (detail.getRuleType()) {
                 case "rule":

@@ -1,6 +1,7 @@
 package com.vgbhfive.v_rule.core.build.builder.calculator;
 
 import com.google.gson.Gson;
+import com.vgbhfive.v_rule.core.build.builder.BuilderCache;
 import com.vgbhfive.v_rule.core.build.builder.DataSourceBuilder;
 import com.vgbhfive.v_rule.core.build.data.calculator.BaseCalculatorData;
 import com.vgbhfive.v_rule.core.build.data.calculator.CollectorCalculatorData;
@@ -13,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * @Author vgbhfive
@@ -50,6 +52,12 @@ public class CollectorCalculatorBuilder extends CalculatorBuilder {
         CollectorCalculatorData collectorCalculatorData = new CollectorCalculatorData(collectorData);
         collectorCalculatorData.setKey(dataSource.getNo());
         collectorCalculatorData.setDesc(dataSource.getName());
+
+        //缓存
+        CollectorCalculatorData cache = BuilderCache.checkCache(CollectorCalculatorData.class, lineNo, field, cacheMap, dataSource.getNo());
+        if (Objects.isNull(cache)){
+            BuilderCache.addCache(collectorCalculatorData, CollectorCalculatorData.class, lineNo, field, cacheMap, dataSource.getNo());
+        }
         return collectorCalculatorData;
     }
 

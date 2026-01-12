@@ -3,7 +3,6 @@ package com.vgbhfive.v_rule.core.build.builder.calculator;
 import com.google.gson.Gson;
 import com.vgbhfive.v_rule.core.build.builder.BuilderCache;
 import com.vgbhfive.v_rule.core.build.data.calculator.BaseCalculatorData;
-import com.vgbhfive.v_rule.core.build.data.calculator.StrategyData;
 import com.vgbhfive.v_rule.core.build.data.calculator.StrategySetData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
 import com.vgbhfive.v_rule.core.build.expression.Expression;
@@ -16,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * @Author vgbhfive
@@ -46,9 +46,9 @@ public class RuleSetCalculatorBuilder extends CalculatorBuilder {
         strategySetData.setDesc(ruleSet.getName());
 
         //缓存
-        StrategyData cache = BuilderCache.checkCache(StrategyData.class, lineNo, field, cacheMap, ruleSet.getNo());
-        if (cache == null){
-            BuilderCache.addCache(strategySetData, StrategyData.class, lineNo, field, cacheMap, ruleSet.getNo());
+        StrategySetData cache = BuilderCache.checkCache(StrategySetData.class, lineNo, field, cacheMap, ruleSet.getNo());
+        if (Objects.isNull(cache)){
+            BuilderCache.addCache(strategySetData, StrategySetData.class, lineNo, field, cacheMap, ruleSet.getNo());
         }
         return strategySetData;
     }

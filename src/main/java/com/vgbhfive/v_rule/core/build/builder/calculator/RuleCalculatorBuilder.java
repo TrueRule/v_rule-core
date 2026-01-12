@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * @Author vgbhfive
@@ -52,7 +53,7 @@ public class RuleCalculatorBuilder extends CalculatorBuilder {
 
         //缓存
         StrategyData cache = BuilderCache.checkCache(StrategyData.class, lineNo, field, cacheMap, rule.getNo());
-        if (cache == null){
+        if (Objects.isNull(cache)){
             BuilderCache.addCache(strategyData, StrategyData.class, lineNo, field, cacheMap, rule.getNo());
         }
         return strategyData;

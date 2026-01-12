@@ -19,7 +19,7 @@ public abstract class BaseCollector<T extends BaseCollectorData> implements Coll
 
     @Override
     public RunResult getValue(GlobalData globalData, T data) throws CoreException {
-        return null;
+        return this.doValue(globalData, data);
     }
 
     public abstract RunResult doValue(GlobalData globalData, T data) throws CoreException;

@@ -2,8 +2,11 @@ package com.vgbhfive.v_rule.core.build.handler.calculator;
 
 import com.vgbhfive.v_rule.core.build.GlobalData;
 import com.vgbhfive.v_rule.core.build.Record;
+import com.vgbhfive.v_rule.core.build.RunResult;
 import com.vgbhfive.v_rule.core.build.data.calculator.BaseCalculatorData;
 import com.vgbhfive.v_rule.core.build.data.calculator.StrategyCalculatorData;
+import com.vgbhfive.v_rule.core.build.exception.CoreException;
+import com.vgbhfive.v_rule.core.build.factory.HandlerFactory;
 import com.vgbhfive.v_rule.core.build.value.Value;
 import com.vgbhfive.v_rule.core.common.aop.CoreService;
 import com.vgbhfive.v_rule.core.common.enums.DataTypeEnum;
@@ -28,7 +31,7 @@ public class StrategyCalculator extends BaseCalculator<StrategyCalculatorData> {
     private static final Logger logger = LoggerFactory.getLogger(StrategyCalculator.class);
 
     @Override
-    public Value doValue(GlobalData globalData, Record record, StrategyCalculatorData data) {
+    public Value doValue(GlobalData globalData, Record record, StrategyCalculatorData data) throws CoreException {
         StrategyModelEnum strategyModel = StrategyModelEnum.getInstance(data.getModel());
         Value value = null;
         switch (strategyModel) {
@@ -47,27 +50,72 @@ public class StrategyCalculator extends BaseCalculator<StrategyCalculatorData> {
     }
 
     /**
-     * TODO
+     * 串行计算策略集
      * @param globalData
      * @param record
      * @param calculatorDataList
      * @return
      */
-    private Value serial(GlobalData globalData, Record record, List<BaseCalculatorData> calculatorDataList) {
+    private Value serial(GlobalData globalData, Record record, List<BaseCalculatorData> calculatorDataList) throws CoreException {
+        boolean isReview = false;
+        for (BaseCalculatorData calculatorData : calculatorDataList) {
+            RunResult runResult = HandlerFactory.getHandler(calculatorData.getDataType(), calculatorData.getServiceType()).
+                    getValue(globalData, calculatorData);
+            record.addSubNodeResult(runResult.getRecord());
+            Value value = runResult.getValue();
+            if (value.equals(Decision.REJECT.getV())) {
+                record.setDesc(runResult.getRecord().getDesc());
+                record.setHitRule(runResult.getRecord().getHitRule());
+                return value;
+            } else if (value.equals(Decision.REVIEW.getV())) {
+                record.setDesc(runResult.getRecord().getDesc());
+                record.setHitRule(runResult.getRecord().getHitRule());
+                isReview = true;
+            }
+        }
 
-        return null;
+        if (isReview) {
+            return Decision.REVIEW.getV();
+        }
+        record.setDesc("strategy accept");
+        return Decision.ACCEPT.getV();
     }
 
     /**
-     * TODO
+     * 并行计算策略集
      * @param globalData
      * @param record
      * @param calculatorDataList
      * @return
      */
-    private Value parallel(GlobalData globalData, Record record, List<BaseCalculatorData> calculatorDataList) {
+    private Value parallel(GlobalData globalData, Record record, List<BaseCalculatorData> calculatorDataList) throws CoreException {
+        boolean isReview = false;
+        boolean isReject = false;
+        for (BaseCalculatorData calculatorData : calculatorDataList) {
+            RunResult runResult = HandlerFactory.getHandler(calculatorData.getDataType(), calculatorData.getServiceType()).
+                    getValue(globalData, calculatorData);
+            Value value = runResult.getValue();
+            if (value.equals(Decision.REJECT.getV()) && !isReject) {
+                record.setDesc(runResult.getRecord().getDesc());
+                record.setHitRule(runResult.getRecord().getHitRule());
+                isReject = true;
+            } else if (value.equals(Decision.REVIEW.getV())) {
+                if (!isReject) {
+                    record.setDesc(runResult.getRecord().getDesc());
+                    record.setHitRule(runResult.getRecord().getHitRule());
+                }
+                isReview = true;
+            }
+        }
 
-        return null;
+        if (isReject) {
+            return Decision.REJECT.getV();
+        }
+        if (isReview) {
+            return Decision.REVIEW.getV();
+        }
+        record.setDesc("strategy accept");
+        return Decision.ACCEPT.getV();
     }
 
 }

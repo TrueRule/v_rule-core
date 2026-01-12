@@ -18,8 +18,18 @@ import org.springframework.stereotype.Service;
 @CoreService(dataType = DataTypeEnum.CALCULATOR, serviceType = ServiceTypeEnum.PRODUCT)
 public class ProductCalculator extends BaseCalculator<ProductCalculatorData> {
 
+    /**
+     * TODO
+     * @param globalData
+     * @param record
+     * @param data
+     * @return
+     */
     @Override
     public Value doValue(GlobalData globalData, Record record, ProductCalculatorData data) {
+        for (ProductCalculatorData.ProductSet productSet : data.getProductSetList()) {
+
+        }
         return null;
     }
 

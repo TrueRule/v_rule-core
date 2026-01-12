@@ -44,7 +44,6 @@ public abstract class BaseBuildService implements BuildService {
         Scene scene = new Scene(field);
         BaseNodeData entryNode = DivideBuilder.buildDivide(entryNo, lineNo, field, manager, cacheMap);
         scene.setEntry(entryNode);
-
         return scene;
     }
 

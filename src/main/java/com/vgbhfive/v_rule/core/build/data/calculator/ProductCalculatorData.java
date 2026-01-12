@@ -27,6 +27,7 @@ public class ProductCalculatorData extends BaseCalculatorData {
         this.productSetList.add(productSet);
     }
 
+    @Getter
     public static class ProductSet {
 
         private ProductTypeEnum type;
