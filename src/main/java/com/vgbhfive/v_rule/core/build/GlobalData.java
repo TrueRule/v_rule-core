@@ -20,6 +20,10 @@ import java.util.Map;
 @ToString
 public class GlobalData {
 
+    private Value lastRunValue;
+
+    private String lastRunDivideNo;
+
     private String lineNo;
 
     private String field;

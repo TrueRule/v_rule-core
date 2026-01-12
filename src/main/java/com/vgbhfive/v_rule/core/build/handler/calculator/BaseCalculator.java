@@ -18,7 +18,7 @@ public abstract class BaseCalculator<T extends BaseCalculatorData> implements Ca
         return null;
     }
 
-    public abstract Value doValue(GlobalData globalData, Record record, T data);
+    public abstract Value doValue(GlobalData globalData, Record record, T data) throws CoreException;
 
     @Override
     public String getDesc(T data) {

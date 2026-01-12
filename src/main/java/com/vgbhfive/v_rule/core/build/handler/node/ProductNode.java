@@ -20,6 +20,13 @@ import org.springframework.stereotype.Service;
 @CoreService(dataType = DataTypeEnum.NODE, serviceType = ServiceTypeEnum.PRODUCT)
 public class ProductNode extends BaseNode<ProductNodeData> {
 
+    /**
+     * TODO
+     * @param globalData
+     * @param record
+     * @param data
+     * @return
+     */
     @Override
     protected Value doRun(GlobalData globalData, Record record, ProductNodeData data) {
         // 利率 interest

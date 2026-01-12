@@ -11,11 +11,22 @@ import lombok.Getter;
 @AllArgsConstructor
 public enum StrategyModelEnum {
 
-    SERIAL(1, "serial"),
-    PARALLEL(2, "parallel");
+    SERIAL(1, "serial", "串行"),
+    PARALLEL(2, "parallel", "并行");
 
     private Integer id;
 
     private String model;
+
+    private String desc;
+
+    public static StrategyModelEnum getInstance(String model) {
+        for (StrategyModelEnum modelEnum : StrategyModelEnum.values()) {
+            if (model.equals(modelEnum.getModel())) {
+                return modelEnum;
+            }
+        }
+        return null;
+    }
 
 }

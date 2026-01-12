@@ -2,12 +2,19 @@ package com.vgbhfive.v_rule.core.build.handler.calculator;
 
 import com.vgbhfive.v_rule.core.build.GlobalData;
 import com.vgbhfive.v_rule.core.build.Record;
+import com.vgbhfive.v_rule.core.build.RunResult;
+import com.vgbhfive.v_rule.core.build.data.Data;
 import com.vgbhfive.v_rule.core.build.data.calculator.StrategyData;
+import com.vgbhfive.v_rule.core.build.exception.CoreException;
+import com.vgbhfive.v_rule.core.build.factory.HandlerFactory;
 import com.vgbhfive.v_rule.core.build.value.Value;
 import com.vgbhfive.v_rule.core.common.aop.CoreService;
 import com.vgbhfive.v_rule.core.common.enums.DataTypeEnum;
+import com.vgbhfive.v_rule.core.common.enums.Decision;
 import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
 import org.springframework.stereotype.Service;
+
+import java.util.Objects;
 
 /**
  * 规则
@@ -19,7 +26,24 @@ import org.springframework.stereotype.Service;
 public class RuleCalculator extends BaseCalculator<StrategyData> {
 
     @Override
-    public Value doValue(GlobalData globalData, Record record, StrategyData data) {
-        return null;
+    public Value doValue(GlobalData globalData, Record record, StrategyData data) throws CoreException {
+        Data baseData = data.getData();
+        try {
+            RunResult runResult = HandlerFactory.getHandler(baseData.getDataType(), baseData.getServiceType()).
+                    getValue(globalData, baseData);
+            Value value = runResult.getValue();
+            record.addSubNodeResult(runResult.getRecord());
+            record.setHitRule(Objects.isNull(runResult.getRecord()) ? baseData.getKey() : runResult.getRecord().getHitRule());
+            if (Objects.isNull(value)) {
+                record.setDesc(String.format("%s is null, reject!", baseData.getDesc()));
+                return Decision.REJECT.getV();
+            }
+            Decision d = data.getExpression().getDecision(value, globalData);
+            record.setDesc(String.format("%s = %s，%s", baseData.getDesc(), value, data.getExpression()));
+            return d.getV();
+        } catch (Exception e) {
+            // 异常降低策略
+            throw e;
+        }
     }
 }

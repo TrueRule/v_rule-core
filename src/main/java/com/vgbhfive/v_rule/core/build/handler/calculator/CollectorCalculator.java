@@ -2,12 +2,21 @@ package com.vgbhfive.v_rule.core.build.handler.calculator;
 
 import com.vgbhfive.v_rule.core.build.GlobalData;
 import com.vgbhfive.v_rule.core.build.Record;
+import com.vgbhfive.v_rule.core.build.RunResult;
 import com.vgbhfive.v_rule.core.build.data.calculator.CollectorCalculatorData;
+import com.vgbhfive.v_rule.core.build.data.collector.BaseCollectorData;
+import com.vgbhfive.v_rule.core.build.exception.CoreException;
+import com.vgbhfive.v_rule.core.build.factory.HandlerFactory;
+import com.vgbhfive.v_rule.core.build.handler.Handler;
+import com.vgbhfive.v_rule.core.build.value.NullValue;
 import com.vgbhfive.v_rule.core.build.value.Value;
 import com.vgbhfive.v_rule.core.common.aop.CoreService;
 import com.vgbhfive.v_rule.core.common.enums.DataTypeEnum;
+import com.vgbhfive.v_rule.core.common.enums.Decision;
 import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
 import org.springframework.stereotype.Service;
+
+import java.util.Objects;
 
 /**
  * 采集数据，连接calculator 和collector
@@ -20,9 +29,21 @@ public class CollectorCalculator extends BaseCalculator<CollectorCalculatorData>
 
     @Override
     public Value doValue(GlobalData globalData, Record record, CollectorCalculatorData data) {
-
-
-        return null;
+        boolean reject = false;
+        BaseCollectorData collectorData = data.getCollectorData();
+        Handler calculator = HandlerFactory.getHandler(collectorData.getDataType(), collectorData.getServiceType());
+        try {
+            RunResult runResult = calculator.getValue(globalData, collectorData);
+            Record subRecord = runResult.getRecord();
+            if (Objects.isNull(subRecord)) {
+                record.addSubNodeResult(subRecord);
+            }
+        } catch (CoreException e) {
+            Record subRecord = new Record(data.getKey(), calculator.getClass().getSimpleName());
+            subRecord.setDesc(e.getMessage()).setResult(NullValue.NULL_Value);
+            record.addSubNodeResult(subRecord);
+        }
+        return reject ? Decision.REJECT.getV() : Decision.ACCEPT.getV();
     }
 
 }
