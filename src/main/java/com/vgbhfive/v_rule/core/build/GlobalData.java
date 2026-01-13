@@ -3,13 +3,20 @@ package com.vgbhfive.v_rule.core.build;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vgbhfive.v_rule.core.build.value.Value;
 import com.vgbhfive.v_rule.core.common.enums.RunModeEnum;
+import com.vgbhfive.v_rule.core.dto.product.Custom;
+import com.vgbhfive.v_rule.core.dto.product.Interest;
+import com.vgbhfive.v_rule.core.dto.product.Limit;
+import com.vgbhfive.v_rule.core.dto.product.Period;
 import com.vgbhfive.v_rule.core.dto.scene.Scene;
 import com.vgbhfive.v_rule.core.dto.scene.SceneRequest;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * @Author vgbhfive
@@ -35,6 +42,18 @@ public class GlobalData {
     private SceneRequest request;
 
     private Scene scene;
+
+    // 利率
+    private List<Interest> interestList;
+
+    // 账期
+    private List<Period> periodList;
+
+    // 额度
+    private List<Limit> limitList;
+
+    // 自定义
+    private List<Custom> customList;
 
     private Map<String, UsedData> usedDataMap;
 
@@ -66,6 +85,34 @@ public class GlobalData {
             return value;
         }
 
+    }
+
+    public List<Interest> createOrGetInterestList() {
+        if (Objects.isNull(interestList)) {
+            interestList = new ArrayList<>();
+        }
+        return interestList;
+    }
+
+    public List<Period> createOrGetPeriodList() {
+        if (Objects.isNull(periodList)) {
+            periodList = new ArrayList<>();
+        }
+        return periodList;
+    }
+
+    public List<Limit> createOrGetLimitList() {
+        if (Objects.isNull(limitList)) {
+            limitList = new ArrayList<>();
+        }
+        return limitList;
+    }
+
+    public List<Custom> createOrGetCustomList() {
+        if (Objects.isNull(customList)) {
+            customList = new ArrayList<>();
+        }
+        return customList;
     }
 
 }

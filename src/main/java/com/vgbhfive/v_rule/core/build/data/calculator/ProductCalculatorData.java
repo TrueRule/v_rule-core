@@ -1,5 +1,6 @@
 package com.vgbhfive.v_rule.core.build.data.calculator;
 
+import com.vgbhfive.v_rule.core.build.data.collector.BaseCollectorData;
 import com.vgbhfive.v_rule.core.build.expression.Expression;
 import com.vgbhfive.v_rule.core.common.enums.ProductTypeEnum;
 import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
@@ -33,6 +34,8 @@ public class ProductCalculatorData extends BaseCalculatorData {
         private ProductTypeEnum type;
 
         private List<Expression> expressionList;
+
+        private List<BaseCollectorData> collectorDataList;
 
         public ProductSet(ProductTypeEnum type, List<Expression> expressionList) {
             this.type = type;

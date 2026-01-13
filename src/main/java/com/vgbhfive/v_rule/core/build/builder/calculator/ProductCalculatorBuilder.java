@@ -33,6 +33,16 @@ public class ProductCalculatorBuilder extends CalculatorBuilder {
         return ServiceTypeEnum.PRODUCT;
     }
 
+    /**
+     * TODO
+     * @param jsonStr
+     * @param lineNo
+     * @param field
+     * @param manager
+     * @param cacheMap
+     * @return
+     * @throws CoreException
+     */
     @Override
     public BaseCalculatorData doBuildCalculator(String jsonStr, String lineNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException {
         SceneStruct.Product product = gson.fromJson(jsonStr, SceneStruct.ProductInterest.class);

@@ -2,4 +2,10 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.vgbhfive.v_rule.core.mapper.DataCacheMapper">
 
+    <select id="cacheListByReqId" resultType="com.vgbhfive.v_rule.core.entity.DataCache">
+        SELECT source_from, source_type, result
+        FROM data_cache
+        WHERE req_id = #{reqId}
+    </select>
+
 </mapper>

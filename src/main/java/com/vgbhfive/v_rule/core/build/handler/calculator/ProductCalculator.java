@@ -3,6 +3,7 @@ package com.vgbhfive.v_rule.core.build.handler.calculator;
 import com.vgbhfive.v_rule.core.build.GlobalData;
 import com.vgbhfive.v_rule.core.build.Record;
 import com.vgbhfive.v_rule.core.build.data.calculator.ProductCalculatorData;
+import com.vgbhfive.v_rule.core.build.value.NullValue;
 import com.vgbhfive.v_rule.core.build.value.Value;
 import com.vgbhfive.v_rule.core.common.aop.CoreService;
 import com.vgbhfive.v_rule.core.common.enums.DataTypeEnum;
@@ -28,9 +29,26 @@ public class ProductCalculator extends BaseCalculator<ProductCalculatorData> {
     @Override
     public Value doValue(GlobalData globalData, Record record, ProductCalculatorData data) {
         for (ProductCalculatorData.ProductSet productSet : data.getProductSetList()) {
+            switch (productSet.getType()) {
+                case INTEREST:
+                    productSet.getExpressionList().forEach(expression -> {
+                        expression.getCompare().getBaseCollectorData();
+                    });
+                    break;
+                case PERIOD:
 
+                    break;
+                case LIMIT:
+
+                    break;
+                case CUSTOM:
+
+                    break;
+            }
         }
-        return null;
+
+        record.setDesc("not match product");
+        return NullValue.NULL_Value;
     }
 
 }
