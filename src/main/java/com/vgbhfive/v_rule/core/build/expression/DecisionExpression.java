@@ -2,6 +2,7 @@ package com.vgbhfive.v_rule.core.build.expression;
 
 import com.vgbhfive.v_rule.core.build.GlobalData;
 import com.vgbhfive.v_rule.core.build.RunResult;
+import com.vgbhfive.v_rule.core.build.exception.CoreException;
 import com.vgbhfive.v_rule.core.build.value.Value;
 import com.vgbhfive.v_rule.core.common.enums.Decision;
 
@@ -17,7 +18,7 @@ public interface DecisionExpression {
      * @param globalData
      * @return
      */
-    Decision getDecision(Value target, GlobalData globalData);
+    Decision getDecision(Value target, GlobalData globalData) throws CoreException;
 
     /**
      * 返回结果值
@@ -25,6 +26,6 @@ public interface DecisionExpression {
      * @param globalData
      * @return
      */
-    RunResult getValueDecision(Value target, GlobalData globalData);
+    RunResult getValueDecision(Value target, GlobalData globalData) throws CoreException;
 
 }

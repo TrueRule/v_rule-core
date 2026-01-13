@@ -1,5 +1,8 @@
 package com.vgbhfive.v_rule.core.build.expression;
 
+import com.vgbhfive.v_rule.core.build.GlobalData;
+import com.vgbhfive.v_rule.core.build.RunResult;
+import com.vgbhfive.v_rule.core.build.factory.HandlerFactory;
 import com.vgbhfive.v_rule.core.common.enums.Decision;
 import com.vgbhfive.v_rule.core.build.data.collector.BaseCollectorData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
@@ -67,6 +70,25 @@ public class Compare {
         this.baseCollectorData = baseCollectorData;
         this.compareValueType = compareValueType;
         this.finalDecision = finalDecision;
+    }
+
+    public Value getCompareValue(GlobalData globalData) throws CoreException {
+        if (this.compareValueType.equals("dataSource")) {
+            RunResult runResult = HandlerFactory.getHandler(this.baseCollectorData.getDataType(), this.baseCollectorData.getServiceType()).
+                    getValue(globalData, this.baseCollectorData);
+            return runResult.getValue();
+        } else {
+            return compareValue;
+        }
+    }
+
+    public RunResult getFinalValue(GlobalData globalData) throws CoreException {
+        if (this.finalValueType.equals("dataSource")) {
+            return HandlerFactory.getHandler(this.finalValueCollectorData.getDataType(), this.finalValueCollectorData.getServiceType()).
+                    getValue(globalData, this.finalValueCollectorData);
+        } else {
+            return new RunResult(finalValue, null);
+        }
     }
 
 }

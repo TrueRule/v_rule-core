@@ -39,7 +39,7 @@ public class RuleSetCalculatorBuilder extends CalculatorBuilder {
         BaseCalculatorData first = getBuildData(ruleSet.getFirstType(), ruleSet.getFirstNo(), lineNo, field, manager, cacheMap);
         BaseCalculatorData second = getBuildData(ruleSet.getSecondType(), ruleSet.getSecondNo(), lineNo, field, manager, cacheMap);
         Mode mode = Mode.getInstance(ruleSet.getCombine()); // mode
-        Expression expression = ExpressionBuilder.buildExpression();
+        Expression expression = ExpressionBuilder.buildExpression(ruleSet.getThreshold(), ruleSet.getThresholdType(), ruleSet.getCond(), ruleSet.getResult(), lineNo, field, manager, cacheMap);
 
         StrategySetData strategySetData = new StrategySetData(mode, first, second, expression);
         strategySetData.setKey(ruleSet.getNo());

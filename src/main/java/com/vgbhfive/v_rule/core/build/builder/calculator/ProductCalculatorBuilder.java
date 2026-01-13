@@ -44,19 +44,19 @@ public class ProductCalculatorBuilder extends CalculatorBuilder {
             case INTEREST:
                 SceneStruct.ProductInterest interest = gson.fromJson(jsonStr, SceneStruct.ProductInterest.class);
                 Expression interestExpression = ExpressionBuilder.buildValueExpression(
-                        ProductTypeEnum.INTEREST, "", interest.getValue(), interest.getValueType(), interest.getUnit(), "", "");
+                        ProductTypeEnum.INTEREST, "", interest.getValue(), interest.getValueType(), interest.getUnit(), "", "", "");
                 calculatorData.addProductSet(new ProductCalculatorData.ProductSet(ProductTypeEnum.INTEREST, Arrays.asList(interestExpression)));
                 break;
             case PERIOD:
                 SceneStruct.ProductPeriod period = gson.fromJson(jsonStr, SceneStruct.ProductPeriod.class);
                 Expression periodExpression = ExpressionBuilder.buildValueExpression(
-                        ProductTypeEnum.PERIOD, "", period.getValue(), period.getValueType(), period.getPeriodType(), "", "");
+                        ProductTypeEnum.PERIOD, "", period.getValue(), period.getValueType(), period.getPeriodType(), "", "", "");
                 calculatorData.addProductSet(new ProductCalculatorData.ProductSet(ProductTypeEnum.PERIOD, Arrays.asList(periodExpression)));
                 break;
             case LIMIT:
                 SceneStruct.ProductLimit limit = gson.fromJson(jsonStr, SceneStruct.ProductLimit.class);
                 Expression limitExpression = ExpressionBuilder.buildValueExpression(
-                        ProductTypeEnum.LIMIT, "", limit.getValue(), limit.getValueType(), "", "", "");
+                        ProductTypeEnum.LIMIT, "", limit.getValue(), limit.getValueType(), "", "", "", "");
                 calculatorData.addProductSet(new ProductCalculatorData.ProductSet(ProductTypeEnum.LIMIT, Arrays.asList(limitExpression)));
                 break;
             case CUSTOM:
@@ -64,7 +64,7 @@ public class ProductCalculatorBuilder extends CalculatorBuilder {
                 List<Expression> expressionList = new ArrayList<>();
                 for (SceneStruct.ProductCustomDetail detail : custom.getDetailList()) {
                     Expression detailExpression = ExpressionBuilder.buildValueExpression(
-                            ProductTypeEnum.CUSTOM, detail.getKey(), detail.getValue(), detail.getValueType(), "", "", "");
+                            ProductTypeEnum.CUSTOM, detail.getKey(), detail.getValue(), detail.getValueType(), "", "", "", "");
                     expressionList.add(detailExpression);
                 }
                 calculatorData.addProductSet(new ProductCalculatorData.ProductSet(ProductTypeEnum.CUSTOM, expressionList));

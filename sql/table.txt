@@ -42,7 +42,7 @@ CREATE TABLE `data_cache` (
   `result` text NOT NULL COMMENT '结果',
   `cost` int(5) DEFAULT NULL COMMENT '请求耗时(ms)',
   `create_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `update_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+  `update_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `create_at` (`create_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='缓存表';

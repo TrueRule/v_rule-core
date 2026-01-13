@@ -17,9 +17,10 @@ public class KeyValueCollectorData extends BaseCollectorData {
 
     private String field;
 
-    public KeyValueCollectorData(String sourceFrom, String sourceType) {
+    public KeyValueCollectorData(String sourceFrom, String sourceType, String field) {
         this.sourceFrom = sourceFrom;
         this.sourceType = sourceType;
+        this.field = field;
     }
 
     @Override

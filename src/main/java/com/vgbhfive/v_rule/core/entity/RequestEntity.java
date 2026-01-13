@@ -21,6 +21,8 @@ public class RequestEntity {
     @TableId(type = IdType.AUTO)
     private Integer id;
 
+    private String reqId;
+
     private String lineNo;
 
     private String scene;

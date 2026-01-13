@@ -32,7 +32,6 @@ public class CollectorCalculatorBuilder extends CalculatorBuilder {
     }
 
     /**
-     * TODO
      * @param jsonStr
      * @param lineNo
      * @param field
@@ -45,9 +44,7 @@ public class CollectorCalculatorBuilder extends CalculatorBuilder {
     public BaseCalculatorData doBuildCalculator(String jsonStr, String lineNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException {
         SceneStruct.DataSource dataSource = gson.fromJson(jsonStr, SceneStruct.DataSource.class);
 
-        BaseCollectorData collectorData = DataSourceBuilder.buildDataCollector(dataSource.getDataCategoryNo(), lineNo, field, manager, cacheMap);
-        collectorData.setValueType(dataSource.getType());
-        collectorData.setFormat(dataSource.getFormat());
+        BaseCollectorData collectorData = DataSourceBuilder.buildDataCollector(dataSource.getNo(), lineNo, field, manager, cacheMap);
 
         CollectorCalculatorData collectorCalculatorData = new CollectorCalculatorData(collectorData);
         collectorCalculatorData.setKey(dataSource.getNo());

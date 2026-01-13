@@ -2,6 +2,10 @@ package com.vgbhfive.v_rule.core.build.value;
 
 import com.google.gson.Gson;
 import com.vgbhfive.v_rule.core.common.enums.ValueType;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.Date;
 
@@ -9,6 +13,10 @@ import java.util.Date;
  * @Author vgbhfive
  * @Date 2026/1/5 18:38
  */
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class JsonValue extends Value {
 
     private Object value;

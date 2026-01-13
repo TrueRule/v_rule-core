@@ -45,7 +45,7 @@ public class RuleCalculatorBuilder extends CalculatorBuilder {
         }
 
         // expression
-        Expression expression = ExpressionBuilder.buildExpression();
+        Expression expression = ExpressionBuilder.buildExpression(rule.getThreshold(), rule.getThresholdType(), rule.getCond(), rule.getResult(), lineNo, field, manager, cacheMap);
 
         StrategyData strategyData = new StrategyData(collectorData, thresholdCollectorData, expression);
         strategyData.setKey(rule.getNo());

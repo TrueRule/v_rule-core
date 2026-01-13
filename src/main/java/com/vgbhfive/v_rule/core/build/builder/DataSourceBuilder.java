@@ -18,8 +18,9 @@ import java.util.Objects;
  */
 public class DataSourceBuilder {
 
+    private static Gson gson = new Gson();
+
     /**
-     * TODO
      * @param no
      * @param lineNo
      * @param field
@@ -33,21 +34,27 @@ public class DataSourceBuilder {
             return cache;
         }
 
-        String jsonStr = manager.getJsonStr("dataCategory", no, lineNo, field);
-        SceneStruct.DataCategory dataCategory = new Gson().fromJson(jsonStr, SceneStruct.DataCategory.class);
+        String dataSourceJsonStr = manager.getJsonStr("dataSource", no, lineNo, field);
+        SceneStruct.DataSource dataSource = gson.fromJson(dataSourceJsonStr, SceneStruct.DataSource.class);
+        String dataCategoryNo = dataSource.getDataCategoryNo();
+        String dataSourceField = dataSource.getField();
+
+        String jsonStr = manager.getJsonStr("dataCategory", dataCategoryNo, lineNo, field);
+        SceneStruct.DataCategory dataCategory = gson.fromJson(jsonStr, SceneStruct.DataCategory.class);
         String name = dataCategory.getName();
         String sourceFrom = dataCategory.getSourceFrom();
         String sourceType = dataCategory.getSourceType();
         Integer priority = dataCategory.getPriority();
 
         DataCategoryStruct struct = new DataCategoryStruct(name, sourceFrom, sourceType, priority);
-
-        KeyValueCollectorData keyValueCollectorData = new KeyValueCollectorData(sourceFrom, sourceType);
+        KeyValueCollectorData keyValueCollectorData = new KeyValueCollectorData(sourceFrom, sourceType, dataSourceField);
         keyValueCollectorData.setDataCategoryStruct(struct);
         keyValueCollectorData.setKey(no);
         keyValueCollectorData.setDesc(dataCategory.getName());
 
         ProxyCollectorData proxyCollectorData = new ProxyCollectorData(keyValueCollectorData);
+        proxyCollectorData.setFormat(dataSource.getFormat());
+        proxyCollectorData.setValueType(dataSource.getType());
         BuilderCache.addCache(proxyCollectorData, ProxyCollectorData.class, lineNo, field, cacheMap, no);
         return proxyCollectorData;
     }
