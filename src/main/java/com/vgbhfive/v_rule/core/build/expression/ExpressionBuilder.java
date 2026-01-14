@@ -9,6 +9,7 @@ import com.vgbhfive.v_rule.core.common.enums.Decision;
 import com.vgbhfive.v_rule.core.common.enums.Method;
 import com.vgbhfive.v_rule.core.common.enums.ProductTypeEnum;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
+import org.apache.commons.lang3.StringUtils;
 
 import java.util.Map;
 
@@ -46,25 +47,40 @@ public class ExpressionBuilder {
      * TODO
      * @param productTypeEnum
      * @param key
-     * @param value
+     * @param valueStr
      * @param valueType
      * @param unit
-     * @param method
-     * @param compareValue
+     * @param methodStr
+     * @param compareValueStr
      * @param compareValueType
      * @return
      */
-    public static Expression buildValueExpression(ProductTypeEnum productTypeEnum, String key, String value, String valueType,
-                                                  String unit, String method, String compareValue, String compareValueType) {
+    public static Expression buildValueExpression(ProductTypeEnum productTypeEnum, String key, String valueStr, String valueType, String unit,
+                                                  String methodStr, String compareValueStr, String compareValueType,
+                                                  String lineNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException {
         // productType
         // key
-        // value
+        // valueStr
         // valueType
         // unit
-        // method
+        // methodStr
         // compareValue
         // compareValueType
-        return null;
+        BaseCollectorData compareValueData = null;
+        Value compareValue = null;
+        if (StringUtils.isBlank(compareValueType) || compareValueType.equals("fixed")) {
+            compareValue = ValueBuilder.buildValue(compareValueStr);
+        } else if (compareValueType.equals("dataSource")) {
+            compareValueData = DataSourceBuilder.buildDataCollector(compareValueStr, lineNo, field, manager, cacheMap);
+        }
+        Method method = Method.getInstance(methodStr);
+        if (StringUtils.isBlank(valueType) || valueType.equals("fixed")) {
+            Value value = ValueBuilder.buildValue(valueStr);
+            return new Expression(new Compare(method, value, valueType, compareValueType, compareValue, compareValueData));
+        } else if (valueType.equals("dataSource")) {
+            BaseCollectorData valueData = DataSourceBuilder.buildDataCollector(compareValueStr, lineNo, field, manager, cacheMap);
+            return new Expression(new Compare(method, valueData, valueType, compareValueType, compareValue, compareValueData));
+        }
     }
 
 }

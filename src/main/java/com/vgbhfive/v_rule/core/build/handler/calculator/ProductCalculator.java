@@ -31,9 +31,7 @@ public class ProductCalculator extends BaseCalculator<ProductCalculatorData> {
         for (ProductCalculatorData.ProductSet productSet : data.getProductSetList()) {
             switch (productSet.getType()) {
                 case INTEREST:
-                    productSet.getExpressionList().forEach(expression -> {
-                        expression.getCompare().getBaseCollectorData();
-                    });
+
                     break;
                 case PERIOD:
 

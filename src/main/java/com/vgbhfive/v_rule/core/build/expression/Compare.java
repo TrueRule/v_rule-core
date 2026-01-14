@@ -72,6 +72,50 @@ public class Compare {
         this.finalDecision = finalDecision;
     }
 
+    /**
+     * 产品值比较
+     * @param method
+     * @param compareValue
+     * @param compareValueType
+     * @param finalValueType
+     * @param finalValue
+     * @param finalValueCollectorData
+     * @throws CoreException
+     */
+    public Compare(Method method, Value compareValue, String compareValueType, String finalValueType, Value finalValue, BaseCollectorData finalValueCollectorData) throws CoreException {
+        if (Objects.isNull(method)) {
+            throw new CoreException(199, "未知类型的比较规则");
+        }
+        this.method = method;
+        this.compareValue = compareValue;
+        this.compareValueType = compareValueType;
+        this.finalValueType = finalValueType;
+        this.finalValue = finalValue;
+        this.finalValueCollectorData = finalValueCollectorData;
+    }
+
+    /**
+     * 产品源比较
+     * @param method
+     * @param baseCollectorData
+     * @param compareValueType
+     * @param finalValueType
+     * @param finalValue
+     * @param finalValueCollectorData
+     * @throws CoreException
+     */
+    public Compare(Method method, BaseCollectorData baseCollectorData, String compareValueType, String finalValueType, Value finalValue, BaseCollectorData finalValueCollectorData) throws CoreException {
+        if (Objects.isNull(method)) {
+            throw new CoreException(199, "未知类型的比较规则");
+        }
+        this.method = method;
+        this.baseCollectorData = baseCollectorData;
+        this.compareValueType = compareValueType;
+        this.finalValueType = finalValueType;
+        this.finalValue = finalValue;
+        this.finalValueCollectorData = finalValueCollectorData;
+    }
+
     public Value getCompareValue(GlobalData globalData) throws CoreException {
         if (this.compareValueType.equals("dataSource")) {
             RunResult runResult = HandlerFactory.getHandler(this.baseCollectorData.getDataType(), this.baseCollectorData.getServiceType()).
