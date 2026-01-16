@@ -18,6 +18,8 @@ public class Period {
 
     private String period;
 
-    private String periodType;
+    private String unit;
+
+    private String remark;
 
 }

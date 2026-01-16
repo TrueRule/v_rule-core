@@ -16,6 +16,8 @@ import lombok.Setter;
 @AllArgsConstructor
 public class Limit {
 
-    private Double limit;
+    private String limit;
+
+    private String remark;
 
 }

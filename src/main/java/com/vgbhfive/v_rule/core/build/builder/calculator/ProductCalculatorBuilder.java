@@ -6,8 +6,6 @@ import com.vgbhfive.v_rule.core.build.data.calculator.BaseCalculatorData;
 import com.vgbhfive.v_rule.core.build.data.calculator.ProductCalculatorData;
 import com.vgbhfive.v_rule.core.build.data.collector.BaseCollectorData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
-import com.vgbhfive.v_rule.core.build.expression.Expression;
-import com.vgbhfive.v_rule.core.build.expression.ExpressionBuilder;
 import com.vgbhfive.v_rule.core.build.value.Value;
 import com.vgbhfive.v_rule.core.build.value.ValueBuilder;
 import com.vgbhfive.v_rule.core.common.enums.ProductTypeEnum;
@@ -36,7 +34,6 @@ public class ProductCalculatorBuilder extends CalculatorBuilder {
     }
 
     /**
-     * TODO
      * @param jsonStr
      * @param lineNo
      * @param field
@@ -51,39 +48,43 @@ public class ProductCalculatorBuilder extends CalculatorBuilder {
 
         ProductCalculatorData calculatorData = new ProductCalculatorData();
         ProductTypeEnum type = ProductTypeEnum.getInstanceByType(product.getType());
-        // 构建产品 Expression
+        Map<String, BaseCollectorData> collectorDataMap = new HashMap<>();
+        Map<String, Value> valueMapMap = new HashMap<>();
         switch (type) {
             case INTEREST:
                 SceneStruct.ProductInterest interest = gson.fromJson(jsonStr, SceneStruct.ProductInterest.class);
-                Expression interestExpression = ExpressionBuilder.buildValueExpression(
-                        ProductTypeEnum.INTEREST, "", interest.getValue(), interest.getValueType(), interest.getUnit(), "", "", "", lineNo, field, manager, cacheMap);
-                Map<String, String> interestExtra = new HashMap<>();
-                interestExtra.put("unit", interest.getUnit());
-                interestExtra.put("remark", interest.getRemark());
-                calculatorData.addProductSet(new ProductCalculatorData.ProductSet(ProductTypeEnum.INTEREST, interestExpression, new HashMap<>(), new HashMap<>(), interestExtra));
+                if (interest.getValueType().equals("dataSource")) {
+                    collectorDataMap.put("interest", DataSourceBuilder.buildDataCollector(interest.getValue(), lineNo, field, manager, cacheMap));
+                } else {
+                    valueMapMap.put("interest", ValueBuilder.buildValue(interest.getValue()));
+                }
+                valueMapMap.put("unit", ValueBuilder.buildValue(interest.getUnit()));
+                valueMapMap.put("remark", ValueBuilder.buildValue(interest.getRemark()));
+                calculatorData.addProductSet(new ProductCalculatorData.ProductSet(collectorDataMap, valueMapMap));
                 break;
             case PERIOD:
                 SceneStruct.ProductPeriod period = gson.fromJson(jsonStr, SceneStruct.ProductPeriod.class);
-                Expression periodExpression = ExpressionBuilder.buildValueExpression(
-                        ProductTypeEnum.PERIOD, "", period.getValue(), period.getValueType(), period.getPeriodType(), "", "", "", lineNo, field, manager, cacheMap);
-                Map<String, String> periodExtra = new HashMap<>();
-                periodExtra.put("unit", period.getPeriodType());
-                periodExtra.put("remark", period.getRemark());
-                calculatorData.addProductSet(new ProductCalculatorData.ProductSet(ProductTypeEnum.PERIOD, periodExpression, new HashMap<>(), new HashMap<>(), periodExtra));
+                if (period.getValueType().equals("dataSource")) {
+                    collectorDataMap.put("period", DataSourceBuilder.buildDataCollector(period.getValue(), lineNo, field, manager, cacheMap));
+                } else {
+                    valueMapMap.put("period", ValueBuilder.buildValue(period.getValue()));
+                }
+                valueMapMap.put("unit", ValueBuilder.buildValue(period.getPeriodType()));
+                valueMapMap.put("remark", ValueBuilder.buildValue(period.getRemark()));
+                calculatorData.addProductSet(new ProductCalculatorData.ProductSet(collectorDataMap, valueMapMap));
                 break;
             case LIMIT:
                 SceneStruct.ProductLimit limit = gson.fromJson(jsonStr, SceneStruct.ProductLimit.class);
-                Expression limitExpression = ExpressionBuilder.buildValueExpression(
-                        ProductTypeEnum.LIMIT, "", limit.getValue(), limit.getValueType(), "", "", "", "", lineNo, field, manager, cacheMap);
-                Map<String, String> limitExtra = new HashMap<>();
-                limitExtra.put("remark", limit.getRemark());
-                calculatorData.addProductSet(new ProductCalculatorData.ProductSet(ProductTypeEnum.LIMIT, limitExpression, new HashMap<>(), new HashMap<>(), limitExtra));
+                if (limit.getValueType().equals("dataSource")) {
+                    collectorDataMap.put("limit", DataSourceBuilder.buildDataCollector(limit.getValue(), lineNo, field, manager, cacheMap));
+                } else {
+                    valueMapMap.put("limit", ValueBuilder.buildValue(limit.getValue()));
+                }
+                valueMapMap.put("remark", ValueBuilder.buildValue(limit.getRemark()));
+                calculatorData.addProductSet(new ProductCalculatorData.ProductSet(collectorDataMap, valueMapMap));
                 break;
             case CUSTOM:
                 SceneStruct.ProductCustom custom = gson.fromJson(jsonStr, SceneStruct.ProductCustom.class);
-                Expression customExpression = ExpressionBuilder.buildValueExpression(ProductTypeEnum.CUSTOM, "", "", "", "", "", "", "", lineNo, field, manager, cacheMap);
-                Map<String, BaseCollectorData> collectorDataMap = new HashMap<>();
-                Map<String, Value> valueMapMap = new HashMap<>();
                 for (SceneStruct.ProductCustomDetail detail : custom.getDetailList()) {
                     if (detail.getValueType().equals("datsSource")) {
                         collectorDataMap.put(detail.getKey(), DataSourceBuilder.buildDataCollector(detail.getValue(), lineNo, field, manager, cacheMap));
@@ -91,9 +92,8 @@ public class ProductCalculatorBuilder extends CalculatorBuilder {
                         valueMapMap.put(detail.getKey(), ValueBuilder.buildValue(detail.getValue()));
                     }
                 }
-                Map<String, String> customExtra = new HashMap<>();
-                customExtra.put("remark", custom.getRemark());
-                calculatorData.addProductSet(new ProductCalculatorData.ProductSet(ProductTypeEnum.CUSTOM, customExpression, collectorDataMap, valueMapMap, customExtra));
+                valueMapMap.put("remark", ValueBuilder.buildValue(custom.getRemark()));
+                calculatorData.addProductSet(new ProductCalculatorData.ProductSet(collectorDataMap, valueMapMap));
                 break;
             default:
                 throw new CoreException(199, "异常的产品配置信息！");

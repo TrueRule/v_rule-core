@@ -1,9 +1,7 @@
 package com.vgbhfive.v_rule.core.build.data.calculator;
 
 import com.vgbhfive.v_rule.core.build.data.collector.BaseCollectorData;
-import com.vgbhfive.v_rule.core.build.expression.Expression;
 import com.vgbhfive.v_rule.core.build.value.Value;
-import com.vgbhfive.v_rule.core.common.enums.ProductTypeEnum;
 import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
 import lombok.Getter;
 import lombok.Setter;
@@ -33,22 +31,13 @@ public class ProductCalculatorData extends BaseCalculatorData {
     @Getter
     public static class ProductSet {
 
-        private ProductTypeEnum type;
-
-        private Expression expression;
-
         private Map<String, BaseCollectorData> collectorDataMap;
 
         private Map<String, Value> valueMap;
 
-        private Map<String, String> extra;
-
-        public ProductSet(ProductTypeEnum type, Expression expression, Map<String, BaseCollectorData> collectorDataMap, Map<String, Value> valueMap, Map<String, String> extra) {
-            this.type = type;
-            this.expression = expression;
+        public ProductSet(Map<String, BaseCollectorData> collectorDataMap, Map<String, Value> valueMap) {
             this.collectorDataMap = collectorDataMap;
             this.valueMap = valueMap;
-            this.extra = extra;
         }
 
     }

@@ -18,6 +18,8 @@ public class Interest {
 
     private String interest;
 
-    private String interestType;
+    private String unit;
+
+    private String remark;
 
 }

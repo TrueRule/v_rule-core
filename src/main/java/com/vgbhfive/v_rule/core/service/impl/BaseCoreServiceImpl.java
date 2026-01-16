@@ -48,7 +48,7 @@ public abstract class BaseCoreServiceImpl implements CoreService {
             }
             try {
                 this.getSceneCacheMap().remove(String.format(getSceneCacheKey(), lineNo, field));
-                scene = this.getBuilderService().buildScene(lineNo, field); // TODO
+                scene = this.getBuilderService().buildScene(lineNo, field);
                 this.getSceneCacheMap().put(String.format(getSceneCacheKey(), lineNo, field), scene);
             } finally {
                 // 清空构建场景期间的缓存数据

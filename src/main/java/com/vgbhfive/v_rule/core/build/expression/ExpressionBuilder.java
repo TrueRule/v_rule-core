@@ -43,18 +43,6 @@ public class ExpressionBuilder {
         }
     }
 
-    /**
-     * TODO
-     * @param productTypeEnum
-     * @param key
-     * @param valueStr
-     * @param valueType
-     * @param unit
-     * @param methodStr
-     * @param compareValueStr
-     * @param compareValueType
-     * @return
-     */
     public static Expression buildValueExpression(ProductTypeEnum productTypeEnum, String key, String valueStr, String valueType, String unit,
                                                   String methodStr, String compareValueStr, String compareValueType,
                                                   String lineNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException {
@@ -77,7 +65,7 @@ public class ExpressionBuilder {
         if (StringUtils.isBlank(valueType) || valueType.equals("fixed")) {
             Value value = ValueBuilder.buildValue(valueStr);
             return new Expression(new Compare(method, value, valueType, compareValueType, compareValue, compareValueData));
-        } else if (valueType.equals("dataSource")) {
+        } else {
             BaseCollectorData valueData = DataSourceBuilder.buildDataCollector(compareValueStr, lineNo, field, manager, cacheMap);
             return new Expression(new Compare(method, valueData, valueType, compareValueType, compareValue, compareValueData));
         }

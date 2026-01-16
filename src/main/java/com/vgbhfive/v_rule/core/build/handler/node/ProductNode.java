@@ -1,5 +1,6 @@
 package com.vgbhfive.v_rule.core.build.handler.node;
 
+import com.google.gson.Gson;
 import com.vgbhfive.v_rule.core.build.GlobalData;
 import com.vgbhfive.v_rule.core.build.Record;
 import com.vgbhfive.v_rule.core.build.RunResult;
@@ -16,6 +17,7 @@ import com.vgbhfive.v_rule.core.dto.product.Custom;
 import com.vgbhfive.v_rule.core.dto.product.Interest;
 import com.vgbhfive.v_rule.core.dto.product.Limit;
 import com.vgbhfive.v_rule.core.dto.product.Period;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -30,13 +32,9 @@ import java.util.Objects;
 @CoreService(dataType = DataTypeEnum.NODE, serviceType = ServiceTypeEnum.PRODUCT)
 public class ProductNode extends BaseNode<ProductNodeData> {
 
-    /**
-     * TODO
-     * @param globalData
-     * @param record
-     * @param data
-     * @return
-     */
+    @Autowired
+    private Gson gson;
+
     @Override
     protected Value doRun(GlobalData globalData, Record record, ProductNodeData data) throws CoreException {
         // 利率 interest
@@ -46,7 +44,7 @@ public class ProductNode extends BaseNode<ProductNodeData> {
                     getValue(globalData, interest);
             record.setHitRule(Objects.isNull(runResult.getRecord()) ? interest.getKey() : runResult.getRecord().getHitRule());
             record.addSubNodeResult(runResult.getRecord());
-            interestList.add(new Interest(runResult.getValue().doGetStringValue(), runResult.getRecord().getDesc()));
+            interestList.add(gson.fromJson(runResult.getRecord().getDesc(), Interest.class));
         }
 
         // 账期 period
@@ -56,7 +54,7 @@ public class ProductNode extends BaseNode<ProductNodeData> {
                     getValue(globalData, period);
             record.setHitRule(Objects.isNull(runResult.getRecord()) ? period.getKey() : runResult.getRecord().getHitRule());
             record.addSubNodeResult(runResult.getRecord());
-            periodList.add(new Period(runResult.getValue().doGetStringValue(), runResult.getRecord().getDesc()));
+            periodList.add(gson.fromJson(runResult.getRecord().getDesc(), Period.class));
         }
 
         // 额度 limit
@@ -66,7 +64,7 @@ public class ProductNode extends BaseNode<ProductNodeData> {
                     getValue(globalData, limit);
             record.setHitRule(Objects.isNull(runResult.getRecord()) ? limit.getKey() : runResult.getRecord().getHitRule());
             record.addSubNodeResult(runResult.getRecord());
-            limitList.add(new Limit(runResult.getValue().doGetNumberValue()));
+            limitList.add(gson.fromJson(runResult.getRecord().getDesc(), Limit.class));
         }
 
         // 自定义 custom
@@ -76,6 +74,7 @@ public class ProductNode extends BaseNode<ProductNodeData> {
                     getValue(globalData, custom);
             record.setHitRule(Objects.isNull(runResult.getRecord()) ? custom.getKey() : runResult.getRecord().getHitRule());
             record.addSubNodeResult(runResult.getRecord());
+            customList.add(gson.fromJson(runResult.getRecord().getDesc(), Custom.class));
         }
 
         return Decision.REJECT.getV();
