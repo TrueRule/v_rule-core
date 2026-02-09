@@ -10,6 +10,8 @@ import com.vgbhfive.v_rule.core.build.factory.HandlerFactory;
 import com.vgbhfive.v_rule.core.common.aop.CoreService;
 import com.vgbhfive.v_rule.core.common.enums.DataTypeEnum;
 import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 /**
@@ -20,6 +22,8 @@ import org.springframework.stereotype.Service;
 @CoreService(dataType = DataTypeEnum.COLLECTOR, serviceType = ServiceTypeEnum.PROXY)
 public class ProxyCollector implements Collector<ProxyCollectorData> {
 
+    private static final Logger logger = LoggerFactory.getLogger(ProxyCollector.class);
+
     @Override
     public DataCategoryStruct getDataCategoryStruct(ProxyCollectorData data) {
         return data.getCollectorData().getDataCategoryStruct();
@@ -28,6 +32,7 @@ public class ProxyCollector implements Collector<ProxyCollectorData> {
     @Override
     public RunResult getValue(GlobalData globalData, ProxyCollectorData data) throws CoreException {
         BaseCollectorData target = data.getCollectorData();
+        logger.info("proxy - dataType: " + target.getDataType() + ", serviceType: " +  target.getServiceType());
         RunResult runResult = HandlerFactory.getHandler(target.getDataType(), target.getServiceType()).getValue(globalData, target);
         globalData.setUsedData(target.getKey(), target.getDesc(), runResult.getValue());
         return runResult;

@@ -2,17 +2,16 @@ package com.vgbhfive.v_rule.core.build.builder;
 
 import com.google.gson.Gson;
 import com.vgbhfive.v_rule.core.build.builder.node.NodeBuilder;
+import com.vgbhfive.v_rule.core.build.data.DiversionItem;
 import com.vgbhfive.v_rule.core.build.data.node.BaseNodeData;
 import com.vgbhfive.v_rule.core.build.data.node.DivideNodeData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
 import com.vgbhfive.v_rule.core.build.factory.HandlerFactory;
-import com.vgbhfive.v_rule.core.build.data.DiversionItem;
 import com.vgbhfive.v_rule.core.build.handler.node.Node;
 import com.vgbhfive.v_rule.core.common.enums.NodeTypeEnum;
 import com.vgbhfive.v_rule.core.dto.scene.SceneStruct;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
 
-import javax.annotation.Resource;
 import java.util.*;
 
 /**
@@ -20,9 +19,6 @@ import java.util.*;
  * @Date 2025/12/9 12:07
  */
 public class DivideBuilder {
-
-    @Resource
-    private static Gson gson;
 
     public static BaseNodeData buildDivide(String no, String lineNo, String field, Manager manager, Map<String, Map<String, Object>> nodeCacheMap) throws CoreException {
         BaseNodeData cache = BuilderCache.checkCache(BaseNodeData.class, lineNo, field, nodeCacheMap, no);
@@ -32,12 +28,9 @@ public class DivideBuilder {
 
         // 1. 从manager 中获取scene 的所有数据 product
         String jsonStr = manager.getJsonStr("divide", no, lineNo, field);
-        SceneStruct.Divide divide = gson.fromJson(jsonStr, SceneStruct.Divide.class);
+        SceneStruct.Divide divide = new Gson().fromJson(jsonStr, SceneStruct.Divide.class);
         List<String> typeNoList = new ArrayList<>();
-        divide.getProductInterestNoList().forEach(interestNo -> typeNoList.add("interest_" + interestNo));
-        divide.getProductPeriodNoList().forEach(periodNo -> typeNoList.add("period_" + periodNo));
-        divide.getProductLimitNoList().forEach(limitNo -> typeNoList.add("interest_" + limitNo));
-        divide.getProductCustomNoList().forEach(customNo -> typeNoList.add("interest_" + customNo));
+        divide.getProductNoList().forEach(productNo -> typeNoList.add("product_" + productNo));
         manager.loadJsonStr(typeNoList, lineNo, field);
 
         // 2. 构建所有节点、及节点之间的连线

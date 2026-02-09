@@ -14,6 +14,8 @@ import com.vgbhfive.v_rule.core.common.aop.CoreService;
 import com.vgbhfive.v_rule.core.common.enums.DataTypeEnum;
 import com.vgbhfive.v_rule.core.common.enums.Decision;
 import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.Objects;
@@ -27,10 +29,13 @@ import java.util.Objects;
 @CoreService(dataType = DataTypeEnum.CALCULATOR, serviceType = ServiceTypeEnum.COLLECT)
 public class CollectorCalculator extends BaseCalculator<CollectorCalculatorData> {
 
+    private static final Logger logger = LoggerFactory.getLogger(CollectorCalculator.class);
+
     @Override
     public Value doValue(GlobalData globalData, Record record, CollectorCalculatorData data) {
         boolean reject = false;
         BaseCollectorData collectorData = data.getCollectorData();
+        logger.info("collect - dataType: " + collectorData.getDataType() + ", serviceType: " +  collectorData.getServiceType());
         Handler calculator = HandlerFactory.getHandler(collectorData.getDataType(), collectorData.getServiceType());
         try {
             RunResult runResult = calculator.getValue(globalData, collectorData);

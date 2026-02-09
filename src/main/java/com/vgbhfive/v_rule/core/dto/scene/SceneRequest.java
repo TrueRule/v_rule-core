@@ -1,8 +1,12 @@
 package com.vgbhfive.v_rule.core.dto.scene;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
+import org.apache.commons.lang3.StringUtils;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -25,7 +29,33 @@ public class SceneRequest {
 
         private String username;
 
-        // TODO 随机数、伪随机数、系统时间
+        @JsonProperty("randomRealKey")
+        public int getRandomRealKey() {
+            String str = null;
+            if (StringUtils.isNotBlank(this.idNumber)) {
+                str = this.idNumber;
+            } else if (StringUtils.isNotBlank(this.mobile)) {
+                str = this.mobile;
+            } else if (StringUtils.isNotBlank(this.username)) {
+                str = this.username;
+            }
+            if (str != null) {
+                return Math.abs(str.hashCode() % 1000) + 1;
+            }
+            return (int) (Math.random() * 1000) + 1;
+        }
+
+        @JsonProperty("randomKey")
+        public int getRandomKey() {
+            return (int) (Math.random() * 1000) + 1;
+        }
+
+        @JsonProperty("sysTime")
+        @JsonIgnore
+        public String getSysTime() {
+            Date now = new Date();
+            return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(now);
+        }
     }
 
     @JsonProperty("basic_info")

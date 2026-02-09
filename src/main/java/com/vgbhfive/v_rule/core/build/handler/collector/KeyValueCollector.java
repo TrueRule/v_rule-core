@@ -11,6 +11,8 @@ import com.vgbhfive.v_rule.core.common.aop.CoreService;
 import com.vgbhfive.v_rule.core.common.enums.DataTypeEnum;
 import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
 import com.vgbhfive.v_rule.core.common.utils.KeyUtil;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 /**
@@ -21,9 +23,12 @@ import org.springframework.stereotype.Service;
 @CoreService(dataType = DataTypeEnum.COLLECTOR, serviceType = ServiceTypeEnum.KEY_VALUE)
 public class KeyValueCollector extends BaseCollector<KeyValueCollectorData> {
 
+    private static final Logger logger = LoggerFactory.getLogger(KeyValueCollector.class);
+
     @Override
     public RunResult doValue(GlobalData globalData, KeyValueCollectorData data) throws CoreException {
         DataCategoryStruct dataCategoryStruct = super.getDataCategoryStruct(data);
+        logger.info("keyValue from: " + dataCategoryStruct.getSourceFrom() + ", type: " + dataCategoryStruct.getSourceType() + ", field: " + data.getField());
 
         Object obj = super.getHandler(globalData, dataCategoryStruct, null);
         return new RunResult(extractValue(obj, data));

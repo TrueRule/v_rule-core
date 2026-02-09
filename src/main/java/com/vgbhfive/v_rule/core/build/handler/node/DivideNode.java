@@ -14,6 +14,8 @@ import com.vgbhfive.v_rule.core.common.enums.DataTypeEnum;
 import com.vgbhfive.v_rule.core.common.enums.Decision;
 import com.vgbhfive.v_rule.core.common.enums.NodeTypeEnum;
 import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.Objects;
@@ -26,6 +28,8 @@ import java.util.Objects;
 @Service
 @CoreService(dataType = DataTypeEnum.NODE, serviceType = ServiceTypeEnum.DIVIDE)
 public class DivideNode extends BaseNode<DivideNodeData> {
+
+    private static final Logger logger = LoggerFactory.getLogger(DivideNode.class);
 
     /**
      * @param globalData
@@ -40,8 +44,9 @@ public class DivideNode extends BaseNode<DivideNodeData> {
         BaseNodeData currNodeData = data.getEntryNodeData();
         globalData.setLastRunDivideNo(currNodeData.getKey());
         while (true) {
+            logger.info("DivideNode - dataType: " + currNodeData.getDataType() + ", serviceType: " +  currNodeData.getServiceType());
             RunResult runResult = HandlerFactory.getHandler(currNodeData.getDataType(), currNodeData.getServiceType()).
-                    getValue(globalData, data);
+                    getValue(globalData, currNodeData);
             record.addSubNodeResult(runResult.getRecord());
             Value result = runResult.getValue();
             if (Objects.isNull(result)) {

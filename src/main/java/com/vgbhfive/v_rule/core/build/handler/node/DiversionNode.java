@@ -12,6 +12,8 @@ import com.vgbhfive.v_rule.core.common.aop.CoreService;
 import com.vgbhfive.v_rule.core.common.enums.DataTypeEnum;
 import com.vgbhfive.v_rule.core.common.enums.Decision;
 import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.Objects;
@@ -25,9 +27,12 @@ import java.util.Objects;
 @CoreService(dataType = DataTypeEnum.NODE, serviceType = ServiceTypeEnum.DIVERSION)
 public class DiversionNode extends BaseNode<DiversionNodeData> {
 
+    private static final Logger logger = LoggerFactory.getLogger(DiversionNode.class);
+
     @Override
     protected Value doRun(GlobalData globalData, Record record, DiversionNodeData data) throws CoreException {
         Data baseData = data.getBaseData();
+        logger.info("diversion - dataType: " + baseData.getDataType() + ", serviceType: " +  baseData.getServiceType());
         RunResult runResult = HandlerFactory.getHandler(baseData.getDataType(), baseData.getServiceType()).
                 getValue(globalData, baseData);
         Value r = runResult.getValue();

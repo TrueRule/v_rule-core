@@ -11,8 +11,8 @@ import lombok.Getter;
 @AllArgsConstructor
 public enum Mode {
 
-    AND("and"),
-    OR("or");
+    AND("AND"),
+    OR("OR");
 
     String key;
 

@@ -14,6 +14,8 @@ import com.vgbhfive.v_rule.core.entity.RequestEntity;
 import com.vgbhfive.v_rule.core.service.CoreService;
 import com.vgbhfive.v_rule.core.service.builder.BuildService;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
@@ -25,6 +27,8 @@ import java.util.Objects;
  */
 @Service
 public abstract class BaseCoreServiceImpl implements CoreService {
+
+    private static final Logger logger = LoggerFactory.getLogger(BaseCoreServiceImpl.class);
 
     @Override
     public Scene getScene(String lineNo, String field) throws CoreException {
@@ -60,9 +64,9 @@ public abstract class BaseCoreServiceImpl implements CoreService {
 
     @Override
     public CoreResult runScene(GlobalData globalData, RequestEntity requestEntity) throws CoreException {
-//        requestEntity.setUserName(globalData.getRequest().getBasic_info().getUsername());
-//        requestEntity.setMobile(globalData.getRequest().getBasic_info().getMobile());
-//        requestEntity.setIdNumber(globalData.getRequest().getBasic_info().getIdNumber());
+        requestEntity.setUserName(globalData.getRequest().getBasic_info().getUsername());
+        requestEntity.setMobile(globalData.getRequest().getBasic_info().getMobile());
+        requestEntity.setIdNumber(globalData.getRequest().getBasic_info().getIdNumber());
 
         // build scene
         Scene scene = this.getScene(globalData.getLineNo(), globalData.getField());
@@ -80,6 +84,7 @@ public abstract class BaseCoreServiceImpl implements CoreService {
         // run scene
         try {
             BaseNodeData entryNode = scene.getEntry();
+            logger.info("core - dataType: " + entryNode.getDataType() + ", serviceType: " +  entryNode.getServiceType());
             RunResult runResult = HandlerFactory.getHandler(entryNode.getDataType(), entryNode.getServiceType()).
                     getValue(globalData, entryNode);
             resultValue = runResult.getValue();

@@ -53,7 +53,7 @@ public class StrategyCalculatorBuilder extends CalculatorBuilder {
                     calculatorData = CalculatorBuilder.buildCalculator(no, "rule", lingNo, field, manager, cacheMap);
                     break;
                 case "rule_set":
-                    calculatorData = CalculatorBuilder.buildCalculator(no, "rule_set", lingNo, field, manager, cacheMap);
+                    calculatorData = CalculatorBuilder.buildCalculator(no, "ruleSet", lingNo, field, manager, cacheMap);
                     break;
                 default:
                     throw new CoreException(199, "异常规则类型");

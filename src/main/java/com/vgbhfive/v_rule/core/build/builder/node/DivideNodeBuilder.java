@@ -1,6 +1,5 @@
 package com.vgbhfive.v_rule.core.build.builder.node;
 
-import com.google.gson.Gson;
 import com.vgbhfive.v_rule.core.build.builder.DivideBuilder;
 import com.vgbhfive.v_rule.core.build.builder.calculator.CalculatorBuilder;
 import com.vgbhfive.v_rule.core.build.data.Data;
@@ -11,7 +10,6 @@ import com.vgbhfive.v_rule.core.common.enums.NodeTypeEnum;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
 import java.util.Map;
 
 /**
@@ -20,9 +18,6 @@ import java.util.Map;
  */
 @Service
 public class DivideNodeBuilder extends NodeBuilder {
-
-    @Resource
-    private Gson gson;
 
     @Override
     public NodeTypeEnum type() {

@@ -13,10 +13,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 
 /**
  * @Author vgbhfive
@@ -56,6 +53,14 @@ public class GlobalData {
     private List<Custom> customList;
 
     private Map<String, UsedData> usedDataMap;
+
+    public GlobalData() {
+        this.usedDataMap = new HashMap<>();
+        this.interestList = new ArrayList<>();
+        this.periodList = new ArrayList<>();
+        this.limitList = new ArrayList<>();
+        this.customList = new ArrayList<>();
+    }
 
     public void setUsedData(String id, String name, Value value){
         UsedData usedData = new UsedData(name, value);

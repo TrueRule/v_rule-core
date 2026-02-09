@@ -49,6 +49,17 @@ public class Expression implements DecisionExpression {
         return new RunResult(value, runResult.getRecord());
     }
 
+
+    @Override
+    public String toString() {
+        return String.format("%s %s 则 %s",
+                this.compare.getMethod().getDesc(),
+                ("dataSource".equals(this.compare.getCompareValueType())) ?
+                        this.compare.getBaseCollectorData().getKey() :
+                        this.compare.getCompareValue().doGetStringValue(),
+                this.compare.getFinalDecision().getDesc());
+    }
+
     private Decision calcDecision(Value target, Value compareValue, Method method, Decision finalDecision) {
         switch (method) {
             case IN:

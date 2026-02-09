@@ -12,6 +12,8 @@ import com.vgbhfive.v_rule.core.common.aop.CoreService;
 import com.vgbhfive.v_rule.core.common.enums.DataTypeEnum;
 import com.vgbhfive.v_rule.core.common.enums.Decision;
 import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.Objects;
@@ -25,10 +27,13 @@ import java.util.Objects;
 @CoreService(dataType = DataTypeEnum.CALCULATOR, serviceType = ServiceTypeEnum.RULE)
 public class RuleCalculator extends BaseCalculator<StrategyData> {
 
+    private static final Logger logger = LoggerFactory.getLogger(RuleCalculator.class);
+
     @Override
     public Value doValue(GlobalData globalData, Record record, StrategyData data) throws CoreException {
         Data baseData = data.getData();
         try {
+            logger.info("rule - dataType: " + baseData.getDataType() + ", serviceType: " +  baseData.getServiceType());
             RunResult runResult = HandlerFactory.getHandler(baseData.getDataType(), baseData.getServiceType()).
                     getValue(globalData, baseData);
             Value value = runResult.getValue();

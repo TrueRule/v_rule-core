@@ -15,7 +15,17 @@ public abstract class BaseCalculator<T extends BaseCalculatorData> implements Ca
 
     @Override
     public RunResult getValue(GlobalData globalData, T data) throws CoreException {
-        return null;
+        Record record = new Record(data.getKey(), this.getClass().getSimpleName());
+        Value value = null;
+        try {
+            value = this.doValue(globalData, record, data);
+        } catch (CoreException e) {
+            e.setRecord(record);
+            throw e;
+        } catch (Exception e) {
+            throw e;
+        }
+        return new RunResult(value, record);
     }
 
     public abstract Value doValue(GlobalData globalData, Record record, T data) throws CoreException;

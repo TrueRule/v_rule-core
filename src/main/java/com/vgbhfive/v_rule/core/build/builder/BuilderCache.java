@@ -30,8 +30,7 @@ public class BuilderCache {
         String lineScene = String.format("%s_%s", lineNo, scene);
         String key = cacheKey(c, args);
         if (!cacheMap.containsKey(lineScene)) {
-            Map<String, Object> tmp = new HashMap<>(64);
-            tmp.put(key, obj);
+            cacheMap.put(lineScene, new HashMap<>(64));
         }
         cacheMap.get(lineScene).put(key, obj);
     }

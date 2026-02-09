@@ -49,12 +49,12 @@ public class DataSourceBuilder {
         DataCategoryStruct struct = new DataCategoryStruct(name, sourceFrom, sourceType, priority);
         KeyValueCollectorData keyValueCollectorData = new KeyValueCollectorData(sourceFrom, sourceType, dataSourceField);
         keyValueCollectorData.setDataCategoryStruct(struct);
+        keyValueCollectorData.setValueType(dataSource.getType());
+        keyValueCollectorData.setFormat(dataSource.getFormat());
         keyValueCollectorData.setKey(no);
         keyValueCollectorData.setDesc(dataCategory.getName());
 
         ProxyCollectorData proxyCollectorData = new ProxyCollectorData(keyValueCollectorData);
-        proxyCollectorData.setFormat(dataSource.getFormat());
-        proxyCollectorData.setValueType(dataSource.getType());
         BuilderCache.addCache(proxyCollectorData, ProxyCollectorData.class, lineNo, field, cacheMap, no);
         return proxyCollectorData;
     }
