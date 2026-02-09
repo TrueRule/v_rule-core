@@ -70,7 +70,7 @@ public class SceneRequest {
     @JsonProperty("device_info")
     public Map<String, Object> device_info = new HashMap<>();
 
-    @JsonProperty("extra_info")
-    public Map<String, Object> extra_info = new HashMap<>();
+    @JsonProperty("extract_info")
+    public Map<String, Object> extract_info = new HashMap<>();
 
 }

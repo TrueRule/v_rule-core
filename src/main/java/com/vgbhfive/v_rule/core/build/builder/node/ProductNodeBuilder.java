@@ -6,6 +6,7 @@ import com.vgbhfive.v_rule.core.build.data.node.BaseNodeData;
 import com.vgbhfive.v_rule.core.build.data.node.ProductNodeData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
 import com.vgbhfive.v_rule.core.common.enums.NodeTypeEnum;
+import com.vgbhfive.v_rule.core.common.enums.ProductTypeEnum;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
 import org.springframework.stereotype.Service;
 
@@ -38,8 +39,27 @@ public class ProductNodeBuilder extends NodeBuilder {
         // no -> ZQ26010500001、ZD26010500002
         String[] nos = no.split(",");
         for (String productNo : nos) {
-            BaseCalculatorData tmpData = CalculatorBuilder.buildCalculator(productNo, "product", lineNo, field, manager, cacheMap);
-            interestCalcData.add(tmpData);
+            ProductTypeEnum typeEnum = ProductTypeEnum.getInstanceByPrevNo(productNo.substring(0, 2));
+            switch (typeEnum) {
+                case INTEREST:
+                    BaseCalculatorData tmpInterestData = CalculatorBuilder.buildCalculator(productNo, "product", lineNo, field, manager, cacheMap);
+                    interestCalcData.add(tmpInterestData);
+                    break;
+                case PERIOD:
+                    BaseCalculatorData tmpPeriodData = CalculatorBuilder.buildCalculator(productNo, "product", lineNo, field, manager, cacheMap);
+                    periodCalcData.add(tmpPeriodData);
+                    break;
+                case LIMIT:
+                    BaseCalculatorData tmpLimitData = CalculatorBuilder.buildCalculator(productNo, "product", lineNo, field, manager, cacheMap);
+                    limitCalcData.add(tmpLimitData);
+                    break;
+                case CUSTOM:
+                    BaseCalculatorData tmpCustomData = CalculatorBuilder.buildCalculator(productNo, "product", lineNo, field, manager, cacheMap);
+                    customCalcData.add(tmpCustomData);
+                    break;
+                default:
+                    throw new CoreException(199, "异常的产品配置信息！");
+            }
         }
 
         return new ProductNodeData(interestCalcData, periodCalcData, limitCalcData, customCalcData);

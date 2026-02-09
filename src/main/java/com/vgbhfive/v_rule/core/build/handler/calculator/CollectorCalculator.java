@@ -12,7 +12,6 @@ import com.vgbhfive.v_rule.core.build.value.NullValue;
 import com.vgbhfive.v_rule.core.build.value.Value;
 import com.vgbhfive.v_rule.core.common.aop.CoreService;
 import com.vgbhfive.v_rule.core.common.enums.DataTypeEnum;
-import com.vgbhfive.v_rule.core.common.enums.Decision;
 import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -33,7 +32,6 @@ public class CollectorCalculator extends BaseCalculator<CollectorCalculatorData>
 
     @Override
     public Value doValue(GlobalData globalData, Record record, CollectorCalculatorData data) {
-        boolean reject = false;
         BaseCollectorData collectorData = data.getCollectorData();
         logger.info("collect - dataType: " + collectorData.getDataType() + ", serviceType: " +  collectorData.getServiceType());
         Handler calculator = HandlerFactory.getHandler(collectorData.getDataType(), collectorData.getServiceType());
@@ -43,12 +41,13 @@ public class CollectorCalculator extends BaseCalculator<CollectorCalculatorData>
             if (Objects.isNull(subRecord)) {
                 record.addSubNodeResult(subRecord);
             }
+            return runResult.getValue();
         } catch (CoreException e) {
             Record subRecord = new Record(data.getKey(), calculator.getClass().getSimpleName());
             subRecord.setDesc(e.getMessage()).setResult(NullValue.NULL_Value);
             record.addSubNodeResult(subRecord);
         }
-        return reject ? Decision.REJECT.getV() : Decision.ACCEPT.getV();
+        return NullValue.NULL_Value;
     }
 
 }

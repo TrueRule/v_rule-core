@@ -41,6 +41,7 @@ public class ProductCalculator extends BaseCalculator<ProductCalculatorData> {
                 RunResult runResult = HandlerFactory.getHandler(collectorData.getDataType(), collectorData.getServiceType()).
                         getValue(globalData, collectorData);
                 resultMap.put(key, runResult.getValue().doGetStringValue());
+                record.addSubNodeResult(runResult.getRecord());
             }
             record.setDesc(gson.toJson(resultMap));
             return NullValue.NULL_Value;

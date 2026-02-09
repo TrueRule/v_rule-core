@@ -67,7 +67,7 @@ public class GlobalData {
         this.usedDataMap.put(id, usedData);
     }
 
-    private static class UsedData {
+    public static class UsedData {
         private String name;
         private Value value;
 

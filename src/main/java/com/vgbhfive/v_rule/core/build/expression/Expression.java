@@ -9,6 +9,8 @@ import com.vgbhfive.v_rule.core.common.enums.Decision;
 import com.vgbhfive.v_rule.core.common.enums.Method;
 import lombok.Getter;
 import lombok.Setter;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @Author vgbhfive
@@ -17,6 +19,8 @@ import lombok.Setter;
 @Getter
 @Setter
 public class Expression implements DecisionExpression {
+
+    private static final Logger logger = LoggerFactory.getLogger(Expression.class);
 
     private Compare compare;
 
@@ -61,6 +65,7 @@ public class Expression implements DecisionExpression {
     }
 
     private Decision calcDecision(Value target, Value compareValue, Method method, Decision finalDecision) {
+        logger.info("target: " + target + ", value: " + compareValue + ", method: " + method + ", final: " + finalDecision);
         switch (method) {
             case IN:
                 if (target.isIn(compareValue)) {

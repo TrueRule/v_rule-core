@@ -102,7 +102,16 @@ public abstract class BaseCoreServiceImpl implements CoreService {
 
         coreResult.setRecord(record);
         coreResult.setValue(resultValue);
+        setCoreResult(coreResult, globalData);
         return coreResult;
+    }
+
+    private void setCoreResult(CoreResult coreResult, GlobalData globalData) {
+        coreResult.setDataUsedMap(globalData.getUsedDataMap());
+        coreResult.setInterest(globalData.getInterestList());
+        coreResult.setPeriod(globalData.getPeriodList());
+        coreResult.setLimit(globalData.getLimitList());
+        coreResult.setCustom(globalData.getCustomList());
     }
 
     protected abstract Manager getManager();

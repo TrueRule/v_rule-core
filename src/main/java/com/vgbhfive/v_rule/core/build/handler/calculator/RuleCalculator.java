@@ -43,6 +43,7 @@ public class RuleCalculator extends BaseCalculator<StrategyData> {
                 record.setDesc(String.format("%s is null, reject!", baseData.getDesc()));
                 return Decision.REJECT.getV();
             }
+            logger.info("rule decision before: " + value);
             Decision d = data.getExpression().getDecision(value, globalData);
             record.setDesc(String.format("%s = %s，%s", baseData.getDesc(), value, data.getExpression()));
             return d.getV();

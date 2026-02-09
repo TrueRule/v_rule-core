@@ -77,7 +77,7 @@ public class ProductNode extends BaseNode<ProductNodeData> {
             customList.add(gson.fromJson(runResult.getRecord().getDesc(), Custom.class));
         }
 
-        return Decision.REJECT.getV();
+        return Decision.ACCEPT.getV();
     }
 
 }

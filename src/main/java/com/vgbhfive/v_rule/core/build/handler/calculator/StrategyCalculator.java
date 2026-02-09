@@ -96,6 +96,7 @@ public class StrategyCalculator extends BaseCalculator<StrategyCalculatorData> {
             RunResult runResult = HandlerFactory.getHandler(calculatorData.getDataType(), calculatorData.getServiceType()).
                     getValue(globalData, calculatorData);
             Value value = runResult.getValue();
+            record.addSubNodeResult(runResult.getRecord());
             if (value.equals(Decision.REJECT.getV()) && !isReject) {
                 record.setDesc(runResult.getRecord().getDesc());
                 record.setHitRule(runResult.getRecord().getHitRule());
