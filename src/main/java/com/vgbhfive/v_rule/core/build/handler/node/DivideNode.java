@@ -43,7 +43,6 @@ public class DivideNode extends BaseNode<DivideNodeData> {
         // 入口节点
         BaseNodeData currNodeData = data.getEntryNodeData();
         while (true) {
-            logger.info("DivideNode - dataType: " + currNodeData.getDataType() + ", serviceType: " +  currNodeData.getServiceType());
             globalData.setLastRunDivideNo(currNodeData.getKey());
             RunResult runResult = HandlerFactory.getHandler(currNodeData.getDataType(), currNodeData.getServiceType()).
                     getValue(globalData, currNodeData);

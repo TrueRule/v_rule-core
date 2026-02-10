@@ -67,6 +67,7 @@ public class RuleSetCalculator extends BaseCalculator<StrategySetData> {
             }
         }
 
+        globalData.setRuleList(data.getKey());
         record.setDesc(String.format("ruleSet: %s accept", data.getKey()));
         record.setResult(Decision.ACCEPT.getV());
         return Decision.ACCEPT.getV();

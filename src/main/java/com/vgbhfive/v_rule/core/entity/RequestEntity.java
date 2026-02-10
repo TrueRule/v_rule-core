@@ -45,6 +45,10 @@ public class RequestEntity {
 
     private String record;
 
+    private String hitRule;
+
+    private String hitDivide;
+
     private String interestDetail;
 
     private String periodDetail;

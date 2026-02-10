@@ -65,7 +65,6 @@ public class Expression implements DecisionExpression {
     }
 
     private Decision calcDecision(Value target, Value compareValue, Method method, Decision finalDecision) {
-        logger.info("target: " + target + ", value: " + compareValue + ", method: " + method + ", final: " + finalDecision);
         switch (method) {
             case IN:
                 if (target.isIn(compareValue)) {

@@ -54,12 +54,34 @@ public class GlobalData {
 
     private Map<String, UsedData> usedDataMap;
 
+    private List<String> hitRuleList;
+
+    private List<String> hitDivideList;
+
     public GlobalData() {
         this.usedDataMap = new HashMap<>();
         this.interestList = new ArrayList<>();
         this.periodList = new ArrayList<>();
         this.limitList = new ArrayList<>();
         this.customList = new ArrayList<>();
+    }
+
+    public void setRuleList(String id) {
+        if (Objects.isNull(this.hitRuleList)) {
+            this.hitRuleList = new ArrayList<>();
+        }
+        if (!this.hitRuleList.contains(id)) {
+            this.hitRuleList.add(id);
+        }
+    }
+
+    public void setDivideList(String id) {
+        if (Objects.isNull(this.hitDivideList)) {
+            this.hitDivideList = new ArrayList<>();
+        }
+        if (!this.hitDivideList.contains(id)) {
+            this.hitDivideList.add(id);
+        }
     }
 
     public void setUsedData(String id, String name, Value value){

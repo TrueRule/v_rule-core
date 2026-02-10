@@ -93,7 +93,6 @@ public abstract class BaseCoreServiceImpl implements CoreService {
         // run scene
         try {
             BaseNodeData entryNode = scene.getEntry();
-            logger.info("core - dataType: " + entryNode.getDataType() + ", serviceType: " +  entryNode.getServiceType());
             RunResult runResult = HandlerFactory.getHandler(entryNode.getDataType(), entryNode.getServiceType()).
                     getValue(globalData, entryNode);
             resultValue = runResult.getValue();
@@ -121,6 +120,8 @@ public abstract class BaseCoreServiceImpl implements CoreService {
         coreResult.setPeriod(globalData.getPeriodList());
         coreResult.setLimit(globalData.getLimitList());
         coreResult.setCustom(globalData.getCustomList());
+        coreResult.setHitRuleList(globalData.getHitRuleList());
+        coreResult.setHitDivideList(globalData.getHitDivideList());
     }
 
     private void setRequestEntity(CoreResult coreResult, RequestEntity requestEntity, GlobalData globalData, long start) {
@@ -136,6 +137,8 @@ public abstract class BaseCoreServiceImpl implements CoreService {
         requestEntity.setInputParams(gson.toJson(globalData.getRequest()));
         requestEntity.setDataUsed(gson.toJson(coreResult.getDataUsedMap()));
         requestEntity.setRecord(gson.toJson(coreResult.getRecord()));
+        requestEntity.setHitRule(gson.toJson(globalData.getHitRuleList()));
+        requestEntity.setHitDivide(gson.toJson(globalData.getHitDivideList()));
         requestEntity.setGraphEndId(globalData.getLastRunDivideNo());
         requestEntity.setValueEndId(globalData.getLastRunValue().doGetStringValue());
         requestEntity.setCost(System.currentTimeMillis() - start);

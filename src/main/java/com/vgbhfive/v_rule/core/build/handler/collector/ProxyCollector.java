@@ -32,7 +32,6 @@ public class ProxyCollector implements Collector<ProxyCollectorData> {
     @Override
     public RunResult getValue(GlobalData globalData, ProxyCollectorData data) throws CoreException {
         BaseCollectorData target = data.getCollectorData();
-        logger.info("proxy - dataType: " + target.getDataType() + ", serviceType: " +  target.getServiceType());
         RunResult runResult = HandlerFactory.getHandler(target.getDataType(), target.getServiceType()).getValue(globalData, target);
         globalData.setUsedData(target.getKey(), target.getDesc(), runResult.getValue());
         return runResult;

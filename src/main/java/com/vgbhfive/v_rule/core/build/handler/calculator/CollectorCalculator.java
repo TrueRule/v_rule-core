@@ -33,7 +33,6 @@ public class CollectorCalculator extends BaseCalculator<CollectorCalculatorData>
     @Override
     public Value doValue(GlobalData globalData, Record record, CollectorCalculatorData data) {
         BaseCollectorData collectorData = data.getCollectorData();
-        logger.info("collect - dataType: " + collectorData.getDataType() + ", serviceType: " +  collectorData.getServiceType());
         Handler calculator = HandlerFactory.getHandler(collectorData.getDataType(), collectorData.getServiceType());
         try {
             RunResult runResult = calculator.getValue(globalData, collectorData);

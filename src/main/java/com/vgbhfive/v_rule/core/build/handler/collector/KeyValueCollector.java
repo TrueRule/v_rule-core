@@ -28,7 +28,6 @@ public class KeyValueCollector extends BaseCollector<KeyValueCollectorData> {
     @Override
     public RunResult doValue(GlobalData globalData, KeyValueCollectorData data) throws CoreException {
         DataCategoryStruct dataCategoryStruct = super.getDataCategoryStruct(data);
-        logger.info("keyValue from: " + dataCategoryStruct.getSourceFrom() + ", type: " + dataCategoryStruct.getSourceType() + ", field: " + data.getField());
 
         Object obj = super.getHandler(globalData, dataCategoryStruct, null);
         return new RunResult(extractValue(obj, data));

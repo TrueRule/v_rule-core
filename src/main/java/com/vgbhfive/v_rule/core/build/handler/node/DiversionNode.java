@@ -32,7 +32,6 @@ public class DiversionNode extends BaseNode<DiversionNodeData> {
     @Override
     protected Value doRun(GlobalData globalData, Record record, DiversionNodeData data) throws CoreException {
         Data baseData = data.getBaseData();
-        logger.info("diversion - dataType: " + baseData.getDataType() + ", serviceType: " +  baseData.getServiceType());
         RunResult runResult = HandlerFactory.getHandler(baseData.getDataType(), baseData.getServiceType()).
                 getValue(globalData, baseData);
         Value r = runResult.getValue();
@@ -40,6 +39,7 @@ public class DiversionNode extends BaseNode<DiversionNodeData> {
         record.setResult(r);
         record.setHitRule(Objects.isNull(runResult.getRecord()) ? baseData.getKey() : runResult.getRecord().getHitRule());
 
+        globalData.setDivideList(baseData.getKey());
         if (Objects.isNull(data.getRangeList())) {
             record.setDesc(Objects.isNull(runResult.getRecord()) ? baseData.getDesc() : runResult.getRecord().getDesc());
             return r;

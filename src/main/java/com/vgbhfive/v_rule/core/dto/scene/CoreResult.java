@@ -10,7 +10,6 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -39,7 +38,11 @@ public class CoreResult implements Serializable {
 
     private Map<String, Object> limit;
 
-    private List<Map<String, Object>> custom;
+    private Map<String, Object> custom;
+
+    private List<String> hitRuleList;
+
+    private List<String> hitDivideList;
 
     public void setDataUsedMap(Map<String, GlobalData.UsedData> usedDataMap) {
         this.dataUsedMap = new HashMap<>();
@@ -75,9 +78,9 @@ public class CoreResult implements Serializable {
     }
 
     public void setCustom(List<Custom> customList) {
-        this.custom = new ArrayList<>();
+        this.custom = new HashMap<>();
         for (Custom obj : customList) {
-            this.custom.add(obj.getKeys());
+            this.custom.putAll(obj.getKeys());
         }
     }
 

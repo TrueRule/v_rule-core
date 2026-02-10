@@ -33,7 +33,6 @@ public class RuleCalculator extends BaseCalculator<StrategyData> {
     public Value doValue(GlobalData globalData, Record record, StrategyData data) throws CoreException {
         Data baseData = data.getData();
         try {
-            logger.info("rule - dataType: " + baseData.getDataType() + ", serviceType: " +  baseData.getServiceType());
             RunResult runResult = HandlerFactory.getHandler(baseData.getDataType(), baseData.getServiceType()).
                     getValue(globalData, baseData);
             Value value = runResult.getValue();
@@ -44,7 +43,7 @@ public class RuleCalculator extends BaseCalculator<StrategyData> {
                 record.setResult(Decision.REJECT.getV());
                 return Decision.REJECT.getV();
             }
-            logger.info("rule decision before: " + value);
+            globalData.setRuleList(record.getId());
             Decision d = data.getExpression().getDecision(value, globalData);
             record.setResult(d.getV());
             record.setDesc(String.format("%s = %s，%s", baseData.getDesc(), value, data.getExpression()));
