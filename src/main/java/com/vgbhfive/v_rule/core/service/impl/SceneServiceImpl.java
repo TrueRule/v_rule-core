@@ -7,10 +7,12 @@ import com.vgbhfive.v_rule.core.dto.ResponseContent;
 import com.vgbhfive.v_rule.core.dto.scene.CoreResult;
 import com.vgbhfive.v_rule.core.dto.scene.SceneRequest;
 import com.vgbhfive.v_rule.core.entity.RequestEntity;
+import com.vgbhfive.v_rule.core.mapper.RequestMapper;
 import com.vgbhfive.v_rule.core.service.CoreService;
 import com.vgbhfive.v_rule.core.service.SceneService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -27,6 +29,8 @@ public class SceneServiceImpl implements SceneService {
 
     @Resource
     private CoreService normalServiceImpl;
+    @Autowired
+    private RequestMapper requestMapper;
 
     @Override
     public ResponseContent<CoreResult> scene(String lineNo, String field, SceneRequest request, RunModeEnum mode) {
@@ -59,7 +63,7 @@ public class SceneServiceImpl implements SceneService {
         ResponseContent<CoreResult> response = ResponseContent.success(requestEntity.getStatus(), requestEntity.getMessage(), result, CoreResult.class);
         response.setReqId(globalData.getReqId());
 
-        // requestMapper.insert(requestEntity);
+        requestMapper.insert(requestEntity);
         return response;
     }
 

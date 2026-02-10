@@ -96,6 +96,7 @@ public class StrategyCalculator extends BaseCalculator<StrategyCalculatorData> {
             RunResult runResult = HandlerFactory.getHandler(calculatorData.getDataType(), calculatorData.getServiceType()).
                     getValue(globalData, calculatorData);
             Value value = runResult.getValue();
+            record.setResult(value);
             record.addSubNodeResult(runResult.getRecord());
             if (value.equals(Decision.REJECT.getV()) && !isReject) {
                 record.setDesc(runResult.getRecord().getDesc());
@@ -117,6 +118,7 @@ public class StrategyCalculator extends BaseCalculator<StrategyCalculatorData> {
             return Decision.REVIEW.getV();
         }
         record.setDesc("strategy accept");
+        record.setResult(Decision.ACCEPT.getV());
         return Decision.ACCEPT.getV();
     }
 

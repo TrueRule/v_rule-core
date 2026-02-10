@@ -43,11 +43,10 @@ public class ProductCalculator extends BaseCalculator<ProductCalculatorData> {
                 resultMap.put(key, runResult.getValue().doGetStringValue());
                 record.addSubNodeResult(runResult.getRecord());
             }
-            record.setDesc(gson.toJson(resultMap));
-            return NullValue.NULL_Value;
+            record.setResult(gson.toJson(resultMap));
         }
 
-        record.setDesc("not match product");
+        record.setDesc(data.getDesc());
         return NullValue.NULL_Value;
     }
 

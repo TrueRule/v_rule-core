@@ -41,6 +41,8 @@ public class CollectorCalculator extends BaseCalculator<CollectorCalculatorData>
             if (Objects.isNull(subRecord)) {
                 record.addSubNodeResult(subRecord);
             }
+            record.setResult(runResult.getValue().doGetStringValue());
+            record.setDesc(data.getDesc());
             return runResult.getValue();
         } catch (CoreException e) {
             Record subRecord = new Record(data.getKey(), calculator.getClass().getSimpleName());

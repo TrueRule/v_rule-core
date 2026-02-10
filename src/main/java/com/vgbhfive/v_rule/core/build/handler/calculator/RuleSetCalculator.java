@@ -57,15 +57,18 @@ public class RuleSetCalculator extends BaseCalculator<StrategySetData> {
             } else if (a.equals(Decision.REJECT.getV()) || b.equals(Decision.REJECT.getV())) {
                 // reject
                 record.setHitRule(a.equals(Decision.REJECT.getV()) ? A.getRecord().getHitRule() : B.getRecord().getHitRule());
+                record.setResult(Decision.REJECT.getV());
                 return Decision.REJECT.getV();
             } else {
                 // review
                 record.setHitRule(a.equals(Decision.REVIEW.getV()) ? A.getRecord().getHitRule() : B.getRecord().getHitRule());
+                record.setResult(Decision.REVIEW.getV());
                 return Decision.REVIEW.getV();
             }
         }
 
         record.setDesc(String.format("ruleSet: %s accept", data.getKey()));
+        record.setResult(Decision.ACCEPT.getV());
         return Decision.ACCEPT.getV();
     }
 

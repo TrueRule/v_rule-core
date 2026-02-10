@@ -99,6 +99,8 @@ public class ProductCalculatorBuilder extends CalculatorBuilder {
                 throw new CoreException(199, "异常的产品配置信息！");
         }
 
+        calculatorData.setKey(product.getNo());
+        calculatorData.setDesc(product.getName());
         return calculatorData;
     }
 

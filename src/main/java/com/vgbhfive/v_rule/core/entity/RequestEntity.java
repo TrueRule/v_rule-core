@@ -57,7 +57,7 @@ public class RequestEntity {
 
     private String valueEndId;
 
-    private Integer cost;
+    private Long cost;
 
     private Date createAt;
 

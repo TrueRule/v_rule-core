@@ -21,7 +21,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Objects;
 
 /**
  * 产品节点
@@ -42,9 +41,8 @@ public class ProductNode extends BaseNode<ProductNodeData> {
             List<Interest> interestList = globalData.createOrGetInterestList();
             RunResult runResult = HandlerFactory.getHandler(interest.getDataType(), interest.getServiceType()).
                     getValue(globalData, interest);
-            record.setHitRule(Objects.isNull(runResult.getRecord()) ? interest.getKey() : runResult.getRecord().getHitRule());
             record.addSubNodeResult(runResult.getRecord());
-            interestList.add(gson.fromJson(runResult.getRecord().getDesc(), Interest.class));
+            interestList.add(gson.fromJson(runResult.getRecord().getResult(), Interest.class));
         }
 
         // 账期 period
@@ -52,9 +50,8 @@ public class ProductNode extends BaseNode<ProductNodeData> {
             List<Period> periodList = globalData.createOrGetPeriodList();
             RunResult runResult = HandlerFactory.getHandler(period.getDataType(), period.getServiceType()).
                     getValue(globalData, period);
-            record.setHitRule(Objects.isNull(runResult.getRecord()) ? period.getKey() : runResult.getRecord().getHitRule());
             record.addSubNodeResult(runResult.getRecord());
-            periodList.add(gson.fromJson(runResult.getRecord().getDesc(), Period.class));
+            periodList.add(gson.fromJson(runResult.getRecord().getResult(), Period.class));
         }
 
         // 额度 limit
@@ -62,9 +59,8 @@ public class ProductNode extends BaseNode<ProductNodeData> {
             List<Limit> limitList = globalData.createOrGetLimitList();
             RunResult runResult = HandlerFactory.getHandler(limit.getDataType(), limit.getServiceType()).
                     getValue(globalData, limit);
-            record.setHitRule(Objects.isNull(runResult.getRecord()) ? limit.getKey() : runResult.getRecord().getHitRule());
             record.addSubNodeResult(runResult.getRecord());
-            limitList.add(gson.fromJson(runResult.getRecord().getDesc(), Limit.class));
+            limitList.add(gson.fromJson(runResult.getRecord().getResult(), Limit.class));
         }
 
         // 自定义 custom
@@ -72,9 +68,8 @@ public class ProductNode extends BaseNode<ProductNodeData> {
             List<Custom> customList = globalData.createOrGetCustomList();
             RunResult runResult = HandlerFactory.getHandler(custom.getDataType(), custom.getServiceType()).
                     getValue(globalData, custom);
-            record.setHitRule(Objects.isNull(runResult.getRecord()) ? custom.getKey() : runResult.getRecord().getHitRule());
             record.addSubNodeResult(runResult.getRecord());
-            customList.add(gson.fromJson(runResult.getRecord().getDesc(), Custom.class));
+            customList.add(gson.fromJson(runResult.getRecord().getResult(), Custom.class));
         }
 
         return Decision.ACCEPT.getV();

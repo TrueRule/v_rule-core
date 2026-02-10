@@ -41,10 +41,12 @@ public class RuleCalculator extends BaseCalculator<StrategyData> {
             record.setHitRule(Objects.isNull(runResult.getRecord()) ? baseData.getKey() : runResult.getRecord().getHitRule());
             if (Objects.isNull(value)) {
                 record.setDesc(String.format("%s is null, reject!", baseData.getDesc()));
+                record.setResult(Decision.REJECT.getV());
                 return Decision.REJECT.getV();
             }
             logger.info("rule decision before: " + value);
             Decision d = data.getExpression().getDecision(value, globalData);
+            record.setResult(d.getV());
             record.setDesc(String.format("%s = %s，%s", baseData.getDesc(), value, data.getExpression()));
             return d.getV();
         } catch (Exception e) {

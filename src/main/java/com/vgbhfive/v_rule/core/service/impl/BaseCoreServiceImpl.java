@@ -1,5 +1,6 @@
 package com.vgbhfive.v_rule.core.service.impl;
 
+import com.google.gson.Gson;
 import com.vgbhfive.v_rule.core.build.GlobalData;
 import com.vgbhfive.v_rule.core.build.Record;
 import com.vgbhfive.v_rule.core.build.RunResult;
@@ -18,6 +19,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import javax.annotation.Resource;
+import java.util.Date;
 import java.util.Map;
 import java.util.Objects;
 
@@ -29,6 +32,9 @@ import java.util.Objects;
 public abstract class BaseCoreServiceImpl implements CoreService {
 
     private static final Logger logger = LoggerFactory.getLogger(BaseCoreServiceImpl.class);
+
+    @Resource
+    private Gson gson;
 
     @Override
     public Scene getScene(String lineNo, String field) throws CoreException {
@@ -64,6 +70,7 @@ public abstract class BaseCoreServiceImpl implements CoreService {
 
     @Override
     public CoreResult runScene(GlobalData globalData, RequestEntity requestEntity) throws CoreException {
+        long start = System.currentTimeMillis();
         requestEntity.setUserName(globalData.getRequest().getBasic_info().getUsername());
         requestEntity.setMobile(globalData.getRequest().getBasic_info().getMobile());
         requestEntity.setIdNumber(globalData.getRequest().getBasic_info().getIdNumber());
@@ -73,7 +80,9 @@ public abstract class BaseCoreServiceImpl implements CoreService {
         globalData.setScene(scene);
 
         // run scene
-        return doRunResult(scene, globalData);
+        CoreResult coreResult = doRunResult(scene, globalData);
+        setRequestEntity(coreResult, requestEntity, globalData, start);
+        return coreResult;
     }
 
     private CoreResult doRunResult(Scene scene, GlobalData globalData) {
@@ -101,7 +110,7 @@ public abstract class BaseCoreServiceImpl implements CoreService {
         }
 
         coreResult.setRecord(record);
-        coreResult.setValue(resultValue);
+        coreResult.setFinalDecision(resultValue.doGetStringValue());
         setCoreResult(coreResult, globalData);
         return coreResult;
     }
@@ -112,6 +121,26 @@ public abstract class BaseCoreServiceImpl implements CoreService {
         coreResult.setPeriod(globalData.getPeriodList());
         coreResult.setLimit(globalData.getLimitList());
         coreResult.setCustom(globalData.getCustomList());
+    }
+
+    private void setRequestEntity(CoreResult coreResult, RequestEntity requestEntity, GlobalData globalData, long start) {
+        Date now = new Date();
+        requestEntity.setReqId(globalData.getReqId());
+        requestEntity.setStatus(coreResult.getCode());
+        requestEntity.setMessage(coreResult.getMessage());
+        requestEntity.setFinalDecision(coreResult.getFinalDecision());
+        requestEntity.setInterestDetail(gson.toJson(coreResult.getInterest()));
+        requestEntity.setPeriodDetail(gson.toJson(coreResult.getPeriod()));
+        requestEntity.setLimitDetail(gson.toJson(coreResult.getLimit()));
+        requestEntity.setCustomDetail(gson.toJson(coreResult.getCustom()));
+        requestEntity.setInputParams(gson.toJson(globalData.getRequest()));
+        requestEntity.setDataUsed(gson.toJson(coreResult.getDataUsedMap()));
+        requestEntity.setRecord(gson.toJson(coreResult.getRecord()));
+        requestEntity.setGraphEndId(globalData.getLastRunDivideNo());
+        requestEntity.setValueEndId(globalData.getLastRunValue().doGetStringValue());
+        requestEntity.setCost(System.currentTimeMillis() - start);
+        requestEntity.setCreateAt(now);
+        requestEntity.setUpdateAt(now);
     }
 
     protected abstract Manager getManager();

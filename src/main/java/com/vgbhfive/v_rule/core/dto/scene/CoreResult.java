@@ -2,7 +2,6 @@ package com.vgbhfive.v_rule.core.dto.scene;
 
 import com.vgbhfive.v_rule.core.build.GlobalData;
 import com.vgbhfive.v_rule.core.build.Record;
-import com.vgbhfive.v_rule.core.build.value.Value;
 import com.vgbhfive.v_rule.core.dto.product.Custom;
 import com.vgbhfive.v_rule.core.dto.product.Interest;
 import com.vgbhfive.v_rule.core.dto.product.Limit;
@@ -26,9 +25,9 @@ public class CoreResult implements Serializable {
 
     private Integer code = 200;
 
-    private String message;
+    private String message = "";
 
-    private Value value;
+    private String finalDecision;
 
     private Record record;
 
