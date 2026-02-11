@@ -69,10 +69,12 @@ public class SceneServiceImpl implements SceneService {
 
     private GlobalData buildGlobalData(String lineNo, String field, RunModeEnum mode, SceneRequest request) {
         GlobalData globalData = new GlobalData();
+        String reqId = UUID.randomUUID().toString().replace("-", "");
         globalData.setLineNo(lineNo);
         globalData.setField(field);
         globalData.setMode(mode);
-        globalData.setReqId(UUID.randomUUID().toString().replace("-", ""));
+        globalData.setReqId(reqId);
+        request.getBasic_info().setReqId(reqId);
         globalData.setRequest(request);
         return globalData;
     }

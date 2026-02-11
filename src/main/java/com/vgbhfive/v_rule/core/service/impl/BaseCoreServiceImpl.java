@@ -121,7 +121,7 @@ public abstract class BaseCoreServiceImpl implements CoreService {
         coreResult.setLimit(globalData.getLimitList());
         coreResult.setCustom(globalData.getCustomList());
         coreResult.setHitRuleList(globalData.getHitRuleList());
-        coreResult.setHitDivideList(globalData.getHitDivideList());
+        coreResult.setHitStrategyList(globalData.getHitStrategyList());
     }
 
     private void setRequestEntity(CoreResult coreResult, RequestEntity requestEntity, GlobalData globalData, long start) {
@@ -138,7 +138,7 @@ public abstract class BaseCoreServiceImpl implements CoreService {
         requestEntity.setDataUsed(gson.toJson(coreResult.getDataUsedMap()));
         requestEntity.setRecord(gson.toJson(coreResult.getRecord()));
         requestEntity.setHitRule(gson.toJson(globalData.getHitRuleList()));
-        requestEntity.setHitDivide(gson.toJson(globalData.getHitDivideList()));
+        requestEntity.setHitStrategy(gson.toJson(globalData.getHitStrategyList()));
         requestEntity.setGraphEndId(globalData.getLastRunDivideNo());
         requestEntity.setValueEndId(globalData.getLastRunValue().doGetStringValue());
         requestEntity.setCost(System.currentTimeMillis() - start);

@@ -56,7 +56,7 @@ public class GlobalData {
 
     private List<String> hitRuleList;
 
-    private List<String> hitDivideList;
+    private List<String> hitStrategyList;
 
     public GlobalData() {
         this.usedDataMap = new HashMap<>();
@@ -75,12 +75,12 @@ public class GlobalData {
         }
     }
 
-    public void setDivideList(String id) {
-        if (Objects.isNull(this.hitDivideList)) {
-            this.hitDivideList = new ArrayList<>();
+    public void setStrategyList(String id) {
+        if (Objects.isNull(this.hitStrategyList)) {
+            this.hitStrategyList = new ArrayList<>();
         }
-        if (!this.hitDivideList.contains(id)) {
-            this.hitDivideList.add(id);
+        if (!this.hitStrategyList.contains(id)) {
+            this.hitStrategyList.add(id);
         }
     }
 

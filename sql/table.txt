@@ -13,7 +13,7 @@ CREATE TABLE `request` (
   `data_used` text NOT NULL COMMENT '所有用到的数据',
   `record` text NOT NULL COMMENT '节点运行记录',
   `hit_rule` text NOT NULL COMMENT '命中规则',
-  `hit_divide` text NOT NULL COMMENT '命中分流器',
+  `hit_strategy` text NOT NULL COMMENT '命中分流器',
   `interest_detail` varchar(256) NOT NULL DEFAULT '' COMMENT '利率信息',
   `period_detail` varchar(256) NOT NULL DEFAULT '' COMMENT '账期信息',
   `limit_detail` varchar(256) NOT NULL DEFAULT '' COMMENT '额度信息',

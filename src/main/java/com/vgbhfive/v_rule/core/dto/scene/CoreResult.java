@@ -42,7 +42,7 @@ public class CoreResult implements Serializable {
 
     private List<String> hitRuleList;
 
-    private List<String> hitDivideList;
+    private List<String> hitStrategyList;
 
     public void setDataUsedMap(Map<String, GlobalData.UsedData> usedDataMap) {
         this.dataUsedMap = new HashMap<>();

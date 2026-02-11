@@ -47,7 +47,7 @@ public class RequestEntity {
 
     private String hitRule;
 
-    private String hitDivide;
+    private String hitStrategy;
 
     private String interestDetail;
 

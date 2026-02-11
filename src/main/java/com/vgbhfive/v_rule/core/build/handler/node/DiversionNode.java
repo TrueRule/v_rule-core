@@ -39,7 +39,7 @@ public class DiversionNode extends BaseNode<DiversionNodeData> {
         record.setResult(r);
         record.setHitRule(Objects.isNull(runResult.getRecord()) ? baseData.getKey() : runResult.getRecord().getHitRule());
 
-        globalData.setDivideList(baseData.getKey());
+        globalData.setStrategyList(baseData.getKey());
         if (Objects.isNull(data.getRangeList())) {
             record.setDesc(Objects.isNull(runResult.getRecord()) ? baseData.getDesc() : runResult.getRecord().getDesc());
             return r;
