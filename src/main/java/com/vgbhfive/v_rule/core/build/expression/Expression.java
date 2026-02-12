@@ -121,8 +121,6 @@ public class Expression implements DecisionExpression {
                     return finalDecision;
                 }
                 break;
-            case EMPTY_RUN:
-                return Decision.ACCEPT;
             case CONTAIN:
                 if (target.contain(compareValue)) {
                     return finalDecision;
@@ -133,6 +131,8 @@ public class Expression implements DecisionExpression {
                     return finalDecision;
                 }
                 break;
+            case EMPTY_RUN:
+                return finalDecision;
         }
         return defaultDecision(finalDecision);
     }
@@ -194,8 +194,6 @@ public class Expression implements DecisionExpression {
                     return finalValue;
                 }
                 break;
-            case EMPTY_RUN:
-                return finalValue;
             case CONTAIN:
                 if (target.contain(compareValue)) {
                     return finalValue;
@@ -206,6 +204,8 @@ public class Expression implements DecisionExpression {
                     return finalValue;
                 }
                 break;
+            case EMPTY_RUN:
+                return finalValue;
         }
         return NullValue.NULL_Value;
     }
