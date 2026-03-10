@@ -1,7 +1,9 @@
 package com.vgbhfive.v_rule.core.controller;
 
+import com.vgbhfive.v_rule.core.build.factory.CallerFactory;
 import com.vgbhfive.v_rule.core.common.aop.Log;
 import com.vgbhfive.v_rule.core.dto.ResponseContent;
+import com.vgbhfive.v_rule.core.dto.deploy.DataCategoryTrial;
 import com.vgbhfive.v_rule.core.dto.deploy.DeploySceneStruct;
 import com.vgbhfive.v_rule.core.service.DeployService;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -32,6 +34,13 @@ public class DeployController {
     @Log
     public ResponseContent scene(@RequestBody DeploySceneStruct deploySceneStruct) {
         return deployService.deploy(deploySceneStruct);
+    }
+
+    @PostMapping("/trial")
+    @Log
+    public ResponseContent trial(@RequestBody DataCategoryTrial trial) {
+        Object obj = CallerFactory.getCaller(trial.getSourceFrom(), trial.getSourceType()).trial(trial.getDetailList());
+        return ResponseContent.success(obj);
     }
 
 }

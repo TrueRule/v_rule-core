@@ -3,6 +3,9 @@ package com.vgbhfive.v_rule.core.build.caller;
 import com.vgbhfive.v_rule.core.build.DataCategoryStruct;
 import com.vgbhfive.v_rule.core.build.GlobalData;
 import com.vgbhfive.v_rule.core.build.Record;
+import com.vgbhfive.v_rule.core.dto.deploy.DataCategoryDetail;
+
+import java.util.List;
 
 /**
  * @Author vgbhfive
@@ -13,6 +16,11 @@ public abstract class BaseDataCaller implements DataCaller {
     @Override
     public Object getData(GlobalData globalData, DataCategoryStruct dataCategoryStruct, Record record) {
         return null;
+    }
+
+    @Override
+    public Object trial(List<DataCategoryDetail> dataCategoryDetailList) {
+        return "";
     }
 
 }
