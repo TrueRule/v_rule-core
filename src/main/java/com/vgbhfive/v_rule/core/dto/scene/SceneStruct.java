@@ -57,6 +57,7 @@ public class SceneStruct {
         private List<String> productCustomNoList; // 自定义
         private List<DivideNode> nodeList; // 节点
         private List<DivideDiversion> diversionItem; // 分流连线
+        private String key;
     }
 
     @Data
