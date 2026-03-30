@@ -1,6 +1,6 @@
 #! /bin/bash
 
-git clone https://github.com/TrueRule/v_rule-core.git
+git clone git@github.com:TrueRule/v_rule-core.git
 
 cd v_rule-core
 git pull origin main
