@@ -23,4 +23,6 @@ public class DataCategoryTrial {
 
     private List<DataCategoryDetail> detailList;
 
+    private List<DataCategoryCalcDetail> detailCalcList;
+
 }

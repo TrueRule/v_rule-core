@@ -39,7 +39,7 @@ public class DeployController {
     @PostMapping("/trial")
     @Log
     public ResponseContent trial(@RequestBody DataCategoryTrial trial) {
-        Object obj = CallerFactory.getCaller(trial.getSourceFrom(), trial.getSourceType()).trial(trial.getDetailList());
+        Object obj = CallerFactory.getCaller(trial.getSourceFrom(), trial.getSourceType()).trial(trial.getDetailList(), trial.getDetailCalcList());
         return ResponseContent.success(obj);
     }
 

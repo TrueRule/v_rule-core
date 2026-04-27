@@ -7,6 +7,7 @@ import com.vgbhfive.v_rule.core.build.GlobalData;
 import com.vgbhfive.v_rule.core.build.caller.BaseDataCaller;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
 import com.vgbhfive.v_rule.core.common.aop.CallerService;
+import com.vgbhfive.v_rule.core.dto.deploy.DataCategoryCalcDetail;
 import com.vgbhfive.v_rule.core.dto.deploy.DataCategoryDetail;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -36,7 +37,7 @@ public class HttpCaller extends BaseDataCaller {
     }
 
     @Override
-    public Object trial(List<DataCategoryDetail> dataCategoryDetailList) {
+    public Object trial(List<DataCategoryDetail> dataCategoryDetailList, List<DataCategoryCalcDetail> dataCategoryCalcDetailList) {
         String url = "";
         String type = "";
         String statusField = "";

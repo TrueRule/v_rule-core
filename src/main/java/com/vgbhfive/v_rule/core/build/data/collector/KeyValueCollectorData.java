@@ -17,6 +17,8 @@ public class KeyValueCollectorData extends BaseCollectorData {
 
     private String field;
 
+    private ValueFuncData func;
+
     public KeyValueCollectorData(String sourceFrom, String sourceType, String field) {
         this.sourceFrom = sourceFrom;
         this.sourceType = sourceType;

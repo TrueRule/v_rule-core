@@ -129,9 +129,23 @@ public class SceneStruct {
      * 账期产品
      */
     @Data
-    public static class ProductPeriod  extends Product {
+    public static class ProductPeriod extends Product {
         private String valueType;
         private String value;
+        private String periodType;
+    }
+
+    /**
+     * 动态账期产品
+     */
+    @Data
+    public static class ProductDynamicPeriod extends Product {
+        private String startPeriodType;
+        private String startPeriod;
+        private String endPeriodType;
+        private String endPeriod;
+        private String periodStepType;
+        private String periodStep;
         private String periodType;
     }
 
@@ -142,6 +156,19 @@ public class SceneStruct {
     public static class ProductLimit extends Product {
         private String valueType;
         private String value;
+    }
+
+    /**
+     * 动态额度产品
+     */
+    @Data
+    public static class ProductDynamicLimit extends Product {
+        private String startLimitType;
+        private String startLimit;
+        private String endLimitType;
+        private String endLimit;
+        private String limitStepType;
+        private String limitStep;
     }
 
     /**
@@ -192,6 +219,29 @@ public class SceneStruct {
     }
 
     /**
+     * 规则树
+     */
+    @Data
+    public static class RuleTree {
+        private String no;
+        private String name;
+        private String cond;
+        private String threshold;
+        private String result;
+        private List<RuleTreeDetail> detailList;
+    }
+
+    @Data
+    public static class RuleTreeDetail {
+        private Integer index;
+        private Integer preIndex;
+        private Integer nodeType;
+        private String combine;
+        private String ruleType;
+        private String ruleNo;
+    }
+
+    /**
      * 数据源
      */
     @Data
@@ -202,6 +252,14 @@ public class SceneStruct {
         private String field;
         private String type;
         private String format;
+        private DataSourceFunction function;
+    }
+
+    @Data
+    public static class DataSourceFunction {
+        private String type;
+        private String func;
+        private String params;
     }
 
     /**
@@ -214,6 +272,27 @@ public class SceneStruct {
         private String sourceFrom;
         private String sourceType;
         private Integer categoryType;
+        private Integer priority;
+        private List<DataCategoryDetail> detailList; // 依赖数据源
+        private List<DataCategoryCalcDetail> calcDetailList; // 依赖数据源计算详情
+    }
+
+    @Data
+    public static class DataCategoryDetail {
+        private String dataCategoryNo;
+        private String key;
+        private String valueType;
+        private String value;
+    }
+
+    @Data
+    public static class DataCategoryCalcDetail {
+        private String dataCategoryNo;
+        private String valueType;
+        private String value;
+        private String cond;
+        private String threshold;
+        private String res;
         private Integer priority;
     }
 

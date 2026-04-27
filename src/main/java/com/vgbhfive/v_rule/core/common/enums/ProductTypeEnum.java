@@ -13,8 +13,10 @@ public enum ProductTypeEnum {
 
     INTEREST(1, "interest", "LL"),
     PERIOD(2, "period", "ZQ"),
-    LIMIT(3, "limit", "ED"),
-    CUSTOM(4, "custom", "ZD");
+    DYNAMIC_PERIOD(3, "dynamic_period", "DZ"),
+    LIMIT(4, "limit", "ED"),
+    DYNAMIC_LIMIT(5, "dynamic_limit", "DE"),
+    CUSTOM(6, "custom", "ZD");
 
     private Integer id;
 

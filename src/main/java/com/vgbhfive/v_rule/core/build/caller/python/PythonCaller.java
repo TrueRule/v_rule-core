@@ -5,6 +5,7 @@ import com.vgbhfive.v_rule.core.build.GlobalData;
 import com.vgbhfive.v_rule.core.build.caller.BaseDataCaller;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
 import com.vgbhfive.v_rule.core.common.aop.CallerService;
+import com.vgbhfive.v_rule.core.dto.deploy.DataCategoryCalcDetail;
 import com.vgbhfive.v_rule.core.dto.deploy.DataCategoryDetail;
 import jep.SharedInterpreter;
 import org.slf4j.Logger;
@@ -75,7 +76,7 @@ public class PythonCaller extends BaseDataCaller {
     }
 
     @Override
-    public Object trial(List<DataCategoryDetail> dataCategoryDetailList) {
+    public Object trial(List<DataCategoryDetail> dataCategoryDetailList, List<DataCategoryCalcDetail> dataCategoryCalcDetailList) {
         Map<String, Object> inputParam = new HashMap<>();
         inputParam.put("status", 0);
         inputParam.put("errorMessage", "");
@@ -106,13 +107,13 @@ public class PythonCaller extends BaseDataCaller {
                     "    res['errMsg'] = traceback.format_exc()";
             interpreter.exec(code);
             Map res = interpreter.getValue("res", Map.class);
+            logger.info("python caller, res: {}", res);
             if (Objects.nonNull(res.get("status")) && (long) res.get("status") < 0) {
                 throw new CoreException(199, res.get("errorMessage").toString());
             }
-
             return res;
         } catch (Exception e) {
-            logger.error("python caller run error!");
+            logger.error("python caller run error! error: ", e);
             return "error";
         }
     }

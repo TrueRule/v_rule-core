@@ -33,10 +33,12 @@ public class ProductNodeBuilder extends NodeBuilder {
     protected BaseNodeData doBuildNode(String no, String lineNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException {
         List<BaseCalculatorData> interestCalcData = new ArrayList<>();
         List<BaseCalculatorData> periodCalcData = new ArrayList<>();
+        List<BaseCalculatorData> dynamicPeriodCalcData = new ArrayList<>();
         List<BaseCalculatorData> limitCalcData = new ArrayList<>();
+        List<BaseCalculatorData> dynamicLimitCalcData = new ArrayList<>();
         List<BaseCalculatorData> customCalcData = new ArrayList<>();
 
-        // no -> ZQ26010500001、ZD26010500002
+        // no -> ZQ26010500001、ZD26010500002、DED26040500001
         String[] nos = no.split(",");
         for (String productNo : nos) {
             ProductTypeEnum typeEnum = ProductTypeEnum.getInstanceByPrevNo(productNo.substring(0, 2));
@@ -49,9 +51,17 @@ public class ProductNodeBuilder extends NodeBuilder {
                     BaseCalculatorData tmpPeriodData = CalculatorBuilder.buildCalculator(productNo, "product", lineNo, field, manager, cacheMap);
                     periodCalcData.add(tmpPeriodData);
                     break;
+                case DYNAMIC_PERIOD:
+                    BaseCalculatorData tmpDynamicPeriodData = CalculatorBuilder.buildCalculator(productNo, "product", lineNo, field, manager, cacheMap);
+                    dynamicPeriodCalcData.add(tmpDynamicPeriodData);
+                    break;
                 case LIMIT:
                     BaseCalculatorData tmpLimitData = CalculatorBuilder.buildCalculator(productNo, "product", lineNo, field, manager, cacheMap);
                     limitCalcData.add(tmpLimitData);
+                    break;
+                case DYNAMIC_LIMIT:
+                    BaseCalculatorData tmpDynamicLimitData = CalculatorBuilder.buildCalculator(productNo, "product", lineNo, field, manager, cacheMap);
+                    dynamicLimitCalcData.add(tmpDynamicLimitData);
                     break;
                 case CUSTOM:
                     BaseCalculatorData tmpCustomData = CalculatorBuilder.buildCalculator(productNo, "product", lineNo, field, manager, cacheMap);
@@ -62,6 +72,6 @@ public class ProductNodeBuilder extends NodeBuilder {
             }
         }
 
-        return new ProductNodeData(interestCalcData, periodCalcData, limitCalcData, customCalcData);
+        return new ProductNodeData(interestCalcData, periodCalcData, dynamicPeriodCalcData, limitCalcData, dynamicLimitCalcData, customCalcData);
     }
 }

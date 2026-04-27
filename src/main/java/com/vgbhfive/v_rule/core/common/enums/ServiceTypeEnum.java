@@ -17,11 +17,12 @@ public enum ServiceTypeEnum {
     STRATEGY(3, "strategy"),
     RULE(4, "rule"),
     RULE_SET(5, "ruleSet"),
-    VALUE(6, "value"),
-    KEY_VALUE(7, "key_value"),
-    PROXY(8, "proxy"),
-    DIVERSION(9, "diversion"), // 分流指向
-    DIVIDE(10, "divide");
+    RULE_TREE(6, "ruleTree"),
+    VALUE(7, "value"),
+    KEY_VALUE(8, "key_value"),
+    PROXY(9, "proxy"),
+    DIVERSION(10, "diversion"), // 分流指向
+    DIVIDE(11, "divide");
 
     private Integer id;
 

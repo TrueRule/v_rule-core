@@ -23,16 +23,23 @@ public class ProductNodeData extends BaseNodeData {
 
     private List<BaseCalculatorData> periodCalculatorData;
 
+    private List<BaseCalculatorData> dynamicPeriodCalculatorData;
+
     private List<BaseCalculatorData> limitCalculatorData;
+
+    private List<BaseCalculatorData> dynamicLimitCalculatorData;
 
     private List<BaseCalculatorData> customCalculatorData;
 
     public ProductNodeData(List<BaseCalculatorData> interestCalculatorData, List<BaseCalculatorData> periodCalculatorData,
-                       List<BaseCalculatorData> limitCalculatorData, List<BaseCalculatorData> customCalculatorData) {
+                           List<BaseCalculatorData> dynamicPeriodCalculatorData, List<BaseCalculatorData> limitCalculatorData,
+                           List<BaseCalculatorData> dynamicLimitCalculatorData, List<BaseCalculatorData> customCalculatorData) {
         super(NodeTypeEnum.PRODUCT);
         this.interestCalculatorData = interestCalculatorData;
         this.periodCalculatorData = periodCalculatorData;
+        this.dynamicPeriodCalculatorData = dynamicPeriodCalculatorData;
         this.limitCalculatorData = limitCalculatorData;
+        this.dynamicLimitCalculatorData = dynamicLimitCalculatorData;
         this.customCalculatorData = customCalculatorData;
     }
 
