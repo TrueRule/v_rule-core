@@ -3,9 +3,12 @@ package com.vgbhfive.v_rule.core.service.impl;
 import com.google.gson.Gson;
 import com.vgbhfive.v_rule.core.common.utils.RedisUtil;
 import com.vgbhfive.v_rule.core.dto.ResponseContent;
+import com.vgbhfive.v_rule.core.dto.deploy.DataCategoryLocalTable;
 import com.vgbhfive.v_rule.core.dto.deploy.DeploySceneStruct;
 import com.vgbhfive.v_rule.core.dto.scene.SceneStruct;
+import com.vgbhfive.v_rule.core.mapper.LocalTableMapper;
 import com.vgbhfive.v_rule.core.service.DeployService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
@@ -23,6 +26,8 @@ public class DeployServiceImpl implements DeployService {
     private RedisUtil redisUtil;
     @Resource
     private Gson gson;
+    @Autowired
+    private LocalTableMapper localTableMapper;
 
     @Override
     public ResponseContent deploy(DeploySceneStruct deploySceneStruct) {
@@ -144,6 +149,16 @@ public class DeployServiceImpl implements DeployService {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
         String date = sdf.format(System.currentTimeMillis());
         return String.format("%s_%s", UUID.randomUUID().toString().replace("-", ""), date);
+    }
+
+    @Override
+    public ResponseContent tableList() {
+        return ResponseContent.success(localTableMapper.listTable());
+    }
+
+    @Override
+    public ResponseContent tableColumns(DataCategoryLocalTable localTable) {
+        return ResponseContent.success(localTableMapper.listTableColumn(localTable.getTableName()));
     }
 
 }

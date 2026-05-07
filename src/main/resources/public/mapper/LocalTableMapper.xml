@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vgbhfive.v_rule.core.mapper.LocalTableMapper">
+
+    <select id="listTable" resultType="com.vgbhfive.v_rule.core.entity.LocalTableSchemaEntity">
+        SELECT
+            table_schema, table_name
+        FROM information_schema.TABLES
+        WHERE TABLE_SCHEMA=(select database())
+    </select>
+
+    <select id="listTableColumn" resultType="com.vgbhfive.v_rule.core.entity.LocalTableSchemaEntity">
+        SELECT
+            column_name
+        FROM  information_schema.COLUMNS
+        WHERE TABLE_SCHEMA = (select database()) AND TABLE_NAME=#{tableName}
+    </select>
+
+</mapper>

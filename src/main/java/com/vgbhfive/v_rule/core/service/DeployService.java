@@ -1,7 +1,11 @@
 package com.vgbhfive.v_rule.core.service;
 
 import com.vgbhfive.v_rule.core.dto.ResponseContent;
+import com.vgbhfive.v_rule.core.dto.deploy.DataCategoryLocalTable;
 import com.vgbhfive.v_rule.core.dto.deploy.DeploySceneStruct;
+import org.springframework.web.bind.annotation.RequestBody;
+
+import javax.annotation.Resource;
 
 /**
  * @author: vgbhfive
@@ -10,5 +14,9 @@ import com.vgbhfive.v_rule.core.dto.deploy.DeploySceneStruct;
 public interface DeployService {
 
     ResponseContent deploy(DeploySceneStruct deploySceneStruct);
+
+    ResponseContent tableList();
+
+    ResponseContent tableColumns(DataCategoryLocalTable localTable);
 
 }
