@@ -22,7 +22,7 @@ spring:
             validation-query: SELECT 1
             test-while-idle: true
         localTable: # 第二个数据源名称
-          url: jdbc:mysql://localhost:3306/v_rule_core
+          url: jdbc:mysql://localhost:3306/v_rule_local_table
           username: root
           password: Tl5Ma5_.mgak
           driver-class-name: com.mysql.cj.jdbc.Driver
