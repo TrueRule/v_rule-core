@@ -11,7 +11,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
  * @Author vgbhfive
@@ -30,9 +35,85 @@ public class ScoreCardCaller extends BaseDataCaller {
 
     @Override
     public Object trial(List<DataCategoryDetail> dataCategoryDetailList, List<DataCategoryCalcDetail> dataCategoryCalcDetailList) {
-        logger.info("detail: {}, detailCalc: {}", dataCategoryDetailList, dataCategoryCalcDetailList);
+        int baseScore = 0;
+        String scoringMethod = "";
+        Map<String, Integer> calcMapItem = new HashMap<>();
+        for (DataCategoryDetail detail : dataCategoryDetailList) {
+            if (detail.getKey().equals("baseScore")) {
+                baseScore = Integer.parseInt(detail.getTrialValue());
+            } else if (detail.getKey().equals("scoringMethod")) {
+                scoringMethod = detail.getTrialValue();
+            } else {
+                calcMapItem.put(detail.getKey(), Integer.parseInt(detail.getTrialValue()));
+            }
+        }
 
-        return "";
+        Map<String, List<DataCategoryCalcDetail>> calcDetailMapItem = dataCategoryCalcDetailList.stream().
+                collect(Collectors.groupingBy(DataCategoryCalcDetail::getValue));
+
+        List<Integer> resultList = new ArrayList<>();
+        for (String data : calcMapItem.keySet()) {
+            Integer trialValue = calcMapItem.get(data);
+            List<DataCategoryCalcDetail> calcDetails = calcDetailMapItem.get(data);
+            resultList.add(processCalc(trialValue, calcDetails));
+        }
+
+        return processFinalResult(scoringMethod, resultList, baseScore);
+    }
+
+    private Integer processCalc(Integer value, List<DataCategoryCalcDetail> calcDetails) {
+        for (DataCategoryCalcDetail calcDetail : calcDetails) {
+            String cond = calcDetail.getCond();
+            Integer threshold = Integer.parseInt(calcDetail.getThreshold());
+            Integer res = Integer.parseInt(calcDetail.getRes());
+            switch (cond) {
+                case ">":
+                    if (value > threshold) {
+                        return res;
+                    }
+                    break;
+                case ">=":
+                    if (value >= threshold) {
+                        return res;
+                    }
+                    break;
+                case "<":
+                    if (value < threshold) {
+                        return res;
+                    }
+                    break;
+                case "<=":
+                    if (value <= threshold) {
+                        return res;
+                    }
+                    break;
+                case "=":
+                    if (value.equals(threshold)) {
+                        return res;
+                    }
+                    break;
+                case "!=":
+                    if (!value.equals(threshold)) {
+                        return res;
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+        return 0;
+    }
+
+    private Integer processFinalResult(String method, List<Integer> resList, Integer baseScore) {
+        switch (method) {
+            case "sum":
+                return baseScore + resList.stream().mapToInt(Integer::intValue).sum();
+            case "avg":
+                return (int) (baseScore + resList.stream().mapToInt(Integer::intValue).average().orElse(0));
+            default:
+                break;
+        }
+        return baseScore;
     }
 
 }
