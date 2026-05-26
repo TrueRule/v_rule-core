@@ -2,10 +2,7 @@ package com.vgbhfive.v_rule.core.dto.scene;
 
 import com.vgbhfive.v_rule.core.build.GlobalData;
 import com.vgbhfive.v_rule.core.build.Record;
-import com.vgbhfive.v_rule.core.dto.product.Custom;
-import com.vgbhfive.v_rule.core.dto.product.Interest;
-import com.vgbhfive.v_rule.core.dto.product.Limit;
-import com.vgbhfive.v_rule.core.dto.product.Period;
+import com.vgbhfive.v_rule.core.dto.product.*;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -36,7 +33,11 @@ public class CoreResult implements Serializable {
 
     private Map<String, Object> period;
 
+    private Map<String, Object> dynamicPeriod;
+
     private Map<String, Object> limit;
+
+    private Map<String, Object> dynamicLimit;
 
     private Map<String, Object> custom;
 
@@ -69,6 +70,16 @@ public class CoreResult implements Serializable {
         }
     }
 
+    public void setDynamicPeriod(List<DynamicPeriod> dynamicPeriodList) {
+        this.dynamicPeriod = new HashMap<>();
+        for (DynamicPeriod obj : dynamicPeriodList) {
+            this.dynamicPeriod.put("startPeriod", obj.getStartPeriod());
+            this.dynamicPeriod.put("endPeriod", obj.getEndPeriod());
+            this.dynamicPeriod.put("periodStep", obj.getPeriodStep());
+            this.dynamicPeriod.put("remark", obj.getRemark());
+        }
+    }
+
     public void setLimit(List<Limit> limitList) {
         this.limit = new HashMap<>();
         for (Limit obj : limitList) {
@@ -77,10 +88,20 @@ public class CoreResult implements Serializable {
         }
     }
 
+    public void setDynamicLimit(List<DynamicLimit> dynamicLimitList) {
+        this.dynamicLimit = new HashMap<>();
+        for (DynamicLimit obj : dynamicLimitList) {
+            this.dynamicLimit.put("startLimit", obj.getStartLimit());
+            this.dynamicLimit.put("endLimit", obj.getEndLimit());
+            this.dynamicLimit.put("limitStep", obj.getLimitStep());
+            this.dynamicLimit.put("remark", obj.getRemark());
+        }
+    }
+
     public void setCustom(List<Custom> customList) {
         this.custom = new HashMap<>();
         for (Custom obj : customList) {
-            this.custom.putAll(obj.getKeys());
+            this.custom.putAll(obj);
         }
     }
 

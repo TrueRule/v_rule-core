@@ -118,7 +118,9 @@ public abstract class BaseCoreServiceImpl implements CoreService {
         coreResult.setDataUsedMap(globalData.getUsedDataMap());
         coreResult.setInterest(globalData.getInterestList());
         coreResult.setPeriod(globalData.getPeriodList());
+        coreResult.setDynamicPeriod(globalData.getDynamicPeriodList());
         coreResult.setLimit(globalData.getLimitList());
+        coreResult.setDynamicLimit(globalData.getDynamicLimitList());
         coreResult.setCustom(globalData.getCustomList());
         coreResult.setHitRuleList(globalData.getHitRuleList());
         coreResult.setHitStrategyList(globalData.getHitStrategyList());
@@ -132,7 +134,9 @@ public abstract class BaseCoreServiceImpl implements CoreService {
         requestEntity.setFinalDecision(coreResult.getFinalDecision());
         requestEntity.setInterestDetail(gson.toJson(coreResult.getInterest()));
         requestEntity.setPeriodDetail(gson.toJson(coreResult.getPeriod()));
+        requestEntity.setDynamicPeriodDetail(gson.toJson(coreResult.getDynamicPeriod()));
         requestEntity.setLimitDetail(gson.toJson(coreResult.getLimit()));
+        requestEntity.setDynamicLimitDetail(gson.toJson(coreResult.getDynamicLimit()));
         requestEntity.setCustomDetail(gson.toJson(coreResult.getCustom()));
         requestEntity.setInputParams(gson.toJson(globalData.getRequest()));
         requestEntity.setDataUsed(gson.toJson(coreResult.getDataUsedMap()));

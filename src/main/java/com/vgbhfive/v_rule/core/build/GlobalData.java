@@ -3,10 +3,7 @@ package com.vgbhfive.v_rule.core.build;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vgbhfive.v_rule.core.build.value.Value;
 import com.vgbhfive.v_rule.core.common.enums.RunModeEnum;
-import com.vgbhfive.v_rule.core.dto.product.Custom;
-import com.vgbhfive.v_rule.core.dto.product.Interest;
-import com.vgbhfive.v_rule.core.dto.product.Limit;
-import com.vgbhfive.v_rule.core.dto.product.Period;
+import com.vgbhfive.v_rule.core.dto.product.*;
 import com.vgbhfive.v_rule.core.dto.scene.Scene;
 import com.vgbhfive.v_rule.core.dto.scene.SceneRequest;
 import lombok.Getter;
@@ -46,8 +43,14 @@ public class GlobalData {
     // 账期
     private List<Period> periodList;
 
+    // 动态账期
+    private List<DynamicPeriod> dynamicPeriodList;
+
     // 额度
     private List<Limit> limitList;
+
+    // 动态额度
+    private List<DynamicLimit> dynamicLimitList;
 
     // 自定义
     private List<Custom> customList;
@@ -62,7 +65,9 @@ public class GlobalData {
         this.usedDataMap = new HashMap<>();
         this.interestList = new ArrayList<>();
         this.periodList = new ArrayList<>();
+        this.dynamicPeriodList = new ArrayList<>();
         this.limitList = new ArrayList<>();
+        this.dynamicLimitList = new ArrayList<>();
         this.customList = new ArrayList<>();
     }
 
@@ -128,11 +133,25 @@ public class GlobalData {
         return periodList;
     }
 
+    public List<DynamicPeriod> createOrGetDynamicPeriodList() {
+        if (Objects.isNull(dynamicPeriodList)) {
+            dynamicPeriodList = new ArrayList<>();
+        }
+        return dynamicPeriodList;
+    }
+
     public List<Limit> createOrGetLimitList() {
         if (Objects.isNull(limitList)) {
             limitList = new ArrayList<>();
         }
         return limitList;
+    }
+
+    public List<DynamicLimit> createOrGetDynamicLimitList() {
+        if (Objects.isNull(dynamicLimitList)) {
+            dynamicLimitList = new ArrayList<>();
+        }
+        return dynamicLimitList;
     }
 
     public List<Custom> createOrGetCustomList() {

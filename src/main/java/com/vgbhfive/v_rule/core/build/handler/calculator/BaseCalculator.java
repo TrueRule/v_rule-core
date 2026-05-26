@@ -6,6 +6,7 @@ import com.vgbhfive.v_rule.core.build.RunResult;
 import com.vgbhfive.v_rule.core.build.data.calculator.BaseCalculatorData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
 import com.vgbhfive.v_rule.core.build.value.Value;
+import com.vgbhfive.v_rule.core.dto.scene.CoreResult;
 
 /**
  * @Author vgbhfive

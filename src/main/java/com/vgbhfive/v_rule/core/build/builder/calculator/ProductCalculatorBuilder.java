@@ -78,20 +78,21 @@ public class ProductCalculatorBuilder extends CalculatorBuilder {
                 if (dynamicPeriod.getStartPeriodType().equals("dataSource")) {
                     collectorDataMap.put("startPeriod", DataSourceBuilder.buildDataCollector(dynamicPeriod.getStartPeriod(), lineNo, field, manager, cacheMap));
                 } else {
-                    valueMapMap.put("startPeriod", ValueBuilder.buildValue(dynamicPeriod.getStartPeriodType()));
+                    valueMapMap.put("startPeriod", ValueBuilder.buildValue(dynamicPeriod.getStartPeriod()));
                 }
                 if (dynamicPeriod.getEndPeriodType().equals("dataSource")) {
                     collectorDataMap.put("endPeriod", DataSourceBuilder.buildDataCollector(dynamicPeriod.getEndPeriod(), lineNo, field, manager, cacheMap));
                 } else {
-                    valueMapMap.put("endPeriod", ValueBuilder.buildValue(dynamicPeriod.getEndPeriodType()));
+                    valueMapMap.put("endPeriod", ValueBuilder.buildValue(dynamicPeriod.getEndPeriod()));
                 }
                 if (dynamicPeriod.getPeriodStepType().equals("dataSource")) {
                     collectorDataMap.put("periodStep", DataSourceBuilder.buildDataCollector(dynamicPeriod.getPeriodStep(), lineNo, field, manager, cacheMap));
                 } else {
-                    valueMapMap.put("periodStep", ValueBuilder.buildValue(dynamicPeriod.getPeriodStepType()));
+                    valueMapMap.put("periodStep", ValueBuilder.buildValue(dynamicPeriod.getPeriodStep()));
                 }
                 valueMapMap.put("unit", ValueBuilder.buildValue(dynamicPeriod.getPeriodType()));
                 valueMapMap.put("remark", ValueBuilder.buildValue(dynamicPeriod.getRemark()));
+                calculatorData.addProductSet(new ProductCalculatorData.ProductSet(collectorDataMap, valueMapMap));
                 break;
             case LIMIT:
                 SceneStruct.ProductLimit limit = gson.fromJson(jsonStr, SceneStruct.ProductLimit.class);
@@ -121,11 +122,12 @@ public class ProductCalculatorBuilder extends CalculatorBuilder {
                     valueMapMap.put("limitStep", ValueBuilder.buildValue(dynamicLimit.getLimitStep()));
                 }
                 valueMapMap.put("remark", ValueBuilder.buildValue(dynamicLimit.getRemark()));
+                calculatorData.addProductSet(new ProductCalculatorData.ProductSet(collectorDataMap, valueMapMap));
                 break;
             case CUSTOM:
                 SceneStruct.ProductCustom custom = gson.fromJson(jsonStr, SceneStruct.ProductCustom.class);
                 for (SceneStruct.ProductCustomDetail detail : custom.getDetailList()) {
-                    if (detail.getValueType().equals("datsSource")) {
+                    if (detail.getValueType().equals("dataSource")) {
                         collectorDataMap.put(detail.getKey(), DataSourceBuilder.buildDataCollector(detail.getValue(), lineNo, field, manager, cacheMap));
                     } else {
                         valueMapMap.put(detail.getKey(), ValueBuilder.buildValue(detail.getValue()));

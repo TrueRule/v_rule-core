@@ -53,7 +53,11 @@ public class RequestEntity {
 
     private String periodDetail;
 
+    private String dynamicPeriodDetail;
+
     private String limitDetail;
+
+    private String dynamicLimitDetail;
 
     private String customDetail;
 

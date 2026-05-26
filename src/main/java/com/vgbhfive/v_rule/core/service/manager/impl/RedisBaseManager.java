@@ -3,7 +3,10 @@ package com.vgbhfive.v_rule.core.service.manager.impl;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
 import com.vgbhfive.v_rule.core.common.utils.RedisUtil;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.util.Strings;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;
@@ -15,6 +18,8 @@ import java.util.*;
  */
 @Component
 public abstract class RedisBaseManager implements Manager {
+
+    private static final Logger logger = LoggerFactory.getLogger(RedisBaseManager.class);
 
     private static final String cacheKey = "%s_%s";
 
@@ -38,6 +43,7 @@ public abstract class RedisBaseManager implements Manager {
                 if (Objects.nonNull(json) && !json.isEmpty()) {
                     setJsonStr(typeNo, json, lineNo, field);
                 } else {
+                    logger.info("only missing no: {}", typeNo);
                     throw new CoreException(401, "构建场景配置信息未找到");
                 }
             } else {
@@ -53,6 +59,7 @@ public abstract class RedisBaseManager implements Manager {
                     if (Objects.nonNull(json) && !json.isEmpty()) {
                         setJsonStr(typeNo, json, lineNo, field);
                     } else {
+                        logger.info("batch missing no: {}", typeNo);
                         throw new CoreException(401, "构建场景配置信息未找到");
                     }
                     idx++;

@@ -81,6 +81,7 @@ public class SceneServiceImpl implements SceneService {
 
     private RequestEntity buildRequestEntity(GlobalData globalData) {
         RequestEntity requestEntity = new RequestEntity();
+        requestEntity.setReqId(globalData.getReqId());
         requestEntity.setLineNo(globalData.getLineNo());
         requestEntity.setScene(globalData.getField());
         return requestEntity;

@@ -34,6 +34,7 @@ public class SceneStruct {
         private List<String> productNoList; // 产品
         private List<String> ruleNoList; // 规则
         private List<String> ruleSetNoList; // 规则集
+        private List<String> ruleTreeNoList; // 规则树
         private List<String> dataSourceNoList; // 数据源
         private List<String> dataCategoryNoList; // 数据分类
     }
@@ -53,7 +54,9 @@ public class SceneStruct {
         private List<String> productNoList; // 产品
         private List<String> productInterestNoList; // 利率
         private List<String> productPeriodNoList; // 账期
+        private List<String> productDynamicPeriodNoList; // 动态账期
         private List<String> productLimitNoList; // 额度
+        private List<String> productDynamicLimitNoList; // 动态额度
         private List<String> productCustomNoList; // 自定义
         private List<DivideNode> nodeList; // 节点
         private List<DivideDiversion> diversionItem; // 分流连线
@@ -214,7 +217,6 @@ public class SceneStruct {
         private String combine;
         private String cond;
         private String threshold;
-        private String thresholdType;
         private String result;
     }
 

@@ -35,7 +35,8 @@ public abstract class BaseBuildService implements BuildService {
         List<String> typeNoList = new ArrayList<>();
         redisScene.getDivideNoList().forEach(no -> typeNoList.add("divide_" + no));
         redisScene.getRuleNoList().forEach(no -> typeNoList.add("rule_" + no));
-        redisScene.getRuleSetNoList().forEach(no -> typeNoList.add("ruleSet_" + no));
+        redisScene.getRuleSetNoList().forEach(no -> typeNoList.add("rule_set_" + no));
+        redisScene.getRuleTreeNoList().forEach(no -> typeNoList.add("rule_tree_" + no));
         redisScene.getDataSourceNoList().forEach(no -> typeNoList.add("dataSource_" + no));
         redisScene.getDataCategoryNoList().forEach(no -> typeNoList.add("dataCategory_" + no));
         manager.loadJsonStr(typeNoList, lineNo, field);

@@ -8,7 +8,10 @@ import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
 import com.vgbhfive.v_rule.core.common.enums.StrategyModelEnum;
 import com.vgbhfive.v_rule.core.dto.scene.SceneStruct;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
+import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.util.Strings;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -20,6 +23,8 @@ import java.util.Map;
  */
 @Service
 public class StrategyCalculatorBuilder extends CalculatorBuilder {
+
+    private static final Logger logger = LoggerFactory.getLogger(StrategyCalculatorBuilder.class);
 
     @Autowired
     private Gson gson;
@@ -53,9 +58,13 @@ public class StrategyCalculatorBuilder extends CalculatorBuilder {
                     calculatorData = CalculatorBuilder.buildCalculator(no, "rule", lingNo, field, manager, cacheMap);
                     break;
                 case "rule_set":
-                    calculatorData = CalculatorBuilder.buildCalculator(no, "ruleSet", lingNo, field, manager, cacheMap);
+                    calculatorData = CalculatorBuilder.buildCalculator(no, "rule_set", lingNo, field, manager, cacheMap);
+                    break;
+                case "rule_tree":
+                    calculatorData = CalculatorBuilder.buildCalculator(no, "rule_tree", lingNo, field, manager, cacheMap);
                     break;
                 default:
+                    logger.info("error ruleType: {}", detail.getRuleType());
                     throw new CoreException(199, "异常规则类型");
             }
             strategyCalculatorData.addStrategyDataList(calculatorData);

@@ -8,6 +8,7 @@ import com.vgbhfive.v_rule.core.build.caller.DataCaller;
 import com.vgbhfive.v_rule.core.build.data.collector.BaseCollectorData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
 import com.vgbhfive.v_rule.core.build.factory.CallerFactory;
+import com.vgbhfive.v_rule.core.dto.scene.CoreResult;
 
 import java.util.Objects;
 

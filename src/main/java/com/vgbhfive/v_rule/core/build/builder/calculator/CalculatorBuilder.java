@@ -26,18 +26,18 @@ public abstract class CalculatorBuilder {
 
     public abstract BaseCalculatorData doBuildCalculator(String jsonStr, String lingNo, String field, Manager manager, Map<String, Map<String, Object>> cacheMap) throws CoreException;
 
-    public static BaseCalculatorData buildCalculator(String id, String type, String lingNo, String field, Manager manager,  Map<String, Map<String, Object>> cacheMap) throws CoreException {
-        BaseCalculatorData cache = BuilderCache.checkCache(BaseCalculatorData.class, lingNo, field, cacheMap, id);
+    public static BaseCalculatorData buildCalculator(String id, String type, String lineNo, String field, Manager manager,  Map<String, Map<String, Object>> cacheMap) throws CoreException {
+        BaseCalculatorData cache = BuilderCache.checkCache(BaseCalculatorData.class, lineNo, field, cacheMap, id);
         if (Objects.nonNull(cache)) {
             return cache;
         }
 
-        String jsonStr = manager.getJsonStr(type, id, lingNo, field);
+        String jsonStr = manager.getJsonStr(type, id, lineNo, field);
 
         ServiceTypeEnum calcType = ServiceTypeEnum.getInstance(type);
-        BaseCalculatorData baseCalculatorData = calculatorBuilderMap.get(calcType).doBuildCalculator(jsonStr, lingNo, field, manager, cacheMap);
+        BaseCalculatorData baseCalculatorData = calculatorBuilderMap.get(calcType).doBuildCalculator(jsonStr, lineNo, field, manager, cacheMap);
 
-        BuilderCache.addCache(baseCalculatorData, BaseCalculatorData.class, lingNo, field, cacheMap, id);
+        BuilderCache.addCache(baseCalculatorData, BaseCalculatorData.class, lineNo, field, cacheMap, id);
         return baseCalculatorData;
     }
 

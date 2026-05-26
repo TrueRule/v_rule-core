@@ -13,10 +13,7 @@ import com.vgbhfive.v_rule.core.common.aop.CoreService;
 import com.vgbhfive.v_rule.core.common.enums.DataTypeEnum;
 import com.vgbhfive.v_rule.core.common.enums.Decision;
 import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
-import com.vgbhfive.v_rule.core.dto.product.Custom;
-import com.vgbhfive.v_rule.core.dto.product.Interest;
-import com.vgbhfive.v_rule.core.dto.product.Limit;
-import com.vgbhfive.v_rule.core.dto.product.Period;
+import com.vgbhfive.v_rule.core.dto.product.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -54,6 +51,15 @@ public class ProductNode extends BaseNode<ProductNodeData> {
             periodList.add(gson.fromJson(runResult.getRecord().getResult(), Period.class));
         }
 
+        // 动态账期 dynamicPeriod
+        for (BaseCalculatorData dynamicPeriod : data.getDynamicPeriodCalculatorData()) {
+            List<DynamicPeriod> dynamicPeriodList = globalData.createOrGetDynamicPeriodList();
+            RunResult runResult = HandlerFactory.getHandler(dynamicPeriod.getDataType(), dynamicPeriod.getServiceType()).
+                    getValue(globalData, dynamicPeriod);
+            record.addSubNodeResult(runResult.getRecord());
+            dynamicPeriodList.add(gson.fromJson(runResult.getRecord().getResult(), DynamicPeriod.class));
+        }
+
         // 额度 limit
         for (BaseCalculatorData limit : data.getLimitCalculatorData()) {
             List<Limit> limitList = globalData.createOrGetLimitList();
@@ -61,6 +67,15 @@ public class ProductNode extends BaseNode<ProductNodeData> {
                     getValue(globalData, limit);
             record.addSubNodeResult(runResult.getRecord());
             limitList.add(gson.fromJson(runResult.getRecord().getResult(), Limit.class));
+        }
+
+        // 动态额度 dynamicLimit
+        for (BaseCalculatorData dynamicLimit : data.getDynamicLimitCalculatorData()) {
+            List<DynamicLimit> dynamicLimitList = globalData.createOrGetDynamicLimitList();
+            RunResult runResult = HandlerFactory.getHandler(dynamicLimit.getDataType(), dynamicLimit.getServiceType()).
+                    getValue(globalData, dynamicLimit);
+            record.addSubNodeResult(runResult.getRecord());
+            dynamicLimitList.add(gson.fromJson(runResult.getRecord().getResult(), DynamicLimit.class));
         }
 
         // 自定义 custom
