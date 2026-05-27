@@ -2,10 +2,26 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.vgbhfive.v_rule.core.mapper.DataCacheMapper">
 
-    <select id="cacheListByReqId" resultType="com.vgbhfive.v_rule.core.entity.DataCache">
+    <select id="cacheListByReqId" resultType="com.vgbhfive.v_rule.core.entity.DataCacheEntity">
         SELECT source_from, source_type, result
         FROM data_cache
         WHERE req_id = #{reqId}
+    </select>
+
+    <select id="queryDataCache" resultType="com.vgbhfive.v_rule.core.entity.DataCacheEntity">
+        SELECT req_id, line_no, scene, source_from, source_type, result, cost
+        FROM data_cache
+        <trim prefix="where" prefixOverrides="and">
+            req_id = #{entity.reqId}
+            AND source_from = #{entity.sourceFrom}
+            AND source_type = #{entity.sourceType}
+            <if test="entity.createAt != null">
+                AND create_at &gt;= #{entity.createAt}
+            </if>
+            <if test="entity.updateAt != null">
+                AND update_at &gt;= #{entity.updateAt}
+            </if>
+        </trim>
     </select>
 
 </mapper>

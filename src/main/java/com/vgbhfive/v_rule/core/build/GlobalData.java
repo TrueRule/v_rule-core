@@ -2,6 +2,7 @@ package com.vgbhfive.v_rule.core.build;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.vgbhfive.v_rule.core.build.value.Value;
+import com.vgbhfive.v_rule.core.build.value.ValueBuilder;
 import com.vgbhfive.v_rule.core.common.enums.RunModeEnum;
 import com.vgbhfive.v_rule.core.dto.product.*;
 import com.vgbhfive.v_rule.core.dto.scene.Scene;
@@ -9,6 +10,7 @@ import com.vgbhfive.v_rule.core.dto.scene.SceneRequest;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+import org.springframework.cache.support.NullValue;
 
 import java.util.*;
 
@@ -29,7 +31,7 @@ public class GlobalData {
 
     private String field;
 
-    private RunModeEnum mode;
+    private RunModeEnum runMode;
 
     private String reqId;
 
@@ -62,6 +64,7 @@ public class GlobalData {
     private List<String> hitStrategyList;
 
     public GlobalData() {
+        this.lastRunValue = ValueBuilder.buildValue("");
         this.usedDataMap = new HashMap<>();
         this.interestList = new ArrayList<>();
         this.periodList = new ArrayList<>();

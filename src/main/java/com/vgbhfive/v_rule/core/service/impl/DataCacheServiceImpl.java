@@ -1,13 +1,16 @@
 package com.vgbhfive.v_rule.core.service.impl;
 
 import com.google.gson.Gson;
+import com.vgbhfive.v_rule.core.common.enums.RunModeEnum;
 import com.vgbhfive.v_rule.core.dto.ResponseContent;
 import com.vgbhfive.v_rule.core.dto.scene.SceneRequest;
-import com.vgbhfive.v_rule.core.entity.DataCache;
+import com.vgbhfive.v_rule.core.entity.DataCacheEntity;
 import com.vgbhfive.v_rule.core.entity.RequestEntity;
 import com.vgbhfive.v_rule.core.mapper.DataCacheMapper;
 import com.vgbhfive.v_rule.core.mapper.RequestMapper;
 import com.vgbhfive.v_rule.core.service.DataCacheService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -23,6 +26,8 @@ import java.util.Map;
 @Service
 public class DataCacheServiceImpl implements DataCacheService {
 
+    private static final Logger logger = LoggerFactory.getLogger(DataCacheServiceImpl.class);
+
     @Autowired
     private DataCacheMapper dataCacheMapper;
     @Autowired
@@ -35,7 +40,7 @@ public class DataCacheServiceImpl implements DataCacheService {
         Map<String, Map<String, Object>> result = new HashMap<>();
 
         // data cache
-        List<DataCache> dataCacheList = dataCacheMapper.cacheListByReqId(reqId);
+        List<DataCacheEntity> dataCacheList = dataCacheMapper.cacheListByReqId(reqId);
         dataCacheList.forEach(dataCache -> {
             Map<String, Object> tmp = result.getOrDefault(dataCache.getSourceFrom(), new HashMap<>());
             tmp.put(dataCache.getSourceType(), dataCache.getResult());
@@ -53,4 +58,22 @@ public class DataCacheServiceImpl implements DataCacheService {
         result.put("local", localMap);
         return ResponseContent.success(result);
     }
+
+    @Override
+    public DataCacheEntity queryDataCache(DataCacheEntity checkEntity) {
+        return dataCacheMapper.queryDataCache(checkEntity);
+    }
+
+    @Override
+    public void insertDataCacheEntity(DataCacheEntity checkEntity, RunModeEnum runMode) {
+        switch (runMode) {
+            case NORMAL:
+                dataCacheMapper.insert(checkEntity);
+                break;
+            default:
+                logger.error("reqId:{}, 三方数据缓存失败:{}-{}", checkEntity.getReqId(), checkEntity.getSourceFrom(), checkEntity.getSourceType());
+                break;
+        }
+    }
+
 }

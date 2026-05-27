@@ -10,6 +10,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.util.HashMap;
+
 /**
  * @Author vgbhfive
  * @Date 2026/5/7 16:10
@@ -20,9 +22,22 @@ public class LocalTableCaller extends BaseDataCaller {
 
     private static final Logger logger = LoggerFactory.getLogger(LocalTableCaller.class);
 
+    /**
+     * TODO
+     * @param globalData
+     * @param dataCategoryStruct
+     * @return
+     * @throws CoreException
+     */
     @Override
     public Object getData(GlobalData globalData, DataCategoryStruct dataCategoryStruct) throws CoreException {
-        return null;
+        // check cache
+
+
+
+        // add cache
+
+        return new HashMap<>();
     }
 
 }

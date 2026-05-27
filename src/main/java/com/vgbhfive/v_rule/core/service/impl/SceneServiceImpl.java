@@ -55,7 +55,7 @@ public class SceneServiceImpl implements SceneService {
             requestEntity.setStatus(e.getExceptionType());
             requestEntity.setMessage(e.getMessage());
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            logger.error(e.getMessage(), e);
             requestEntity.setStatus(-1);
             requestEntity.setMessage("未知异常");
         }
@@ -72,7 +72,7 @@ public class SceneServiceImpl implements SceneService {
         String reqId = UUID.randomUUID().toString().replace("-", "");
         globalData.setLineNo(lineNo);
         globalData.setField(field);
-        globalData.setMode(mode);
+        globalData.setRunMode(mode);
         globalData.setReqId(reqId);
         request.getBasic_info().setReqId(reqId);
         globalData.setRequest(request);

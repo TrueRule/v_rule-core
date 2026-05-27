@@ -1,5 +1,6 @@
 package com.vgbhfive.v_rule.core.dto.deploy;
 
+import com.vgbhfive.v_rule.core.dto.scene.SceneStruct;
 import lombok.Data;
 
 import java.util.List;
@@ -21,8 +22,8 @@ public class DataCategoryTrial {
      */
     private String sourceType;
 
-    private List<DataCategoryDetail> detailList;
+    private List<SceneStruct.DataCategoryDetail> detailList;
 
-    private List<DataCategoryCalcDetail> detailCalcList;
+    private List<SceneStruct.DataCategoryCalcDetail> detailCalcList;
 
 }

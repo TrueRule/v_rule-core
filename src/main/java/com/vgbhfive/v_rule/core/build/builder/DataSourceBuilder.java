@@ -2,6 +2,7 @@ package com.vgbhfive.v_rule.core.build.builder;
 
 import com.google.gson.Gson;
 import com.vgbhfive.v_rule.core.build.DataCategoryStruct;
+import com.vgbhfive.v_rule.core.build.DataCategoryStructDetail;
 import com.vgbhfive.v_rule.core.build.data.collector.BaseCollectorData;
 import com.vgbhfive.v_rule.core.build.data.collector.KeyValueCollectorData;
 import com.vgbhfive.v_rule.core.build.data.collector.ProxyCollectorData;
@@ -9,8 +10,8 @@ import com.vgbhfive.v_rule.core.build.exception.CoreException;
 import com.vgbhfive.v_rule.core.dto.scene.SceneStruct;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
 
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * @Author vgbhfive
@@ -45,8 +46,19 @@ public class DataSourceBuilder {
         String sourceFrom = dataCategory.getSourceFrom();
         String sourceType = dataCategory.getSourceType();
         Integer priority = dataCategory.getPriority();
+        Map<String, DataCategoryStructDetail> detailMap = new HashMap<>();
+        for (SceneStruct.DataCategoryDetail categoryDetail : dataCategory.getDetailList()) {
+            if (categoryDetail.getValueType().equals("dataSource")) {
+                BaseCollectorData collectorData = DataSourceBuilder.buildDataCollector(categoryDetail.getValue(), lineNo, field, manager, cacheMap);
+                detailMap.put(categoryDetail.getKey(), new DataCategoryStructDetail(categoryDetail.getKey(), categoryDetail.getValueType(), categoryDetail.getValue(), collectorData));
+            } else {
+                detailMap.put(categoryDetail.getKey(), new DataCategoryStructDetail(categoryDetail.getKey(), categoryDetail.getValueType(), categoryDetail.getValue(), null));
+            }
+        }
+        Map<String, List<SceneStruct.DataCategoryCalcDetail>> calcDetailMap = dataCategory.getCalcDetailList().stream().
+                collect(Collectors.groupingBy(SceneStruct.DataCategoryCalcDetail::getValue));
 
-        DataCategoryStruct struct = new DataCategoryStruct(name, sourceFrom, sourceType, priority);
+        DataCategoryStruct struct = new DataCategoryStruct(name, sourceFrom, sourceType, priority, detailMap, calcDetailMap);
         KeyValueCollectorData keyValueCollectorData = new KeyValueCollectorData(sourceFrom, sourceType, dataSourceField);
         keyValueCollectorData.setDataCategoryStruct(struct);
         keyValueCollectorData.setValueType(dataSource.getType());

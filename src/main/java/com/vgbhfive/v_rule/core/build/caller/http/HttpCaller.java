@@ -7,8 +7,7 @@ import com.vgbhfive.v_rule.core.build.GlobalData;
 import com.vgbhfive.v_rule.core.build.caller.BaseDataCaller;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
 import com.vgbhfive.v_rule.core.common.aop.CallerService;
-import com.vgbhfive.v_rule.core.dto.deploy.DataCategoryCalcDetail;
-import com.vgbhfive.v_rule.core.dto.deploy.DataCategoryDetail;
+import com.vgbhfive.v_rule.core.dto.scene.SceneStruct;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -31,19 +30,33 @@ public class HttpCaller extends BaseDataCaller {
     @Resource
     private Gson gson;
 
+    /**
+     * TODO
+     * @param globalData
+     * @param dataCategoryStruct
+     * @return
+     * @throws CoreException
+     */
     @Override
     public Object getData(GlobalData globalData, DataCategoryStruct dataCategoryStruct) throws CoreException {
-        return null;
+        // check cache
+
+
+
+        // add cache
+
+
+        return new HashMap<>();
     }
 
     @Override
-    public Object trial(List<DataCategoryDetail> dataCategoryDetailList, List<DataCategoryCalcDetail> dataCategoryCalcDetailList) {
+    public Object trial(List<SceneStruct.DataCategoryDetail> dataCategoryDetailList, List<SceneStruct.DataCategoryCalcDetail> dataCategoryCalcDetailList) {
         String url = "";
         String type = "";
         String statusField = "";
         String statusCode = "";
         Map<String, Object> params = new HashMap<>();
-        for (DataCategoryDetail detail : dataCategoryDetailList) {
+        for (SceneStruct.DataCategoryDetail detail : dataCategoryDetailList) {
             switch (detail.getKey()) {
                 case "requestUrl":
                     url = detail.getTrialValue();

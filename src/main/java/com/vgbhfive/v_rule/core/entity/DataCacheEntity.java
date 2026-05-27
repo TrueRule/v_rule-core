@@ -19,7 +19,7 @@ import java.util.Date;
 @NoArgsConstructor
 @ToString
 @TableName("data_cache")
-public class DataCache {
+public class DataCacheEntity {
 
     @TableId(type = IdType.AUTO)
     private Integer id;

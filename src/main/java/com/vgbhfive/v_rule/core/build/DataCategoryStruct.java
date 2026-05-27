@@ -1,6 +1,10 @@
 package com.vgbhfive.v_rule.core.build;
 
+import com.vgbhfive.v_rule.core.dto.scene.SceneStruct;
 import lombok.Data;
+
+import java.util.List;
+import java.util.Map;
 
 /**
  * @Author vgbhfive
@@ -17,11 +21,18 @@ public class DataCategoryStruct {
 
     private int priority;
 
-    public DataCategoryStruct(String name, String sourceFrom, String sourceType, Integer priority) {
+    private Map<String, DataCategoryStructDetail> detailMap;
+
+    private Map<String, List<SceneStruct.DataCategoryCalcDetail>> calcDetailMap;
+
+    public DataCategoryStruct(String name, String sourceFrom, String sourceType, Integer priority,
+                              Map<String, DataCategoryStructDetail> detailMap, Map<String, List<SceneStruct.DataCategoryCalcDetail>> calcDetailMap) {
         this.name = name;
         this.sourceFrom = sourceFrom;
         this.sourceType = sourceType;
         this.priority = priority;
+        this.detailMap = detailMap;
+        this.calcDetailMap = calcDetailMap;
     }
 
 }
