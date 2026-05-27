@@ -7,6 +7,7 @@ import com.vgbhfive.v_rule.core.build.data.calculator.StrategyData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
 import com.vgbhfive.v_rule.core.build.expression.Expression;
 import com.vgbhfive.v_rule.core.build.expression.ExpressionBuilder;
+import com.vgbhfive.v_rule.core.common.enums.RuleDemotionStrategyType;
 import com.vgbhfive.v_rule.core.common.enums.ServiceTypeEnum;
 import com.vgbhfive.v_rule.core.dto.scene.SceneStruct;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
@@ -47,7 +48,7 @@ public class RuleCalculatorBuilder extends CalculatorBuilder {
         // expression
         Expression expression = ExpressionBuilder.buildExpression(rule.getThreshold(), rule.getThresholdType(), rule.getCond(), rule.getResult(), lineNo, field, manager, cacheMap);
 
-        StrategyData strategyData = new StrategyData(collectorData, thresholdCollectorData, expression);
+        StrategyData strategyData = new StrategyData(collectorData, thresholdCollectorData, expression, RuleDemotionStrategyType.getByType(rule.getDemotionStrategy()));
         strategyData.setKey(rule.getNo());
         strategyData.setDesc(rule.getName());
 

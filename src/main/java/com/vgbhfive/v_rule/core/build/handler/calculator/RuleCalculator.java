@@ -49,8 +49,16 @@ public class RuleCalculator extends BaseCalculator<StrategyData> {
             record.setDesc(String.format("%s = %s，%s", baseData.getDesc(), value, data.getExpression()));
             return d.getV();
         } catch (Exception e) {
-            // 异常降低策略
-            throw e;
+            // 异常降级策略
+            switch (data.getType()) {
+                case ERROR_ACCEPT:
+                    return Decision.ACCEPT.getV();
+                case ERROR_REJECT:
+                    return Decision.REJECT.getV();
+                case NO_PROCESS:
+                default:
+                    throw e;
+            }
         }
     }
 }

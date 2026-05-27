@@ -6,6 +6,7 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * @Author vgbhfive
@@ -19,5 +20,9 @@ public interface LocalTableMapper {
 
     @DS("localTable")
     List<LocalTableSchemaEntity> listTableColumn(@Param("tableName") String tableName);
+
+    @DS("localTable")
+    List<Map<String, Object>> generalQueryList(@Param("") List<String> fields, @Param("table") String table,
+                                               @Param("whereField") String whereField, @Param("fieldValue") Object fieldValue);
 
 }

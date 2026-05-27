@@ -43,7 +43,7 @@ public class DataCacheServiceImpl implements DataCacheService {
         List<DataCacheEntity> dataCacheList = dataCacheMapper.cacheListByReqId(reqId);
         dataCacheList.forEach(dataCache -> {
             Map<String, Object> tmp = result.getOrDefault(dataCache.getSourceFrom(), new HashMap<>());
-            tmp.put(dataCache.getSourceType(), dataCache.getResult());
+            tmp.put(dataCache.getSourceType(), gson.fromJson(dataCache.getResult(), Map.class));
             result.put(dataCache.getSourceFrom(), tmp);
         });
         // request
