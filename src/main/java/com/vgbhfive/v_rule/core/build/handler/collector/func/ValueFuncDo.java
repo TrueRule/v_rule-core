@@ -4,7 +4,7 @@ import com.vgbhfive.v_rule.core.build.data.collector.ValueFuncData;
 import com.vgbhfive.v_rule.core.build.exception.CoreException;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 /**
  * @Author vgbhfive

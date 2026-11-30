@@ -9,7 +9,7 @@ import com.vgbhfive.v_rule.core.dto.scene.SceneStruct;
 import com.vgbhfive.v_rule.core.service.builder.BuildService;
 import com.vgbhfive.v_rule.core.service.manager.Manager;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;

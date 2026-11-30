@@ -5,7 +5,7 @@ import com.vgbhfive.v_rule.core.dto.deploy.DataCategoryLocalTable;
 import com.vgbhfive.v_rule.core.dto.deploy.DeploySceneStruct;
 import org.springframework.web.bind.annotation.RequestBody;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 /**
  * @author: vgbhfive
